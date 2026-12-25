@@ -1,0 +1,443 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//jieqi-immunology//zh-TW
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:節氣的免疫學
+X-WR-TIMEZONE:Asia/Taipei
+BEGIN:VEVENT
+UID:lidong-2026@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261108
+SUMMARY:立冬揭曉：台灣很少下雪，也會長凍瘡嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/lidong/
+URL:https://cheng1276.github.io/jieqi-immunology/lidong/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:立冬揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:xiaoxue-2026@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261122
+DTEND;VALUE=DATE:20261123
+SUMMARY:小雪揭曉：皮膚乾癢，熱水泡久一點會好嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/xiaoxue/
+URL:https://cheng1276.github.io/jieqi-immunology/xiaoxue/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:小雪揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:daxue-2026@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:大雪揭曉：白血球有紅字，就是生病了嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/daxue/
+URL:https://cheng1276.github.io/jieqi-immunology/daxue/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:大雪揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dongzhi-2026@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:冬至揭曉：隔著窗玻璃曬太陽，
+ 能補維生素 D 嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/dongzhi/
+URL:https://cheng1276.github.io/jieqi-immunology/dongzhi/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:冬至揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:xiaohan-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:小寒揭曉：著涼，真的會感冒嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/xiaohan/
+URL:https://cheng1276.github.io/jieqi-immunology/xiaohan/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:小寒揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dahan-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:大寒揭曉：大掃除越掃越咳，兇手是誰？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/dahan/
+URL:https://cheng1276.github.io/jieqi-immunology/dahan/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:大寒揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lichun-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:立春揭曉：圍爐不喝酒，改喝汽
+ 水，就不怕痛風嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/lichun/
+URL:https://cheng1276.github.io/jieqi-immunology/lichun/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:立春揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:yushui-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:雨水揭曉：下雨前，關節真的會先痛嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/yushui/
+URL:https://cheng1276.github.io/jieqi-immunology/yushui/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:雨水揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jingzhe-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:驚蟄揭曉：驚蟄到了，床上的塵蟎才醒嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/jingzhe/
+URL:https://cheng1276.github.io/jieqi-immunology/jingzhe/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:驚蟄揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chunfen-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:春分揭曉：免疫力，真的越強越好嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/chunfen/
+URL:https://cheng1276.github.io/jieqi-immunology/chunfen/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:春分揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:qingming-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+SUMMARY:清明揭曉：常運動的人，真的比較少感冒嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/qingming/
+URL:https://cheng1276.github.io/jieqi-immunology/qingming/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:清明揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:guyu-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:穀雨揭曉：腸道菌的主食，是哪一樣？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/guyu/
+URL:https://cheng1276.github.io/jieqi-immunology/guyu/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:穀雨揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lixia-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:立夏揭曉：一般人擦的防曬乳，量夠嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/lixia/
+URL:https://cheng1276.github.io/jieqi-immunology/lixia/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:立夏揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:xiaoman-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:小滿揭曉：每天吃綜合維他命，會更長壽嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/xiaoman/
+URL:https://cheng1276.github.io/jieqi-immunology/xiaoman/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:小滿揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mangzhong-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270606
+DTEND;VALUE=DATE:20270607
+SUMMARY:芒種揭曉：壓力大，真的更容易感冒嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/mangzhong/
+URL:https://cheng1276.github.io/jieqi-immunology/mangzhong/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:芒種揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:xiazhi-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270622
+SUMMARY:夏至揭曉：睡不到 6 小時，更容易感冒嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/xiazhi/
+URL:https://cheng1276.github.io/jieqi-immunology/xiazhi/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:夏至揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:xiaoshu-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270707
+DTEND;VALUE=DATE:20270708
+SUMMARY:小暑揭曉：蚊子包又腫又癢，是誰造成的？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/xiaoshu/
+URL:https://cheng1276.github.io/jieqi-immunology/xiaoshu/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:小暑揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dashu-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270724
+SUMMARY:大暑揭曉：中暑的時候，吃退燒藥有用嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/dashu/
+URL:https://cheng1276.github.io/jieqi-immunology/dashu/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:大暑揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liqiu-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270808
+DTEND;VALUE=DATE:20270809
+SUMMARY:立秋揭曉：脂肪裡面，住著免疫細胞嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/liqiu/
+URL:https://cheng1276.github.io/jieqi-immunology/liqiu/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:立秋揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chushu-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270823
+DTEND;VALUE=DATE:20270824
+SUMMARY:處暑揭曉：同樣燒掉 1 公克
+ ，誰的懸浮微粒多？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/chushu/
+URL:https://cheng1276.github.io/jieqi-immunology/chushu/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:處暑揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bailu-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270908
+DTEND;VALUE=DATE:20270909
+SUMMARY:白露揭曉：幼兒一年感冒 6 到 8 次，算多嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/bailu/
+URL:https://cheng1276.github.io/jieqi-immunology/bailu/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:白露揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:qiufen-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:秋分揭曉：眼睛乾、嘴巴乾，只是秋燥嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/qiufen/
+URL:https://cheng1276.github.io/jieqi-immunology/qiufen/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:秋分揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hanlu-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271009
+SUMMARY:寒露揭曉：年紀大了，打疫苗還有效嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/hanlu/
+URL:https://cheng1276.github.io/jieqi-immunology/hanlu/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:寒露揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:shuangjiang-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271024
+SUMMARY:霜降揭曉：手指一冷就發白，只是怕冷嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/shuangjiang/
+URL:https://cheng1276.github.io/jieqi-immunology/shuangjiang/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:霜降揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

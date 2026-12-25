@@ -2,106 +2,178 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>節氣的免疫學</title>
-<meta name="description" content="現在是什麼節氣？七十二候的古籍原文與現代解釋，以及每個節氣一集的免疫學影片。">
-<meta name="theme-color" content="#12234a">
+<meta name="description" content="一年二十四題，先猜再看。每個節氣，一分鐘的免疫學。">
+<meta name="theme-color" content="#0f2444">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="節氣的免疫學">
-<meta property="og:description" content="現在是什麼節氣？七十二候的古籍原文與現代解釋，以及每個節氣一集的免疫學影片。">
-<meta property="og:image" content="https://cheng1276.github.io/jieqi-immunology/og.jpg">
+<meta property="og:description" content="一年二十四題，先猜再看。每個節氣，一分鐘的免疫學。">
+<meta property="og:image" content="https://cheng1276.github.io/jieqi-immunology/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2312234a'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23f6f1e7' stroke-opacity='.6' stroke-width='3.2'/%3E%3Ccircle cx='45.4' cy='45.4' r='7.5' fill='%23ffd98f'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" href="f/jq.d4af20a3.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="f/jr.7e91b0c8.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="f/jq.57c834ac.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="f/jr.c08964f7.woff2" crossorigin>
 <style>
-/*serif:古籍古人的北方，今天的台灣候名的寫法節氣怎麼算影片節氣的免疫學現在是，你正在看回到現在的節氣三候二十四節氣出處與說明立春之日，東風解凍，又五日，蟄蟲始振，又五日，魚上冰。其禽獸草木，多出北方……故江南老師宿儒，亦難盡識。開始還有已經過了這個節氣期間下一個太陽黃經共約全年*/
-@font-face{font-family:"Jieqi Serif";src:url("f/jq.d4af20a3.woff2") format("woff2"),url("f/jq.9ef12f48.woff") format("woff");font-weight:200 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Jieqi Round";src:url("f/jr.7e91b0c8.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Jieqi Serif";src:url("f/jq.57c834ac.woff2") format("woff2"),url("f/jq.7a63ec3f.woff") format("woff");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Jieqi Round";src:url("f/jr.c08964f7.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{
-  /* 版面：夜空為底，黃道環是主角；古籍用明體，今解用黑體。配色隨節氣更換，取自該集影片。 */
-  --ground:#0b142a;            /* 閱讀區底色 */
-  --soft:#f9c9bd;              /* 節氣色（提亮，作文字與標記） */
-  --glow:rgba(249,201,189,.22);
-  --accent:#f07a5a; --accent-2:#e8505b;   /* 節氣色帶兩端 */
-  --ink:#f6f1e7; --ink-2:rgba(246,241,231,.74); --ink-3:rgba(246,241,231,.46); --rule:rgba(246,241,231,.16);
+  --b1:#3d8fe0; --b2:#7c6cf2;
+  /* 夜空是舞台，黃道環是主角；古籍與題目用明體，說明用粉圓體。配色隨節氣更換，取自該集影片。 */
+  --ground:#0a1427; --soft:#a196f6; --glow:rgba(161,150,246,.22);
+  --ink:#f6f1e7; --ink-2:rgba(246,241,231,.82); --ink-3:rgba(246,241,231,.46); --rule:rgba(246,241,231,.16);
   --sun:#ffd98f;
   --serif:"Jieqi Serif","Noto Serif TC","Songti TC","PMingLiU",serif;
-  --sans:"Jieqi Round","PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;   /* 粉圓體 */
+  --sans:"Jieqi Round","PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;
+  --vh:100vh;
+  --dial:min(calc(100vw - 14px),calc(var(--vh)*.5),430px);
 }
+@supports(height:1svh){:root{--vh:100svh}}
 *{box-sizing:border-box}
-html{color-scheme:dark;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{color-scheme:dark;scrollbar-gutter:stable;-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--ground)}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.75 var(--sans);font-synthesis:none;-webkit-font-smoothing:antialiased;transition:background-color .7s}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
-h1,h2,h3,p,ol,dl,dd,blockquote{margin:0}
-:focus-visible{outline:2px solid var(--soft);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p,ol,dl,dd,blockquote,figure{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:6px}
 .wrap{width:min(100% - 40px,1080px);margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lnk{text-decoration:underline;text-decoration-color:var(--ink-3);text-underline-offset:5px}
 
-/* ── 開場：現在的節氣 ── */
-.hero{position:relative;isolation:isolate;overflow:hidden;padding:20px 0 0;text-align:center}
-.hero>.wrap{padding-bottom:132px}
-.horizon{position:absolute;left:-15%;right:-15%;bottom:-1px;height:44px;border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--ground);transition:background-color .7s}
-.sky,.sky i{position:absolute;inset:0}
-.sky{z-index:-1;overflow:hidden}
-.sky i{transition:opacity .8s ease}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;text-align:left}
+/* ── 開場：黃道環、題目 ── */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:var(--vh);padding:14px 0 0;text-align:center;background:linear-gradient(180deg,var(--pa,#0f2444),var(--pb,#1a3c6c) 42%,var(--ph,#213462) 88%,var(--pv,#24325f))}
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.horizon{position:absolute;left:-15%;right:-15%;bottom:-1px;height:40px;border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--ground);transition:background-color .7s}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left}
 .mark{font:700 19px/1.2 var(--serif);letter-spacing:.08em}
-.jump{font-size:14px;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--ink-3);text-underline-offset:5px}
-.when{margin-top:46px;font-size:14px;letter-spacing:.06em;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.lead{margin-top:8px;font:500 clamp(22px,5.6vw,30px)/1.4 var(--serif);letter-spacing:.14em;text-indent:.14em}
-.dial{position:relative;width:min(100%,470px);aspect-ratio:1;margin:6px auto 0}
+.jump{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.jump svg{width:19px;height:19px;transform:rotate(-90deg)}
+.jump circle{fill:none;stroke:var(--ink-3);stroke-width:3}
+.jump circle+circle{stroke:var(--sun);stroke-linecap:round;transition:stroke-dashoffset .9s}
+.now{margin-top:8px;min-height:1.6em;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.stage{flex:1;display:grid;align-content:center;justify-items:center;padding:4px 0 72px}
+.dial{position:relative;width:var(--dial);aspect-ratio:1}
 .dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .core{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.core b{writing-mode:vertical-rl;font:800 clamp(64px,21vw,104px)/1.06 var(--serif);letter-spacing:.03em;text-shadow:0 4px 40px rgba(0,0,0,.28)}
-.rg{fill:none;stroke:var(--ink);stroke-opacity:.26}
-.tk{stroke:var(--ink)}.t1{stroke-opacity:.3}.t2{stroke-opacity:.55}.t3{stroke-opacity:.95;stroke-width:1.5}
-.sg{font:500 13px var(--serif);fill:var(--ink);fill-opacity:.4;text-anchor:middle;dominant-baseline:central}
-.tl{cursor:pointer;outline:none}
+.core b{writing-mode:vertical-rl;font:800 calc(var(--dial)*var(--cs,.245))/1.05 var(--serif);letter-spacing:.02em;text-shadow:0 0 34px rgba(4,8,20,.55),0 3px 30px rgba(4,8,20,.35);white-space:pre}
+.core.ans b{color:var(--sun)}
+.ax{fill:none;stroke:url(#fd);stroke-width:.7;stroke-opacity:.24;stroke-linejoin:round}
+.ax.d{stroke-opacity:.5;stroke-width:.85}
+.rg{fill:none;stroke:var(--ink);stroke-opacity:.3}
+.tk{stroke:var(--ink)}.t1{stroke-opacity:.26}.t2{stroke-opacity:.5}.t3{stroke-opacity:.9;stroke-width:1.4}
+.tl{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tl rect{fill:transparent}
-.tl text{font:600 13.5px var(--serif);fill:var(--ink);fill-opacity:.7;text-anchor:middle;dominant-baseline:central;transition:fill-opacity .2s}
+.tl text{font:600 13.5px var(--serif);fill:var(--ink);fill-opacity:.74;text-anchor:middle;dominant-baseline:central;transition:fill-opacity .2s;paint-order:stroke;stroke:rgba(10,18,40,.34);stroke-width:2.2px;stroke-linejoin:round}
 .tl:hover text{fill-opacity:1}
-.tl.c text{fill-opacity:.88}
 .tl.v text{fill-opacity:1;font-weight:800}
 .tl.n text{fill:var(--sun);fill-opacity:1}
-.ar{fill:none;stroke:url(#band);stroke-width:6;stroke-linecap:round;opacity:.6}
-.ar.on{opacity:1;stroke-width:8.5}
-.ar.all{opacity:.9}
-.s1{fill:var(--sun)}.s2{fill:var(--sun);opacity:.24}.s3{fill:var(--sun);opacity:.1;animation:breathe 5s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
-@keyframes breathe{50%{transform:scale(1.35);opacity:.04}}
-.pent{margin-top:10px;font:600 clamp(21px,5.4vw,27px)/1.45 var(--serif);letter-spacing:.06em;text-wrap:balance}
-.pent .pl{display:inline-block;margin-right:.7em;padding:1px 8px 2px;border:1px solid var(--ink-3);border-radius:3px;font-size:.62em;letter-spacing:.1em;vertical-align:.22em}
-.dayn{margin-top:4px;font-size:14.5px;color:var(--ink-2)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:9px 18px 9px 15px;border:1px solid var(--ink-3);border-radius:999px;font-size:14.5px}
-.go svg{width:11px;height:11px;fill:currentColor}
-.back{margin:14px 6px 0;padding:8px 18px;border-radius:999px;background:var(--ink);color:var(--ground);font-size:15px}
-.facts{display:grid;margin:28px auto 0;max-width:430px;text-align:left;border-top:1px solid var(--rule)}
-.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 2px;border-bottom:1px solid var(--rule)}
-.facts dt{font-size:13.5px;color:var(--ink-2);white-space:nowrap}
-.facts dd{font:500 16px/1.4 var(--serif);font-variant-numeric:tabular-nums;text-align:right}
-@media(min-width:860px){
-  .hero>.wrap{padding-bottom:150px}
-  .dial{width:min(100%,520px)}
-  .facts{max-width:900px;grid-template-columns:1fr 1fr 1.3fr;border-top:0;margin-top:34px}
-  .facts div{flex-direction:column;align-items:flex-start;gap:4px;border-bottom:0;border-left:1px solid var(--rule);padding:2px 0 2px 22px}
-  .facts dd{font-size:19px;text-align:left}
+.sg{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-opacity:0;transition:stroke-opacity .5s}
+.sg.r{stroke-opacity:.62}
+.lt{fill:none;stroke-linecap:round;opacity:0;transition:opacity .9s ease}
+.lt.f{opacity:.95;transition-duration:.12s}
+.lt.on{opacity:1}
+.bm{fill:var(--ground);stroke:var(--sun);stroke-width:1.6}
+.gp{fill:none;stroke:var(--sun);stroke-width:2.2;stroke-dasharray:.1 5.2;stroke-linecap:round;stroke-opacity:.95}
+.pl{fill:none;stroke:var(--sun);stroke-width:3;stroke-linecap:round;opacity:0}
+.gh{fill:none;stroke:var(--sun);stroke-width:1.4;stroke-opacity:.8}
+.over{pointer-events:none}
+.sun{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;display:grid;place-items:center;border-radius:50%;cursor:grab;touch-action:none;outline:none;will-change:transform;-webkit-tap-highlight-color:transparent}
+.sun i{position:relative;width:calc(var(--dial)*.036);height:calc(var(--dial)*.036);border-radius:50%;background:var(--sun);box-shadow:0 0 calc(var(--dial)*.06) rgba(255,205,120,.7)}
+.sun i::before{content:"";position:absolute;inset:-64%;border:1.4px solid rgba(255,217,143,.72);border-radius:50%;background:rgba(255,217,143,.17);transition:transform .22s}
+.sun.drag{cursor:grabbing}
+.sun.drag i::before{transform:scale(1.6)}
+.sun.nudge i::before{animation:beat 1.5s ease-in-out 3}
+@keyframes beat{50%{transform:scale(2.1);opacity:.45}}
+.sun:focus-visible i::before{border:3px solid var(--ink)}
+.moon{pointer-events:none}
+.moon .m0{fill:rgba(246,241,231,.14)}.moon .m1{fill:#f4f0e4}
+
+/* 題目 */
+.ask{width:min(100vw - 36px,440px);min-height:190px;margin-top:2px}
+.ask>*{animation:up .5s both cubic-bezier(.2,.7,.2,1)}
+.ask>*:nth-child(2){animation-delay:.05s}.ask>*:nth-child(3){animation-delay:.1s}.ask>*:nth-child(4){animation-delay:.15s}.ask>*:nth-child(5){animation-delay:.2s}.ask>*:nth-child(n+6){animation-delay:.25s}
+.ask.q>*{animation:none}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.qq{font:700 clamp(25px,7vw,33px)/1.34 var(--serif);letter-spacing:.03em}
+.qq span,.nq span,.rq span{display:inline-block}
+.from{margin-bottom:6px;font-size:15px;line-height:1.6;color:var(--sun)}
+.opts{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:10px;margin-top:16px}
+.opt{display:grid;place-items:center;min-height:60px;padding:6px;border:1.6px solid transparent;border-radius:18px;background:linear-gradient(rgba(9,16,36,.80),rgba(9,16,36,.62)) padding-box,linear-gradient(115deg,var(--b1),var(--ink) 52%,var(--b2)) border-box;box-shadow:0 8px 30px rgba(4,8,20,.3);font:700 clamp(19px,5.3vw,23px)/1.2 var(--serif);letter-spacing:.05em;transition:background-color .16s,color .16s,transform .16s}
+@media(hover:hover){.opt:hover{background:linear-gradient(rgba(60,70,104,.80),rgba(60,70,104,.62)) padding-box,linear-gradient(115deg,var(--b1),var(--ink) 52%,var(--b2)) border-box}}
+.opt:active,.opt.on{background:var(--ink);color:#0b1226;transform:scale(.98)}
+.hint{margin-top:12px;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.hint .lnk{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 18px;margin-top:18px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 24px;border-radius:999px;background:var(--ink);color:#0b1226;font-size:17px;line-height:1.35;box-shadow:0 10px 34px rgba(3,7,18,.34)}
+.cta svg{flex:none;width:17px;height:17px;fill:currentColor}
+.gap{margin-top:14px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.gap b{display:block;font:600 34px/1.25 var(--serif);letter-spacing:.02em;color:var(--sun);font-variant-numeric:tabular-nums}
+.cal{margin-top:14px;font-size:14.5px;color:var(--ink-2)}
+.cal a{margin:0 .35em;color:var(--ink);text-underline-offset:5px;text-decoration-color:var(--ink-3)}
+
+/* 揭曉 */
+.vd{font-size:15.5px;color:var(--sun)}
+.oq{font:500 16px/1.6 var(--serif);color:var(--ink-2)}
+.rw{margin-top:2px;font:800 46px/1.2 var(--serif);letter-spacing:.05em;color:var(--sun)}
+.rv{margin-top:2px;font:700 clamp(23px,6.3vw,29px)/1.42 var(--serif);letter-spacing:.03em;text-wrap:balance}
+.why{margin-top:10px;font-size:16px;line-height:1.8;text-align:left}
+.do{margin-top:12px;padding:12px 16px 13px;border-radius:14px;background:rgba(6,12,28,.36);font-size:16px;line-height:1.75;text-align:left}
+.do small{display:block;margin-bottom:1px;font-size:13.5px;color:var(--sun)}
+.next{margin-top:34px;padding-top:26px;border-top:1px solid var(--rule)}
+.nl{font-size:15px;color:var(--sun)}
+.nq{margin-top:4px;font:700 clamp(22px,6vw,27px)/1.4 var(--serif);letter-spacing:.03em}
+.next .opt{min-height:56px}
+.later{display:grid;gap:1px;width:100%;margin-top:22px;padding:14px 18px 15px;border-radius:16px;background:rgba(6,12,28,.36);text-align:left;line-height:1.6}
+.ld{font-size:14px;color:var(--ink-2)}
+.lq{font:600 18px/1.55 var(--serif);letter-spacing:.02em}
+.lq span{display:inline-block}
+.lb2{font-size:15px;color:var(--sun)}
+
+@media(min-width:900px),(min-width:640px) and (max-height:560px){
+  :root{--dial:min(46vw,calc(var(--vh)*.74),620px)}
+  .hero{padding-top:22px}
+  .mark{font-size:21px}
+  .now{font-size:15.5px;text-align:left;margin-top:4px}
+  .stage{grid-template-columns:var(--dial) minmax(0,440px);column-gap:min(7vw,96px);align-items:center;justify-content:center;padding:0 0 84px}
+  .ask{width:100%;margin:0;text-align:left}
+  .qq{font-size:clamp(32px,3.1vw,42px)}
+  .acts{justify-content:flex-start}
+  .rw{font-size:60px}.rv{font-size:32px}
+}
+
+@media(min-width:640px) and (max-height:560px){
+  :root{--dial:min(44vw,calc(var(--vh)*.80))}
+  .hero{padding-top:8px}.now{margin-top:0}
+  .stage{padding:0 20px 34px;column-gap:28px}
+  .qq{font-size:26px}.rw{font-size:40px}.rv{font-size:23px}
 }
 
 /* ── 內文共用 ── */
-.sec{padding-top:68px}
+.sec{padding-top:64px}
 .sec h2{font:700 clamp(29px,6.6vw,42px)/1.25 var(--serif);letter-spacing:.06em;text-wrap:balance}
-.sub{margin-top:8px;font-size:14.5px;color:var(--ink-2)}
+.sub{margin-top:8px;font-size:15px;color:var(--ink-2)}
+.facts{display:grid;max-width:430px;margin:26px auto 0;border-top:1px solid var(--rule)}
+.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 2px;border-bottom:1px solid var(--rule)}
+.facts dt{font-size:14px;color:var(--ink-2);white-space:nowrap}
+.facts dd{font:500 16.5px/1.4 var(--serif);font-variant-numeric:tabular-nums;text-align:right}
+@media(min-width:900px){
+  .facts{max-width:none;grid-template-columns:repeat(4,auto);border-top:0}
+  .facts div{flex-direction:column;align-items:flex-start;gap:4px;border-bottom:0;border-left:1px solid var(--rule);padding:2px 0 2px 20px}
+  .facts dd{font-size:18px;text-align:left}
+}
 
 /* ── 三候 ── */
 .gloss{margin-top:16px;font:500 clamp(18px,4.6vw,21px)/1.75 var(--serif)}
-.cite{margin-top:2px;font-size:13px;color:var(--ink-2)}
-.note{margin-top:14px;max-width:38em;color:var(--ink);opacity:.9}
-.ruler{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:26px;font-size:13.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.cite{margin-top:2px;font-size:13.5px;color:var(--ink-2)}
+.note{margin-top:14px;max-width:38em}
+.ruler{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:26px;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .ruler ol{display:flex;gap:12px;list-style:none;padding:0}
 .ruler li{display:flex;gap:5px}
 .ruler i{width:8px;height:8px;border-radius:50%;background:var(--rule)}
@@ -109,8 +181,8 @@ h1,h2,h3,p,ol,dl,dd,blockquote{margin:0}
 .ruler i.t{background:var(--soft);box-shadow:0 0 0 4px var(--glow)}
 .hous{display:grid;margin-top:20px}
 .hou{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-content:start;padding:18px 0 30px;border-top:1px solid var(--rule)}
-.hou.now{border-top-color:var(--soft)}
-.hou .meta{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:13.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.hou.now{margin:0;border-top-color:var(--soft);color:var(--ink);font-size:inherit;text-align:left}
+.hou .meta{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .ord{font:600 16px/1 var(--serif);color:var(--ink);letter-spacing:.08em}
 .pill{margin-left:auto;padding:2px 10px 3px;border-radius:999px;background:var(--soft);color:var(--ground);font-size:13px;font-style:normal;letter-spacing:.08em}
 .nm{writing-mode:vertical-rl;font:700 30px/1.25 var(--serif);letter-spacing:.12em;min-height:3.4em}
@@ -121,94 +193,139 @@ h1,h2,h3,p,ol,dl,dd,blockquote{margin:0}
 .gu .tag{border:1px solid var(--ink-3);color:var(--ink-2)}
 .jin .tag{background:var(--ink);color:var(--ground)}
 .gu p{font:500 17px/1.85 var(--serif);letter-spacing:.02em}
-.jin p{font-size:15.5px;line-height:1.9;opacity:.92}
+.jin p{font-size:16px;line-height:1.85}
 @media(min-width:900px){
   .hous{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
   .hou{padding-bottom:8px}
 }
 
-/* ── 影片 ── */
-.film{display:grid;gap:28px;margin-top:26px}
-.player{position:relative;width:min(100%,360px);aspect-ratio:9/16;margin-inline:auto;border-radius:22px;overflow:hidden;isolation:isolate;transform:translateZ(0);background:#05070d;box-shadow:0 0 0 1px var(--rule),0 40px 90px -40px rgba(0,0,0,.8)}
-.player img,.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.player video{display:none;background:#000}
-.player[data-s="play"] video{display:block}
-.player[data-s="play"] img,.player:not([data-s="idle"]) .pbtn{display:none}
-.pbtn{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:13%;background:linear-gradient(180deg,rgba(5,7,13,0) 52%,rgba(5,7,13,.62))}
-.pbtn span{display:flex;align-items:center;gap:10px;padding:13px 24px 13px 20px;border-radius:999px;background:var(--ink);color:#0b1020;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.pbtn svg{width:18px;height:18px;fill:currentColor}
-.ov{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:12px;padding:28px;text-align:center;background:rgba(6,8,16,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.player[data-s="lock"] .lockv,.player[data-s="load"] .loadv,.player[data-s="err"] .errv{display:grid}
-.ov strong{font:700 22px/1.4 var(--serif);letter-spacing:.04em;text-wrap:balance}
-.ov span{font-size:14px;color:var(--ink-2)}
-.ov button{margin-top:6px;padding:8px 18px;border-radius:999px;border:1px solid var(--ink-3);font-size:14.5px}
-.bar{width:160px;height:3px;border-radius:2px;background:var(--rule);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--soft)}
-.ep{font-size:14.5px;color:var(--ink-2);letter-spacing:.04em}
-.hookq{margin-top:8px;font:700 clamp(25px,6vw,36px)/1.4 var(--serif);letter-spacing:.03em;text-wrap:balance}
-.take{margin-top:22px;padding-left:18px;border-left:2px solid var(--soft);font:500 clamp(18px,4.6vw,21px)/1.75 var(--serif)}
+/* ── 這一集 ── */
+.film{display:grid;gap:24px;margin-top:24px}
+.thumb{position:relative;display:block;width:min(62vw,250px);aspect-ratio:9/16;margin-inline:auto;border-radius:20px;overflow:hidden;background:#05070d;box-shadow:0 0 0 1px var(--rule),0 34px 80px -36px rgba(0,0,0,.8)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb span{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:11px 20px 11px 17px;border-radius:999px;background:var(--ink);color:#0b1020;font-size:16px;line-height:1.3;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.thumb svg{width:15px;height:15px;fill:currentColor}
+.thumb[disabled]{cursor:default}
+.thumb[disabled] img{filter:brightness(.42) saturate(.7)}
+.thumb[disabled] span{background:none;box-shadow:none;color:var(--ink);bottom:auto;top:50%;transform:translate(-50%,-50%);padding:0;font:700 21px/1.5 var(--serif);white-space:normal;width:9em;text-align:center;display:block}
+.ep{font-size:15px;color:var(--ink-2);letter-spacing:.04em}
+.hookq{margin-top:8px;font:700 clamp(24px,6vw,34px)/1.4 var(--serif);letter-spacing:.03em}
+.take{margin-top:18px;padding-left:18px;border-left:2px solid var(--soft);font:500 clamp(18px,4.6vw,21px)/1.75 var(--serif)}
 .hookq span,.take span{display:inline-block}
-.take small{display:block;margin-bottom:2px;font:400 13px/1.6 var(--sans);color:var(--ink-2)}
-.refs{margin-top:26px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
-.refs summary{width:fit-content;cursor:pointer;font-size:14.5px;color:var(--ink)}
+.take small{display:block;margin-bottom:2px;font:400 14px/1.6 var(--sans);color:var(--ink-2)}
+.refs{margin-top:22px;font-size:14px;line-height:1.7;color:var(--ink-2)}
+.refs summary{width:fit-content;cursor:pointer;font-size:15px;color:var(--ink)}
 .refs ol{display:grid;gap:7px;margin-top:12px;padding-left:1.6em}
 .refs a{color:var(--soft);text-underline-offset:3px;white-space:nowrap}
-.disc{margin-top:20px;font-size:13.5px;color:var(--ink-2)}
-@media(min-width:820px){
-  .film{grid-template-columns:360px minmax(0,1fr);column-gap:64px;align-items:start}
-  .film .words{padding-top:26px}
+.disc{margin-top:18px;font-size:14px;color:var(--ink-2)}
+@media(min-width:760px){
+  .film{grid-template-columns:260px minmax(0,1fr);column-gap:56px;align-items:start}
+  .thumb{width:260px}
 }
 
-/* ── 全年 ── */
-.seasons{display:grid;gap:34px;margin-top:28px}
-.season h3{display:flex;align-items:baseline;gap:12px;font-size:13.5px;font-weight:400;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.season h3 b{font:700 24px/1 var(--serif);color:var(--ink)}
-.season ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;padding:0;list-style:none}
-.tb{position:relative;display:grid;gap:3px;align-content:start;width:100%;min-height:92px;padding:13px 12px 12px;border:1px solid var(--rule);border-radius:12px;text-align:left;transition:border-color .2s,background-color .2s}
-.tb:hover{border-color:var(--ink-3)}
-.tn{font:700 21px/1.2 var(--serif);letter-spacing:.06em}
-.td,.tt{font-size:12.5px;line-height:1.4;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.tb.soon .tn{color:var(--ink-2)}
-.tb.soon::after{content:"";position:absolute;top:12px;right:12px;width:7px;height:7px;border:1px solid var(--ink-3);border-radius:50%}
-.tb.view{background:rgba(246,241,231,.08);border-color:var(--ink-3)}
-.tb.now{border-color:var(--soft)}
-.tb.now .td{color:var(--soft)}
-@media(min-width:900px){.seasons{grid-template-columns:1fr 1fr;column-gap:56px}}
+/* ── 二十四題 ── */
+.seasons{display:grid;gap:36px;margin-top:26px}
+.season h3{display:flex;align-items:baseline;gap:12px;font-size:14px;font-weight:400;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.season h3 b{font:700 26px/1 var(--serif);color:var(--ink)}
+.season ol{margin-top:10px;padding:0;list-style:none}
+.row{display:grid;grid-template-columns:3.1em minmax(0,1fr) auto;column-gap:12px;align-items:baseline;width:100%;padding:13px 2px 14px;border-top:1px solid var(--rule);text-align:left}
+.season li:last-child .row{border-bottom:1px solid var(--rule)}
+.rn{font:700 19px/1.4 var(--serif);letter-spacing:.06em}
+.rq{font-size:16px;line-height:1.6}
+.rs{font-size:13.5px;line-height:1.6;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.soon .rn,.row.soon .rq{color:var(--ink-2)}
+.row.open .rs{color:var(--ink)}
+.row.seen .rs::before,.row.open .rs::before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;background:linear-gradient(135deg,var(--b1),var(--b2))}
+.row.open .rs::before{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.row.cur .rn{color:var(--sun)}
+.row:hover .rq{text-decoration:underline;text-decoration-color:var(--ink-3);text-underline-offset:5px}
+.allcal{margin-top:26px;font-size:15px;color:var(--ink-2)}
+.allcal a{color:var(--ink);text-underline-offset:5px;text-decoration-color:var(--ink-3)}
+@media(min-width:900px){.seasons{grid-template-columns:1fr 1fr;column-gap:64px}}
 
 /* ── 出處 ── */
-.about{margin-top:84px;padding:40px 0 72px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--ink-2)}
+.about{margin-top:80px;padding:40px 0 72px;border-top:1px solid var(--rule);font-size:15px;color:var(--ink-2)}
 .about h2{font:700 22px/1.3 var(--serif);letter-spacing:.06em;color:var(--ink)}
 .about dl{display:grid;gap:22px;margin-top:22px;max-width:44em}
-.about dt{font:700 16px/1.5 var(--serif);letter-spacing:.04em;color:var(--ink)}
+.about dt{font:700 17px/1.5 var(--serif);letter-spacing:.04em;color:var(--ink)}
 .about dd{margin-top:4px}
-.about q{quotes:none;font:500 15.5px/1.8 var(--serif);color:var(--ink)}
+.about q{quotes:none;font:500 16px/1.8 var(--serif);color:var(--ink)}
 .about a{color:var(--soft);text-underline-offset:3px}
+
+/* ── 放映 ── */
+.th{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:minmax(0,1fr) auto;padding-top:env(safe-area-inset-top);background:#050a18 radial-gradient(120% 80% at 50% 30%,var(--tha,#12234a),#050a18 78%);text-align:center}
+.frame{position:relative;align-self:center;justify-self:center;height:min(100%,177.78vw);aspect-ratio:9/16;overflow:hidden;background:#05070d}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame video{opacity:0;transition:opacity .35s}
+.th.live .frame video{opacity:1}
+.tap{position:absolute;inset:0;display:grid;place-items:center}
+.tap svg{width:74px;height:74px;padding:22px 20px 22px 24px;border-radius:50%;background:rgba(5,9,20,.55);fill:var(--ink);opacity:0;transition:opacity .2s}
+.th.paused .tap svg{opacity:1}
+.ov{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:12px;padding:28px;background:rgba(6,8,16,.8)}
+.th[data-s="load"] .loadv,.th[data-s="err"] .errv{display:grid}
+.ov strong{font:700 22px/1.4 var(--serif);letter-spacing:.04em}
+.ov span{font-size:15px;color:var(--ink-2)}
+.ov button{margin-top:6px;padding:9px 20px;border-radius:999px;border:1px solid var(--ink-3);font-size:15px}
+.lb{width:160px;height:3px;border-radius:2px;background:var(--rule);overflow:hidden}
+.lb i{display:block;height:100%;width:0;background:var(--soft)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:min(100%,560px);margin-inline:auto;padding:8px 16px calc(10px + env(safe-area-inset-bottom))}
+.ctl button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.ctl svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mid{display:grid;gap:3px}
+.chip{font-size:14.5px;line-height:1.4;color:var(--ink)}
+.seek{-webkit-appearance:none;appearance:none;width:100%;height:22px;margin:0;background:none;cursor:pointer}
+.seek::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--sun) var(--p,0%),rgba(246,241,231,.28) var(--p,0%))}
+.seek::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--sun) var(--p,0%),rgba(246,241,231,.28) var(--p,0%))}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-5px;border-radius:50%;background:var(--sun);border:0}
+.seek::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--sun);border:0}
+@media(min-width:900px){.frame{border-radius:18px;height:min(100% - 24px,177.78vw)}}
+
+/* ── 分享 ── */
+.sh{position:fixed;inset:0;z-index:60;display:grid;align-items:end;justify-items:center;background:rgba(3,6,16,.66)}
+.sheet{width:min(100%,480px);max-height:94%;overflow:auto;padding:20px 20px calc(22px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#f6f1e7;color:#14203c;text-align:left;animation:rise .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.sheet h2{font:700 22px/1.4 var(--serif);letter-spacing:.03em}
+.card{margin-top:14px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(20,32,60,.12)}
+.card img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;background:#12234a}
+.msg{padding:12px 14px 13px;font-size:15.5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg i{font-style:normal;color:#4a5878}
+.shb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.shb>*{display:grid;place-items:center;min-height:52px;padding:6px 10px;border-radius:14px;border:1px solid rgba(20,32,60,.26);font-size:16.5px;text-decoration:none;line-height:1.3}
+.shb .line{grid-column:1/-1;background:#14203c;border-color:#14203c;color:#f6f1e7}
+.shb .wide{grid-column:1/-1}
+.shx{display:block;margin:12px auto 0;padding:6px 14px;font-size:15px;color:#4a5878}
+.shn{margin-top:10px;font-size:13.5px;line-height:1.6;color:#4a5878}
+.sheet :focus-visible{outline-color:#3452a8}
+@media(min-width:700px){.sh{align-items:center}.sheet{border-radius:24px}}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="sky" aria-hidden="true"><i></i><i></i></div>
+<header class="hero" id="top">
+  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="top"><span class="mark">節氣的免疫學</span><button class="jump" id="jump" type="button">全年節氣</button></div>
-    <p class="when" id="when">&nbsp;</p>
-    <h1 class="lead" id="lead">現在是</h1>
-    <div class="dial">
-      <svg viewBox="-200 -200 400 400" id="ring" aria-hidden="true"></svg>
-      <div class="core" aria-hidden="true"><b id="core"></b></div>
+    <div class="top"><span class="mark">節氣的免疫學</span><button class="jump" id="jump" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9" id="pring" pathLength="24" stroke-dasharray="24" stroke-dashoffset="24"/></svg><span id="pnum"></span></button></div>
+    <p class="now" id="nowL">&nbsp;</p>
+  </div>
+  <div class="stage">
+    <div class="dial" id="dial">
+      <svg viewBox="-200 -200 400 400" id="ring" role="group" aria-label="二十四節氣環"></svg>
+      <svg viewBox="-200 -200 400 400" id="over" class="over" aria-hidden="true"></svg>
+      <h1 class="core" id="coreBox"><b id="core"></b></h1>
+      <div class="sun" id="sun" tabindex="0" role="slider" aria-label="太陽在節氣環上的位置，左右鍵可以換節氣" aria-valuemin="1" aria-valuemax="24"><i></i></div>
     </div>
-    <p class="pent" id="pent">&nbsp;</p>
-    <p class="dayn" id="dayn">&nbsp;</p>
-    <div><button class="back" id="back" type="button" hidden>回到現在的節氣</button><button class="go" id="go" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1.5v17l14-8.5z"/></svg><span id="got"></span></button></div>
-    <dl class="facts">
-      <div><dt>節氣開始</dt><dd id="f1"></dd></div>
-      <div><dt>現在的太陽黃經</dt><dd id="lam"></dd></div>
-      <div><dt id="f3l">下一個節氣</dt><dd id="f3"></dd></div>
-    </dl>
+    <section class="ask" id="ask" aria-live="polite"></section>
   </div>
   <div class="horizon" aria-hidden="true"></div>
 </header>
-<main>
+<main id="main">
+  <div class="wrap"><dl class="facts">
+    <div><dt id="f1l">節氣開始</dt><dd id="f1"></dd></div>
+    <div><dt>太陽現在的黃經</dt><dd id="lam"></dd></div>
+    <div><dt>月亮，環上的白點</dt><dd id="moonT"></dd></div>
+    <div><dt id="f3l">下一個節氣</dt><dd id="f3"></dd></div>
+  </dl></div>
   <section class="sec wrap" id="hou" aria-labelledby="houH">
     <h2 id="houH"></h2>
     <p class="gloss" id="gloss"></p>
@@ -220,45 +337,67 @@ h1,h2,h3,p,ol,dl,dd,blockquote{margin:0}
   <section class="sec wrap" id="film" aria-labelledby="filmH">
     <h2 id="filmH"></h2>
     <div class="film">
-      <div class="player" id="player" data-s="idle">
-        <img id="poster" alt="" width="720" height="1280">
-        <video id="vid" playsinline preload="none"></video>
-        <button class="pbtn" id="pbtn" type="button"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5v15l13-7.5z"/></svg>播放影片</span></button>
-        <div class="ov lockv"><strong id="lockt"></strong><span>每個節氣一集，節氣當天上線。</span><button type="button" id="lockb">看現在的節氣</button></div>
-        <div class="ov loadv"><strong>影片載入中</strong><div class="bar"><i id="bar"></i></div></div>
-        <div class="ov errv"><strong>影片沒有載入成功</strong><span>請確認網路連線，再試一次。</span><button type="button" id="retry">再試一次</button></div>
-      </div>
-      <div class="words">
+      <button class="thumb" id="thumb" type="button"><img id="poster" alt="" width="720" height="1280" loading="lazy"><span id="thumbT"></span></button>
+      <div>
         <p class="ep" id="ep"></p>
         <h3 class="hookq" id="hookq"></h3>
         <p class="take" id="take"></p>
-        <details class="refs" id="refs" open></details>
+        <details class="refs" id="refs"></details>
         <p class="disc">影片是衛教資訊，不能取代看診。身體有狀況，請找醫師。</p>
       </div>
     </div>
   </section>
-  <section class="sec wrap" id="year" aria-labelledby="yearH">
-    <h2 id="yearH">二十四節氣</h2>
-    <p class="sub">每個節氣一集影片，節氣當天上線。選一個節氣，看它的三候。右上角有小圓圈的，影片還沒上線。</p>
+  <section class="sec wrap" id="all" aria-labelledby="allH">
+    <h2 id="allH">二十四題</h2>
+    <p class="sub" id="allS"></p>
     <div class="seasons" id="seasons"></div>
+    <p class="allcal">怕忘記？把全年的揭曉日加進行事曆：<a href="c/all.ics">下載行事曆檔</a></p>
   </section>
+
 </main>
 <footer class="about">
   <div class="wrap">
     <h2>出處與說明</h2>
     <dl>
+      <div><dt>先猜再看</dt><dd>二十四個節氣，二十四題。答案都在當集的影片裡，醫學內容依據各集所列的文獻。你猜了什麼、看過哪幾集，只存在這台裝置的瀏覽器裡。按分享的時候，連結會帶上你猜的答案。</dd></div>
+      <div><dt>環裡的星空</dt><dd>環是黃道，太陽一年走一圈，每 15° 一個節氣。環裡環外的星星、銀河與月亮，都在真實的位置上：以北黃極為中心，抬頭看的方向。細線是二十八宿，環裡較亮的一條是北斗。星表、銀河與中國星官的資料取自 <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a>。</dd></div>
       <div><dt>古籍</dt><dd>五天一候、全年七十二候的排法，見於《逸周書・時訓解》：<q>立春之日，東風解凍，又五日，蟄蟲始振，又五日，魚上冰。</q>本頁每一候的「古」，引自元代吳澄《月令七十二候集解》。原文可在維基文庫查閱：<a href="https://zh.wikisource.org/wiki/%E6%9C%88%E4%BB%A4%E4%B8%83%E5%8D%81%E4%BA%8C%E5%80%99%E9%9B%86%E8%A7%A3" target="_blank" rel="noopener">月令七十二候集解</a>、<a href="https://zh.wikisource.org/wiki/%E9%80%B8%E5%91%A8%E6%9B%B8/%E5%8D%B7%E5%85%AD" target="_blank" rel="noopener">逸周書・時訓</a>、<a href="https://zh.wikisource.org/zh/%E7%A6%AE%E8%A8%98/%E6%9C%88%E4%BB%A4" target="_blank" rel="noopener">禮記・月令</a>。</dd></div>
       <div><dt>古人的北方，今天的台灣</dt><dd>吳澄在序裡就說過：<q>其禽獸草木，多出北方……故江南老師宿儒，亦難盡識。</q>七十二候記的是兩千多年前黃河流域的物候，和台灣的氣候不一定對得上。「今」用現代的氣象學與生物學，解釋古人當時看到的現象；古人說錯的地方，也照實說。</dd></div>
       <div><dt>候名的寫法</dt><dd>各版本用字略有出入，例如「雞乳」與「雞始乳」、「鷹始擊」與「鷹始摯」。本頁採通行的寫法。</dd></div>
       <div><dt>節氣怎麼算</dt><dd>太陽在黃道上每走 15° 是一個節氣。本頁依太陽視黃經計算每個節氣開始的時刻，並和中央氣象署的 <a href="https://www.cwa.gov.tw/Data/astronomy/2026cal.pdf" target="_blank" rel="noopener">2026 年</a>、<a href="https://www.cwa.gov.tw/Data/astronomy/2027cal.pdf" target="_blank" rel="noopener">2027 年</a>年曆逐一核對。節氣開始的那一天，整天都算這個節氣；之後每五天一候。</dd></div>
-      <div><dt>影片</dt><dd>Reels 系列「節氣裡的免疫學」，每個節氣一集，醫學內容依據各集所列的文獻。影片和本頁都是衛教資訊，不能取代看診。</dd></div>
+      <div><dt>影片</dt><dd>Reels 系列「節氣裡的免疫學」，每個節氣一集，節氣當天上線。影片和本頁都是衛教資訊，不能取代看診。</dd></div>
     </dl>
   </div>
 </footer>
+
+<div class="th" id="th" role="dialog" aria-modal="true" aria-label="影片" data-s="idle" hidden>
+  <div class="frame" id="frame">
+    <img id="fpo" alt="">
+    <video id="vid" playsinline webkit-playsinline preload="none"></video>
+    <button class="tap" id="tap" type="button" aria-label="暫停或繼續"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1.5v17l14-8.5z"/></svg></button>
+    <div class="ov loadv"><strong>影片載入中</strong><div class="lb"><i id="lb"></i></div></div>
+    <div class="ov errv"><strong>影片沒有載入成功</strong><span>請確認網路連線，再試一次。</span><button type="button" id="retry">再試一次</button></div>
+  </div>
+  <div class="ctl">
+    <button type="button" id="thx" aria-label="關閉影片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="mid"><span class="chip" id="chip"></span><input class="seek" id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="影片進度"></div>
+    <button type="button" id="mute" aria-label="靜音" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5" hidden/></svg></button>
+  </div>
+</div>
+
+<div class="sh" id="sh" role="dialog" aria-modal="true" aria-labelledby="shH" hidden>
+  <div class="sheet">
+    <h2 id="shH"></h2>
+    <div class="card"><img id="shI" alt=""><p class="msg" id="shM"></p></div>
+    <div class="shb"><a class="line" id="shL" target="_blank" rel="noopener">用 LINE 傳</a><button type="button" id="shC">複製連結</button><button type="button" id="shO">其他 App</button></div>
+    <p class="shn" id="shN" hidden></p>
+    <button class="shx" id="shX" type="button">先不傳</button>
+  </div>
+</div>
 <noscript><p style="padding:24px">這個頁面需要開啟 JavaScript，才能算出現在的節氣。</p></noscript>
 <script>
 (()=>{"use strict";
-const D={"terms":[{"n":"春分","s":"chunfen","g":"分者，半也。此當九十日之半，故謂之分。","t":"太陽到達黃經 0°，直射赤道，全球晝夜幾乎等長。","h":[["玄鳥至","高誘曰：春分而來，秋分而去也。","玄鳥是燕子。家燕在東南亞等地度冬，春天北返繁殖，常回到去年的屋簷下築巢。台灣騎樓下的燕巢，也在這個時節熱鬧起來。"],["雷乃發聲","陰陽相薄為雷，至此，四陽漸盛，猶有陰焉，則相薄乃發聲矣。","打雷需要旺盛的對流。春天地面受熱，暖濕空氣上升，遇上高空還很冷的空氣，積雨雲發展起來，雲裡的電荷放電，就有雷。冬天空氣穩定，所以少雷。"],["始電","《公羊傳》曰：電者，雷光是也。","閃電和雷聲來自同一次放電：閃電把空氣瞬間加熱到上萬度，空氣急速膨脹，發出雷聲。光比聲音快得多，所以先看到閃電，才聽到雷。"]],"no":"10","tp":"免疫平衡","q":["免疫力，","真的越強越好？"],"a":["免疫力不必更強，","平衡就好。"],"r":[["Kim VHD, et al. Allergy Asthma Clin Immunol. 2025;20(Suppl 3):76.","https://pubmed.ncbi.nlm.nih.gov/39780212/"],["Galli SJ, et al. Nature. 2008;454(7203):445-54.","https://pubmed.ncbi.nlm.nih.gov/18650915/"],["Sakaguchi S, et al. Annu Rev Immunol. 2020;38:541-566.","https://pubmed.ncbi.nlm.nih.gov/32017635/"],["Hemilä H, Chalker E. Cochrane Database Syst Rev. 2013;(1):CD000980.","https://pubmed.ncbi.nlm.nih.gov/23440782/"],["Prather AA, et al. Sleep. 2015;38(9):1353-9.","https://pubmed.ncbi.nlm.nih.gov/26118561/"],["Nieman DC, et al. Br J Sports Med. 2011;45(12):987-92.","https://pubmed.ncbi.nlm.nih.gov/21041243/"],["Arcavi L, Benowitz NL. Arch Intern Med. 2004;164(20):2206-16.","https://pubmed.ncbi.nlm.nih.gov/15534156/"],["Faden DF, et al. ACR Open Rheumatol. 2024;6(12):820-825.","https://pubmed.ncbi.nlm.nih.gov/39233452/"],["Bax CE, et al. J Am Acad Dermatol. 2021;84(4):1051-1058.","https://pubmed.ncbi.nlm.nih.gov/32553683/"],["Lee AN, Werth VP. Arch Dermatol. 2004;140(6):723-7.","https://pubmed.ncbi.nlm.nih.gov/15210464/"]],"c":{"a":"#181b49","b":"#34357f","h":"#6f467b","v":"#804b7a","g":"#0e102a","b1":"#f08aa8","b2":"#7c8cf2","s":"#909df4","sg":"rgba(144,157,244,.22)"}},{"n":"清明","s":"qingming","g":"物至此時皆以潔齊而清明矣。","t":"太陽到達黃經 15°。天氣轉暖，草木新綠，景物清朗。","h":[["桐始華","今始華者，乃白桐耳。","《集解》說這裡的桐是白桐，也就是泡桐，先開花、後長葉。台灣四、五月滿山的油桐花是另一種桐，花期晚一些。"],["田鼠化為鴽","鴽，鶉也，似鴿而小。","候名裡的這種鳥，是鵪鶉一類的小鳥。天氣變熱，田鼠躲回地下，田裡換成鵪鶉出沒，古人把一消一長看成互變。這是當時的「化生」觀念，在生物學上並不成立。"],["虹始見","雲薄漏日，日照雨滴則虹生焉。","這句古注幾乎就是現代的答案。陽光進入雨滴，經過折射、反射、再折射，不同顏色偏折的角度不同，就分成七彩。春天雨後常出太陽，所以開始看得到虹。"]],"no":"11","tp":"運動","q":["常運動的人，","真的比較少感冒？"],"a":["你出門走走，","免疫也出門巡邏。"],"r":[["Nieman DC, et al. Br J Sports Med. 2011;45(12):987-92.","https://pubmed.ncbi.nlm.nih.gov/21041243/"],["Chastin SFM, et al. Sports Med. 2021;51(8):1673-1686.","https://pubmed.ncbi.nlm.nih.gov/33877614/"],["Nieman DC, Wentz LM. J Sport Health Sci. 2019;8(3):201-217.","https://pubmed.ncbi.nlm.nih.gov/31193280/"],["Bull FC, et al. Br J Sports Med. 2020;54(24):1451-1462.","https://pubmed.ncbi.nlm.nih.gov/33239350/"],["Regnaux JP, et al. Cochrane Database Syst Rev. 2019;10(10):CD011321.","https://pubmed.ncbi.nlm.nih.gov/31578051/"],["Rausch Osthoff AK, et al. Ann Rheum Dis. 2018;77(9):1251-1260.","https://pubmed.ncbi.nlm.nih.gov/29997112/"],["Sieper J, et al. Ann Rheum Dis. 2009;68(6):784-8.","https://pubmed.ncbi.nlm.nih.gov/19147614/"],["Rudwaleit M, et al. Ann Rheum Dis. 2009;68(6):777-83.","https://pubmed.ncbi.nlm.nih.gov/19297344/"]],"c":{"a":"#14284f","b":"#1f5a78","h":"#286e6f","v":"#2c766b","g":"#0c162c","b1":"#3fb58a","b2":"#4f9ee8","s":"#6aadec","sg":"rgba(106,173,236,.22)"}},{"n":"穀雨","s":"guyu","g":"自雨水後，土膏脈動，今又雨其穀于水也。","t":"太陽到達黃經 30°。春季最後一個節氣，雨水增多，正好播種。","h":[["萍始生","萍，水草也，與水相平，故曰萍。","浮萍是長得最快的開花植物之一，靠葉狀體不斷分裂來繁殖。水溫夠、養分足的時候，幾天就能多一倍，最快不到兩天，池塘很快就鋪滿。"],["鳴鳩拂其羽","蓋當三月之時，趨農急矣，鳩乃追逐而鳴。","鳩是布穀鳥。雄鳥在繁殖季一邊叫、一邊振翅追逐。牠的叫聲聽起來像「布穀、布穀」，又剛好碰上播種的時節，農人就把牠當成催耕的鬧鐘。"],["戴勝降于桑","頭上有勝毛。","戴勝是頭上有扇形羽冠的鳥，春天在樹洞裡築巢，常在桑樹等大樹間活動。桑葉長成、戴勝出現，就是該養蠶的訊號。在台灣，金門最容易看到牠。"]],"no":"12","tp":"膳食纖維","q":["你的腸道菌，","今天吃飽了嗎？"],"a":["你吃全穀，","腸道菌也開飯。"],"r":[["Koh A, et al. Cell. 2016;165(6):1332-1345.","https://pubmed.ncbi.nlm.nih.gov/27259147/"],["So D, et al. Am J Clin Nutr. 2018;107(6):965-983.","https://pubmed.ncbi.nlm.nih.gov/29757343/"],["Smith PM, et al. Science. 2013;341(6145):569-73.","https://pubmed.ncbi.nlm.nih.gov/23828891/"],["Furusawa Y, et al. Nature. 2013;504(7480):446-50.","https://pubmed.ncbi.nlm.nih.gov/24226770/"],["Desai MS, et al. Cell. 2016;167(5):1339-1353.","https://pubmed.ncbi.nlm.nih.gov/27863247/"],["Reynolds A, et al. Lancet. 2019;393(10170):434-445.","https://pubmed.ncbi.nlm.nih.gov/30638909/"]],"c":{"a":"#152a4d","b":"#27566f","h":"#426c5c","v":"#497356","g":"#0c182c","b1":"#5aa9e6","b2":"#6fbf73","s":"#6fbf73","sg":"rgba(111,191,115,.22)"}},{"n":"立夏","s":"lixia","g":"夏，假也。物至此時皆假大也。","t":"太陽到達黃經 45°。夏季從這天起算；「假」是大，萬物到這時都長大了。","h":[["螻蟈鳴","螻蟈，小蟲，生穴土中，好夜出，今人謂之土狗是也。","螻蟈是什麼，古人就有兩種說法：鄭玄說是蛙，《集解》說是螻蛄，也就是土狗。兩者都在初夏的夜裡鳴叫，而且都是雄性在求偶；氣溫越高，叫得越勤。"],["蚯蚓出","陰而屈者，乘陽而伸見也。","蚯蚓用皮膚呼吸，皮膚必須保持濕潤。初夏土壤溫暖、雨水多，牠們活動到地表附近；大雨過後更會整條爬出來，可能是因為土裡積水、不好呼吸。"],["王瓜生","王瓜處處有之，生平野、田宅及牆垣。","王瓜是葫蘆科的野生藤蔓，不是餐桌上的黃瓜。藤本植物把養分用在抽長而不是長粗，靠捲鬚攀著別人往上爭陽光，初夏高溫多雨時長得飛快。"]],"no":"13","tp":"防曬","q":["曬太陽時，","皮膚在忙什麼？"],"a":["你做好防曬，","皮膚就少加班。"],"r":[["Estadt SN, et al. J Invest Dermatol. 2022;142(3 Pt B):849-856.","https://pubmed.ncbi.nlm.nih.gov/34167786/"],["Bernard JJ, et al. Nat Rev Immunol. 2019;19(11):688-701.","https://pubmed.ncbi.nlm.nih.gov/31213673/"],["Hughes MC, et al. Ann Intern Med. 2013;158(11):781-90.","https://pubmed.ncbi.nlm.nih.gov/23732711/"],["Green AC, et al. J Clin Oncol. 2011;29(3):257-63.","https://pubmed.ncbi.nlm.nih.gov/21135266/"],["Petersen B, Wulf HC. Photodermatol Photoimmunol Photomed. 2014;30(2-3):96-101.","https://pubmed.ncbi.nlm.nih.gov/24313722/"],["Kuhn A, et al. J Am Acad Dermatol. 2011;64(1):37-48.","https://pubmed.ncbi.nlm.nih.gov/21167404/"],["Parodis I, et al. Ann Rheum Dis. 2024;83(6):720-729.","https://pubmed.ncbi.nlm.nih.gov/37433575/"]],"c":{"a":"#10306a","b":"#1b5f93","h":"#3e6886","v":"#b98759","g":"#0a1a3a","b1":"#ffb347","b2":"#ff7a59","s":"#ff8566","sg":"rgba(255,133,102,.22)"}},{"n":"小滿","s":"xiaoman","g":"小滿者，物至于此小得盈滿。","t":"太陽到達黃經 60°。麥類的籽粒開始飽滿，但還沒全熟。","h":[["苦菜秀","鮑氏曰：感火之氣而苦味成。","苦菜一般認為是菊科的野菜，這時長得最茂盛。苦味來自植物自己合成的防禦物質，讓昆蟲和草食動物不想吃。青黃不接的季節，人們照樣採來當菜。"],["靡草死","凡物感陽而生者則強而立，感陰而生者則柔而靡。","靡草是薺菜、葶藶這類細軟的小草。它們趁早春陽光還照得到地面時發芽、開花、結籽，入夏天熱就枯死，把種子留在土裡，是一種躲開酷暑的活法。"],["麥秋至","此于時雖夏，于麥則秋，故云麥秋也。","「秋」在這裡是成熟、收成的意思。冬小麥前一年秋天播種，以幼苗過冬，到初夏成熟，所以夏天是麥子的「秋天」。"]],"no":"14","tp":"保健食品","q":["節氣有小滿，","卻沒有大滿？"],"a":["保健食品，","剛好就好。"],"r":[["Wessels I, et al. Nutrients. 2017;9(12):1286.","https://pubmed.ncbi.nlm.nih.gov/29186856/"],["Broun ER, et al. JAMA. 1990;264(11):1441-3.","https://pubmed.ncbi.nlm.nih.gov/2094240/"],["Loftfield E, et al. JAMA Netw Open. 2024;7(6):e2418729.","https://pubmed.ncbi.nlm.nih.gov/38922615/"],["US Preventive Services Task Force. JAMA. 2022;327(23):2326-2333.","https://pubmed.ncbi.nlm.nih.gov/35727271/"],["ATBC Cancer Prevention Study Group. N Engl J Med. 1994;330(15):1029-35.","https://pubmed.ncbi.nlm.nih.gov/8127329/"],["Huang YS, et al. Hepatol Int. 2021;15(6):1456-1465.","https://pubmed.ncbi.nlm.nih.gov/34382132/"]],"c":{"a":"#123a3c","b":"#1c6a5c","h":"#2f7059","v":"#b19c41","g":"#0b2023","b1":"#4fb58a","b2":"#e9b83e","s":"#e9b83e","sg":"rgba(233,184,62,.22)"}},{"n":"芒種","s":"mangzhong","g":"謂有芒之種穀可稼種矣。","t":"太陽到達黃經 75°。有芒的穀類，該收的收、該種的種，農事最忙。","h":[["螳螂生","一殼百子，至此時則破殼而出。","螳螂前一年秋天把卵產在泡沫狀的卵鞘裡，泡沫變硬後像一層保溫殼，卵就在裡面過冬。初夏氣溫夠高，上百隻小螳螂一起孵化，一出生就會捕食。"],["鵙始鳴","百勞以五月鳴，其聲鵙鵙然，故以之立名。","鵙是伯勞，名字來自牠粗啞的叫聲。伯勞是小型的掠食性鳥類，會把獵物插在樹枝尖刺上存放。台灣最熟悉的是紅尾伯勞，每年九月過境恆春半島。"],["反舌無聲","反舌感陽而發，遇微陰而無聲也。","反舌是百舌鳥，一般認為是烏鶇，會模仿其他鳥的叫聲。鳥類鳴唱主要是為了求偶和守地盤，繁殖期一過，雄性荷爾蒙下降，歌聲就停了。"]],"no":"15","tp":"壓力","q":["一忙起來，","就容易感冒？"],"a":["忙歸忙，","讓免疫喘口氣。"],"r":[["Cohen S, et al. N Engl J Med. 1991;325(9):606-12.","https://pubmed.ncbi.nlm.nih.gov/1713648/"],["Segerstrom SC, Miller GE. Psychol Bull. 2004;130(4):601-30.","https://pubmed.ncbi.nlm.nih.gov/15250815/"],["Cohen S, et al. Proc Natl Acad Sci U S A. 2012;109(16):5995-9.","https://pubmed.ncbi.nlm.nih.gov/22474371/"],["Kiecolt-Glaser JK, et al. Lancet. 1995;346(8984):1194-6.","https://pubmed.ncbi.nlm.nih.gov/7475659/"],["Pedersen AF, et al. Brain Behav Immun. 2009;23(4):427-33.","https://pubmed.ncbi.nlm.nih.gov/19486657/"]],"c":{"a":"#2a2152","b":"#573a80","h":"#7e5572","v":"#d08d56","g":"#17132e","b1":"#8e6bd8","b2":"#f0a24a","s":"#f0a24a","sg":"rgba(240,162,74,.22)"}},{"n":"夏至","s":"xiazhi","g":"萬物于此皆假大而至極也。","t":"太陽到達黃經 90°，直射北回歸線。北半球白天最長；嘉義、花蓮一帶正午幾乎沒有影子。","h":[["鹿角解","夏至一陰生，感陰氣而鹿角解。解，角退落也。","鹿角是骨質，每年脫落、再長新的。調控它的是日照長度：光週期改變雄性荷爾蒙，荷爾蒙降低時，角的基部被吸收而脫落。古人說「感陰氣」，換成現代的話就是感光。"],["蜩始鳴","雄者能鳴，雌者無聲，今俗稱知了是也。","蜩是蟬。蟬的若蟲在地下吸食樹根汁液，住上好幾年，等土溫夠高才鑽出來羽化。會叫的只有雄蟬，用腹部的發音器振動出聲，為的是吸引雌蟬。這一點古注說對了。"],["半夏生","半夏，藥名，居夏之半而生，故名。","半夏是天南星科的小草，喜歡陰濕，在夏季過半時冒出來。塊莖是常用中藥，但生的有毒，會刺激口腔和喉嚨，入藥前必須先炮製。"]],"no":"16","tp":"睡眠","q":["夏至夜最短，","你睡滿 7 小時嗎？"],"a":["夜再短，","也要好好睡。"],"r":[["Prather AA, et al. Sleep. 2015;38(9):1353-9.","https://pubmed.ncbi.nlm.nih.gov/26118561/"],["Dimitrov S, et al. J Exp Med. 2019;216(3):517-526.","https://pubmed.ncbi.nlm.nih.gov/30755455/"],["Besedovsky L, et al. Physiol Rev. 2019;99(3):1325-1380.","https://pubmed.ncbi.nlm.nih.gov/30920354/"],["Spiegel K, et al. Curr Biol. 2023;33(5):998-1005.e2.","https://pubmed.ncbi.nlm.nih.gov/36917932/"],["Hirshkowitz M, et al. Sleep Health. 2015;1(1):40-43.","https://pubmed.ncbi.nlm.nih.gov/29073412/"],["Qaseem A, et al. Ann Intern Med. 2016;165(2):125-33.","https://pubmed.ncbi.nlm.nih.gov/27136449/"],["Dubois JM, et al. Rev Prat. 2024;74(3):260-265.","https://pubmed.ncbi.nlm.nih.gov/38551862/"]],"c":{"a":"#26347f","b":"#19255f","h":"#101947","v":"#0e1540","g":"#151c44","b1":"#4f6bdc","b2":"#ffc24a","s":"#ffc24a","sg":"rgba(255,194,74,.22)"}},{"n":"小暑","s":"xiaoshu","g":"月初為小，月中為大，今則熱氣猶小也。","t":"太陽到達黃經 105°。已經很熱，但還沒到最熱。","h":[["溫風至","至，極也，溫熱之風至此而極矣。","夏季風從海上吹來，又熱又濕。空氣裡水氣多，汗不容易蒸發，身體散熱變難，體感溫度比氣溫高。這時連風都是熱的。"],["蟋蟀居壁","此時羽翼稍成，居穴之壁，至七月則遠飛而在野矣。","蟋蟀不經過蛹期，若蟲一次次蛻皮長大。這時翅膀還沒長全，不能飛也不能鳴，就躲在洞穴、牆縫等陰涼處，等最後一次蛻皮後才到野外鳴叫求偶。"],["鷹始擊","殺氣未肅，鷙猛之鳥始習于擊，迎殺氣也。","這一候也寫作「鷹始摯」或「鷹乃學習」。春天孵出的雛鷹這時羽毛長齊，離巢練習飛行和撲擊。獵捕的技巧要靠反覆練習，剛離巢的幼鳥常常失手。"]],"no":"17","tp":"蚊子包","q":["蚊子包，","為什麼會腫？"],"a":["腫，是免疫在工作；","防蚊，是你的工作。"],"r":[["Reunala T, et al. Ann Med. 1994;26(4):301-6.","https://pubmed.ncbi.nlm.nih.gov/7946248/"],["Karppinen A, et al. Allergy. 2002;57(6):534-7.","https://pubmed.ncbi.nlm.nih.gov/12028119/"],["Peng Z, Simons FE. Int Arch Allergy Immunol. 2004;133(2):198-209.","https://pubmed.ncbi.nlm.nih.gov/14963366/"],["Fradin MS, Day JF. N Engl J Med. 2002;347(1):13-8.","https://pubmed.ncbi.nlm.nih.gov/12097535/"],["De Obaldia ME, et al. Cell. 2022;185(22):4099-4116.e13.","https://pubmed.ncbi.nlm.nih.gov/36261039/"]],"c":{"a":"#3d1438","b":"#7a2349","h":"#a44645","v":"#dc753f","g":"#200c21","b1":"#e2407f","b2":"#ffb347","s":"#ffb347","sg":"rgba(255,179,71,.22)"}},{"n":"大暑","s":"dashu","g":"月初為小，月中為大。","t":"太陽到達黃經 120°。一年最熱的時段，也是午後雷陣雨和颱風的季節。","h":[["腐草為螢","離明之極，則幽陰至微之物亦化而為明也。","螢火蟲不是腐草變的。牠把卵產在潮濕的草叢和落葉間，幼蟲也住在那裡，羽化後從草堆飛出來，看起來就像草變成了螢。發光是體內螢光素的化學反應，用來求偶。"],["土潤溽暑","溽，濕也，土之氣潤，故蒸鬱而為濕。","溽暑就是濕熱。高溫讓土壤和地面的水大量蒸發，空氣濕度升高。濕度一高，汗排不掉，同樣的氣溫更容易中暑；黴菌和塵蟎也長得更好。"],["大雨時行","前候濕暑之氣蒸鬱，今候則大雨時行，以退暑也。","地面被曬熱，濕熱空氣快速上升，午後發展成積雨雲，下起又急又大的雷陣雨，雨後氣溫明顯下降。在台灣，這時還要加上颱風帶來的豪雨。"]],"no":"18","tp":"發燒與中暑","q":["發燒和中暑，","差在哪？"],"a":["發燒，是調高設定；","中暑，是散熱失靈。"],"r":[["Fischler MP, Reinhart WH. Schweiz Med Wochenschr. 1997;127(20):864-70.","https://pubmed.ncbi.nlm.nih.gov/9289813/"],["Evans SS, et al. Nat Rev Immunol. 2015;15(6):335-49.","https://pubmed.ncbi.nlm.nih.gov/25976513/"],["Walter EJ, et al. Crit Care. 2016;20(1):200.","https://pubmed.ncbi.nlm.nih.gov/27411542/"],["Bouchama A, et al. Nat Rev Dis Primers. 2022;8(1):8.","https://pubmed.ncbi.nlm.nih.gov/35115565/"],["Gaudio FG, Grissom CK. J Emerg Med. 2016;50(4):607-16.","https://pubmed.ncbi.nlm.nih.gov/26525947/"]],"c":{"a":"#0f3a78","b":"#1f6cb0","h":"#1f6cb0","v":"#c89653","g":"#0a2041","b1":"#ff7a3c","b2":"#ffc93c","s":"#ffc93c","sg":"rgba(255,201,60,.22)"}},{"n":"立秋","s":"liqiu","g":"秋，揫也。物于此而揫斂也。","t":"太陽到達黃經 135°。秋季從這天起算；台灣這時仍是盛夏。","h":[["涼風至","西方淒清之風曰涼風，溫變而涼氣始肅也。","立秋後白天繼續變短，地面每天收到的熱量減少，北方開始有冷空氣南下，華北早晚吹起涼風。台灣緯度低、四面環海，這時還感覺不到。"],["白露降","大雨之後，清涼風來，而天氣下降，茫茫而白者，尚未凝珠，故曰白露。","夜裡地面散熱降溫，貼近地面的空氣降到露點，水氣就凝結出來。古注說「茫茫而白、尚未凝珠」，寫的像是清晨貼著地面的霧氣，比露珠早一步出現。"],["寒蟬鳴","寒蟬，《爾雅》曰寒螿，蟬小而青紫者。","寒蟬是比較晚出現的蟬，夏末秋初才羽化、鳴叫。不同種的蟬出土時間錯開，從初夏到秋天輪流登場。聽到寒蟬，表示蟬的季節快結束了。"]],"no":"19","tp":"脂肪與發炎","q":["脂肪太多，","身體會發炎？"],"a":["秋膘不必貼；","少點脂肪，少點發炎。"],"r":[["Weisberg SP, et al. J Clin Invest. 2003;112(12):1796-808.","https://pubmed.ncbi.nlm.nih.gov/14679176/"],["Hotamisligil GS. Nature. 2006;444(7121):860-7.","https://pubmed.ncbi.nlm.nih.gov/17167474/"],["Visser M, et al. JAMA. 1999;282(22):2131-5.","https://pubmed.ncbi.nlm.nih.gov/10591334/"],["Qin B, et al. Arthritis Res Ther. 2015;17(1):86.","https://pubmed.ncbi.nlm.nih.gov/25890172/"],["Selvin E, et al. Arch Intern Med. 2007;167(1):31-9.","https://pubmed.ncbi.nlm.nih.gov/17210875/"]],"c":{"a":"#113538","b":"#1d5a56","h":"#476a54","v":"#b5944e","g":"#0a1d21","b1":"#2a9d8f","b2":"#e9b44c","s":"#e9b44c","sg":"rgba(233,180,76,.22)"}},{"n":"處暑","s":"chushu","g":"處，止也。暑氣至此而止矣。","t":"太陽到達黃經 150°。「處」是止，暑氣到這裡開始消退。","h":[["鷹乃祭鳥","鷹感其氣始捕擊諸鳥，然必先祭之。","入秋後小鳥數量多，剛學會獵捕的幼鷹也加入，猛禽捕獵頻繁。有些猛禽會把一時吃不完的獵物放著，古人看成先陳列、祭拜，再享用。"],["天地始肅","秋者，陰之始，故曰天地始肅。","「肅」是收斂、清冷。日照變短，植物把葉子裡的養分收回枝幹和根部，不再抽新芽；空氣裡的水氣減少，天空顯得又高又清。"],["禾乃登","稻秫苽粱之屬皆禾也。","禾是稻、黍、粱等穀類的總稱，「登」是成熟。穀粒在這時完成充實，含水量下降，就可以收割。台灣的稻作一年兩期，節奏和古書寫的華北不同。"]],"no":"20","tp":"拜拜的煙","q":["拜拜的煙，","呼吸道怎麼擋？"],"a":["心誠則靈；","少點煙，多口好空氣。"],"r":[["Bustamante-Marin XM, Ostrowski LE. Cold Spring Harb Perspect Biol. 2017;9(4):a028241.","https://pubmed.ncbi.nlm.nih.gov/27864314/"],["Tilley AE, et al. Annu Rev Physiol. 2015;77:379-406.","https://pubmed.ncbi.nlm.nih.gov/25386990/"],["Lin TC, et al. Clin Mol Allergy. 2008;6:3.","https://pubmed.ncbi.nlm.nih.gov/18439280/"],["Zhang Z, et al. Pediatr Pulmonol. 2019;54(4):399-404.","https://pubmed.ncbi.nlm.nih.gov/30652429/"],["Wang IJ, et al. Eur Respir J. 2011;37(6):1371-7.","https://pubmed.ncbi.nlm.nih.gov/21109554/"]],"c":{"a":"#1d1838","b":"#44305f","h":"#865556","v":"#c1764e","g":"#100e21","b1":"#7b5ea7","b2":"#f0a04b","s":"#f0a04b","sg":"rgba(240,160,75,.22)"}},{"n":"白露","s":"bailu","g":"陰氣漸重，露凝而白也。","t":"太陽到達黃經 165°。夜晚轉涼，清晨的草葉上開始有露水。","h":[["鴻雁來","鴻大鴈小，自北而來南也。","雁群從北方的繁殖地南下度冬。牠們排成人字形飛行，後面的鳥利用前一隻翅膀帶起的上升氣流，可以省力；領頭的位置最累，會輪流擔任。"],["玄鳥歸","燕乃北方之鳥，故曰歸。","燕子以飛蟲為食。天一轉涼，空中的昆蟲變少，牠們就往南飛到食物充足的地方。讓候鳥動身的訊號，主要是越來越短的白天。"],["群鳥養羞","養羞者，藏之以備冬月之養也。","「羞」同「饈」，是食物。留下來過冬的鳥開始儲糧，像松鴉會把堅果一顆顆藏起來，並記得大部分的位置；另一些鳥則大吃，把能量存成脂肪。"]],"no":"21","tp":"反覆感冒","q":["一直感冒，","是免疫力差嗎？"],"a":["感冒是免疫的功課；","又重又反覆，才要查。"],"r":[["Heikkinen T, Järvinen A. Lancet. 2003;361(9351):51-9.","https://pubmed.ncbi.nlm.nih.gov/12517470/"],["McLean GR. Hum Vaccin Immunother. 2020;16(3):684-6.","https://pubmed.ncbi.nlm.nih.gov/31464554/"],["Ball TM, et al. Arch Pediatr Adolesc Med. 2002;156(2):121-6.","https://pubmed.ncbi.nlm.nih.gov/11814371/"],["Subbarayan A, et al. Pediatrics. 2011;127(5):810-6.","https://pubmed.ncbi.nlm.nih.gov/21482601/"]],"c":{"a":"#14304d","b":"#27688f","h":"#296a90","v":"#87c5c2","g":"#0c1a2c","b1":"#3a86b8","b2":"#7cc9b6","s":"#7cc9b6","sg":"rgba(124,201,182,.22)"}},{"n":"秋分","s":"qiufen","g":"分者，半也。","t":"太陽到達黃經 180°，再次直射赤道，晝夜幾乎等長；此後北半球夜比晝長。","h":[["雷始收聲","雷二月陽中發聲，八月陰中收聲入地。","入秋後地面降溫、水氣減少，空氣不容易強烈上升，積雨雲發展不起來，雷雨就少了。雷沒有「入地」，是打雷的條件不見了。"],["蟄蟲坯戶","坏益其蟄穴之戶，使通明處稍小，至寒甚乃墐塞之也。","「坏」音同培，是細泥，今多寫作「坯」。準備過冬的小動物用泥土把洞口封小，洞裡的溫度、濕度比外面穩定。讓牠們動手的訊號，是變短的白天和下降的氣溫。"],["水始涸","春夏氣至故長，秋冬氣返故涸也。","華北的雨集中在夏天，入秋後雨量驟減，河湖水位下降。台灣也有乾濕季：東北季風一起，北部、東部多雨，中南部卻進入乾季。"]],"no":"22","tp":"眼乾口乾","q":["眼乾、口乾，","只是秋燥嗎？"],"a":["偶爾乾，多半是環境；","一直乾，要找原因。"],"r":[["McDermott AM. Exp Eye Res. 2013;117:53-61.","https://pubmed.ncbi.nlm.nih.gov/23880529/"],["Dawes C, et al. Arch Oral Biol. 2015;60(6):863-74.","https://pubmed.ncbi.nlm.nih.gov/25841068/"],["Tsubota K. Prog Retin Eye Res. 1998;17(4):565-96.","https://pubmed.ncbi.nlm.nih.gov/9777650/"],["Lin PY, et al. Ophthalmology. 2003;110(6):1096-101.","https://pubmed.ncbi.nlm.nih.gov/12799232/"],["Liew MS, et al. Br J Ophthalmol. 2012;96(12):1498-503.","https://pubmed.ncbi.nlm.nih.gov/23001257/"],["Weng MY, et al. J Rheumatol. 2011;38(4):706-8.","https://pubmed.ncbi.nlm.nih.gov/21239759/"],["Brito-Zerón P, et al. Nat Rev Dis Primers. 2016;2:16047.","https://pubmed.ncbi.nlm.nih.gov/27383445/"],["Shiboski CH, et al. Arthritis Rheumatol. 2017;69(1):35-45.","https://pubmed.ncbi.nlm.nih.gov/27785888/"]],"c":{"a":"#2a2236","b":"#74463a","h":"#865743","v":"#d9a86c","g":"#171420","b1":"#c9783e","b2":"#f0c060","s":"#f0c060","sg":"rgba(240,192,96,.22)"}},{"n":"寒露","s":"hanlu","g":"露氣寒冷，將凝結也。","t":"太陽到達黃經 195°。露水更涼，快要凝成霜。","h":[["鴻雁來賓","鴈以仲秋先至者為主，季秋後至者為賓。","候鳥不是同一天到齊。先到的像主人，晚到的像客人，這是最後一批南下的雁。台灣少見雁群，但每年秋天，黑面琵鷺會飛抵台南七股一帶度冬。"],["雀入大水為蛤","寒風嚴肅，多入于海。變之為蛤，此飛物化為潛物也。","深秋雀鳥南遷或躲藏，海邊正好看到很多蛤蜊，殼上的斑紋又和雀羽相像，古人就把兩件事連成一件。雀鳥沒有變成蛤，只是飛走了。"],["菊有黃華","草木皆華于陽，獨菊華于陰。","菊花是「短日照植物」，要等夜晚夠長才會形成花苞，所以別的花謝了它才開。彰化田尾的菊花田晚上點燈，就是用光照騙過它，把開花的時間往後延。"]],"no":"23","tp":"長輩的疫苗","q":["免疫系統，","也會變老嗎？"],"a":["免疫會變老；","陪長輩把疫苗補齊。"],"r":[["Pfister G, Savino W. Neuroimmunomodulation. 2008;15(4-6):351-64.","https://pubmed.ncbi.nlm.nih.gov/19047811/"],["Zlamy M, Prelog M. Rejuvenation Res. 2009;12(4):249-58.","https://pubmed.ncbi.nlm.nih.gov/19673593/"],["Lin YH, et al. Vaccine. 2010;28(5):1217-20.","https://pubmed.ncbi.nlm.nih.gov/19944790/"],["Cunningham AL, et al. N Engl J Med. 2016;375(11):1019-32.","https://pubmed.ncbi.nlm.nih.gov/27626517/"],["DiazGranados CA, et al. N Engl J Med. 2014;371(7):635-45.","https://pubmed.ncbi.nlm.nih.gov/25119609/"]],"c":{"a":"#12262b","b":"#2c6460","h":"#366b64","v":"#aec793","g":"#0b161a","b1":"#2f8f83","b2":"#d9a53a","s":"#d9a53a","sg":"rgba(217,165,58,.22)"}},{"n":"霜降","s":"shuangjiang","g":"氣肅而凝露結為霜矣。","t":"太陽到達黃經 210°。秋季最後一個節氣；北方清晨開始見霜。","h":[["豺乃祭獸","祭獸，以獸而祭天，報本也。","豺是成群獵食的野生犬科動物。入冬前獵物肥、獵捕多，古人看到獵物成堆，解讀成陳列祭天。這和「獺祭魚」「鷹乃祭鳥」是同一種看法。"],["草木黃落","色黃而搖落也。","白天變短、氣溫下降，樹葉裡的葉綠素分解，原本被蓋住的黃色、橙色色素顯現出來。樹同時在葉柄基部長出離層，把葉子切斷，減少冬天的水分散失。"],["蟄蟲咸俯","此時寒氣肅凜，蟲皆垂頭而不食矣。","「咸」是全部，「俯」是低頭不動。昆蟲進入滯育，蛙和蛇進入冬眠，代謝降到很低，幾乎不吃不動，靠體內儲存的脂肪撐過冬天。"]],"no":"24","tp":"雷諾氏現象","q":["手指一冷就發白，","只是怕冷嗎？"],"a":["手指發白，先保暖；","破皮變硬，要找原因。"],"r":[["Herrick A, Muir L. BMJ Clin Evid. 2014;2014:1125.","https://pubmed.ncbi.nlm.nih.gov/25322727/"],["Maverakis E, et al. J Autoimmun. 2014;48-49:60-5.","https://pubmed.ncbi.nlm.nih.gov/24491823/"],["Garner R, et al. BMJ Open. 2015;5(3):e006389.","https://pubmed.ncbi.nlm.nih.gov/25776043/"],["Spencer-Green G. Arch Intern Med. 1998;158(6):595-600.","https://pubmed.ncbi.nlm.nih.gov/9521223/"],["Haque A, Hughes M. Clin Med (Lond). 2020;20(6):580-7.","https://pubmed.ncbi.nlm.nih.gov/33199324/"],["Koenig M, et al. Arthritis Rheum. 2008;58(12):3902-12.","https://pubmed.ncbi.nlm.nih.gov/19035499/"]],"c":{"a":"#1f2438","b":"#54587f","h":"#5d5f83","v":"#d2b2b5","g":"#121421","b1":"#5a6bb0","b2":"#e08aa0","s":"#e08aa0","sg":"rgba(224,138,160,.22)"}},{"n":"立冬","s":"lidong","g":"冬，終也，萬物收藏也。","t":"太陽到達黃經 225°。冬季從這天起算；「冬」是終，作物收進倉，動物準備過冬。","h":[["水始冰","水面初凝，未至于堅也。","水結冰從表面開始：夜裡水面先散熱降到冰點，結成薄冰，白天又化掉。這是黃河流域的景象；台灣平地不結冰，只有高山在寒流時可能結霜、結冰。"],["地始凍","土氣凝寒，未至于拆。","土壤裡的水開始結冰，地表變硬，但還沒凍到裂開。土是不錯的保溫層，越深溫度越穩定，許多動物和植物的根就在凍土層下過冬。"],["雉入大水為蜃","車螯，是大蛤，一名蜃，能吐氣為樓臺。","蜃是大蛤。入冬後野雞少見，海邊卻有花紋相似的大蛤，古人以為是雉變的。古人還相信蜃吐氣會形成樓臺，「海市蜃樓」因此得名；那其實是光線穿過冷熱不同的空氣時發生折射。"]],"no":"01","tp":"凍瘡","q":["台灣很少下雪，","為什麼還會長凍瘡？"],"a":["多數凍瘡會好，","少數值得多看一眼。"],"r":[["Cappel JA, Wetter DA. Mayo Clin Proc. 2014;89(2):207-15.","https://pubmed.ncbi.nlm.nih.gov/24485134/"],["Prakash S, Weisman MH. Am J Med. 2009;122(12):1152-5.","https://pubmed.ncbi.nlm.nih.gov/19958897/"],["Nyssen A, et al. Vasa. 2020;49(2):133-40.","https://pubmed.ncbi.nlm.nih.gov/31808732/"],["Handford C, et al. Extrem Physiol Med. 2014;3:7.","https://pubmed.ncbi.nlm.nih.gov/24764516/"],["Maverakis E, et al. J Autoimmun. 2014;48-49:60-5.","https://pubmed.ncbi.nlm.nih.gov/24491823/"],["Rustin MH, et al. Br J Dermatol. 1989;120(2):267-75.","https://pubmed.ncbi.nlm.nih.gov/2647123/"],["Souwer IH, et al. Ann Fam Med. 2016;14(5):453-9.","https://pubmed.ncbi.nlm.nih.gov/27621162/"],["Viguier M, et al. Medicine (Baltimore). 2001;80(3):180-8.","https://pubmed.ncbi.nlm.nih.gov/11388094/"],["Hedrich CM, et al. Clin Rheumatol. 2008;27(8):949-54.","https://pubmed.ncbi.nlm.nih.gov/18543054/"]],"c":{"a":"#12234a","b":"#1d376a","h":"#252c5b","v":"#272957","g":"#0b142a","b1":"#e8505b","b2":"#f07a5a","s":"#f18567","sg":"rgba(241,133,103,.22)"}},{"n":"小雪","s":"xiaoxue","g":"雨下而為寒氣所薄，故凝而為雪。小者，未盛之辭。","t":"太陽到達黃經 240°。北方開始下雪，雪量還不大。","h":[["虹藏不見","陰陽氣交而為虹，此時陰陽極乎辨，故虹伏。","彩虹要有陽光和雨滴同時出現。冬天很少下陣雨，北方的降水又變成雪，雪花不像水滴能把光折成彩虹，所以看不到虹。"],["天氣上升|地氣下降","天地變而各正其位，不交則不通。","古人認為天氣、地氣不再交流，所以成冬。現代氣象裡有個相似的現象：冬天地面冷、上層暖，形成逆溫層，空氣上下不易對流，髒空氣散不掉，空氣品質常在這時變差。"],["閉塞而成冬","不通則閉塞，而時之所以為冬也。","冬天不是因為地球離太陽遠。北半球這時偏離太陽，陽光斜射、白天又短，每天收到的熱量比散掉的少，氣溫一路下降。"]],"no":"02","tp":"皮膚乾癢","q":["天一冷，皮膚就","乾、癢、掉屑？"],"a":["多數乾癢靠保濕，","少數值得多看一眼。"],"r":[["Engebretsen KA, et al. J Eur Acad Dermatol Venereol. 2016;30(2):223-49.","https://pubmed.ncbi.nlm.nih.gov/26449379/"],["Rogers J, et al. Arch Dermatol Res. 1996;288(12):765-70.","https://pubmed.ncbi.nlm.nih.gov/8950457/"],["Augustin M, et al. J Eur Acad Dermatol Venereol. 2019;33(1):147-50.","https://pubmed.ncbi.nlm.nih.gov/29953684/"],["Paul C, et al. Dermatology. 2011;223(3):260-5.","https://pubmed.ncbi.nlm.nih.gov/22104182/"],["Hahnel E, et al. Int J Nurs Stud. 2017;70:1-10.","https://pubmed.ncbi.nlm.nih.gov/28214613/"],["Herrero-Fernandez M, et al. J Clin Med. 2022;11(2):298.","https://pubmed.ncbi.nlm.nih.gov/35053992/"],["Chiang C, Eichenfield LF. Pediatr Dermatol. 2009;26(3):273-8.","https://pubmed.ncbi.nlm.nih.gov/19706087/"],["Augustin M, et al. J Dtsch Dermatol Ges. 2019;17 Suppl 7:3-33.","https://pubmed.ncbi.nlm.nih.gov/31738016/"],["Griffiths CEM, et al. Lancet. 2021;397(10281):1301-15.","https://pubmed.ncbi.nlm.nih.gov/33812489/"],["Sreya R, et al. Inflammopharmacology. 2023;31(4):1761-78.","https://pubmed.ncbi.nlm.nih.gov/37326755/"],["Alinaghi F, et al. J Am Acad Dermatol. 2019;80(1):251-65.","https://pubmed.ncbi.nlm.nih.gov/29928910/"],["Villani AP, et al. J Am Acad Dermatol. 2015;73(2):242-8.","https://pubmed.ncbi.nlm.nih.gov/26054432/"],["Wilson FC, et al. Arthritis Rheum. 2009;61(2):233-9.","https://pubmed.ncbi.nlm.nih.gov/19177544/"],["Taylor W, et al. Arthritis Rheum. 2006;54(8):2665-73.","https://pubmed.ncbi.nlm.nih.gov/16871531/"],["Haroon M, et al. Ann Rheum Dis. 2015;74(6):1045-50.","https://pubmed.ncbi.nlm.nih.gov/24525911/"]],"c":{"a":"#0f2444","b":"#1a3c6c","h":"#213462","v":"#24325f","g":"#0a1427","b1":"#3d8fe0","b2":"#7c6cf2","s":"#a196f6","sg":"rgba(161,150,246,.22)"}},{"n":"大雪","s":"daxue","g":"大者，盛也。","t":"太陽到達黃經 255°。北方的雪變大、變多；台灣只有高山可能降雪。","h":[["鶡鴠不鳴","鶡，毅鳥也。似雉而大，有毛角，鬥死方休。","這一候說的是哪種動物，古人有兩種說法。《集解》認為是一種好鬥的鳥，也就是今天的褐馬雞；另一說是「寒號蟲」，現在一般認為是複齒鼯鼠。不管哪一種，天寒日短時都安靜下來。"],["虎始交","今感微陽氣，益甚也，故相與而交。","北方的老虎多在冬季到初春交配，懷孕約三個半月，幼虎在春夏出生，那時獵物多、天氣暖，存活機會比較高。交配的季節，是配合生產的季節倒推回來的。"],["荔挺出","荔似蒲而小，根可為刷。","荔不是荔枝，是馬藺，一種葉子細長堅韌的鳶尾科植物，耐寒又耐旱。古人看到它在嚴冬仍有新芽挺出，把它當成陽氣將要回升的訊號。"]],"no":"03","tp":"白血球","q":["健檢報告上，","白血球有紅字？"],"a":["多數紅字先複檢，","少數值得多看一眼。"],"r":[["Wu X, et al. PLoS One. 2015;10(3):e0119669.","https://pubmed.ncbi.nlm.nih.gov/25769040/"],["Riley LK, Rupert J. Am Fam Physician. 2015;92(11):1004-11.","https://pubmed.ncbi.nlm.nih.gov/26760415/"],["Abramson N, Melton B. Am Fam Physician. 2000;62(9):2053-60.","https://pubmed.ncbi.nlm.nih.gov/11087187/"],["Mayadas TN, et al. Annu Rev Pathol. 2014;9:181-218.","https://pubmed.ncbi.nlm.nih.gov/24050624/"],["Bonilla FA, Oettgen HC. J Allergy Clin Immunol. 2010;125(2 Suppl 2):S33-40.","https://pubmed.ncbi.nlm.nih.gov/20061006/"],["Shi C, Pamer EG. Nat Rev Immunol. 2011;11(11):762-74.","https://pubmed.ncbi.nlm.nih.gov/21984070/"],["Voehringer D. Nat Rev Immunol. 2013;13(5):362-75.","https://pubmed.ncbi.nlm.nih.gov/23558889/"],["Higuchi T, et al. Prev Med Rep. 2016;4:417-22.","https://pubmed.ncbi.nlm.nih.gov/27583199/"],["Hsieh MM, et al. Ann Intern Med. 2007;146(7):486-92.","https://pubmed.ncbi.nlm.nih.gov/17404350/"],["Andersen CL, et al. J Intern Med. 2016;279(6):566-75.","https://pubmed.ncbi.nlm.nih.gov/26791682/"],["Carli L, et al. Semin Arthritis Rheum. 2015;45(2):190-4.","https://pubmed.ncbi.nlm.nih.gov/26170228/"],["Aringer M, et al. Ann Rheum Dis. 2019;78(9):1151-9.","https://pubmed.ncbi.nlm.nih.gov/31383717/"]],"c":{"a":"#0f2444","b":"#1a3c6c","h":"#213462","v":"#24325f","g":"#0a1427","b1":"#3d8fe0","b2":"#7c6cf2","s":"#a196f6","sg":"rgba(161,150,246,.22)"}},{"n":"冬至","s":"dongzhi","g":"終藏之氣至此而極也。","t":"太陽到達黃經 270°，直射南回歸線。北半球白天最短，此後一天天變長。","h":[["蚯蚓結","六陰寒極之時，蚯蚓交相結而如繩也。","天冷時蚯蚓鑽到不結凍的深層土壤，把身體蜷成一團、裹上黏液，減少水分散失，進入休眠。古人挖到這樣的蚯蚓，就說牠們打了結。"],["麋角解","冬至一陽生，麋感陽氣而角解矣。","麋是麋鹿，俗稱四不像。麋鹿在夏天發情，比多數的鹿早一季，鹿角的週期也跟著提前，冬天就脫角，和古書記的相符。鹿角的生長由日照長短和雄性荷爾蒙控制，每個物種各有時間表。"],["水泉動","水者，天一之陽所生，陽生而動，今一陽初生故云耳。","地下水的溫度全年變化很小，大致等於當地的年平均氣溫。冬天地面結冰時，井水和泉水相對溫暖，照常流動、還冒著水氣，古人看成陽氣在地下萌動。"]],"no":"04","tp":"維生素 D","q":["白天最短的一天，","維生素 D 夠嗎？"],"a":["多數人靠陽光和飲食，","少數人才需要補充。"],"r":[["Holick MF. Am J Clin Nutr. 2004;80(6 Suppl):1678S-88S.","https://pubmed.ncbi.nlm.nih.gov/15585788/"],["Holick MF. Ann Epidemiol. 2009;19(2):73-8.","https://pubmed.ncbi.nlm.nih.gov/18329892/"],["Aranow C. J Investig Med. 2011;59(6):881-6.","https://pubmed.ncbi.nlm.nih.gov/21527855/"],["Liu PT, et al. Science. 2006;311(5768):1770-3.","https://pubmed.ncbi.nlm.nih.gov/16497887/"],["Webb AR, et al. J Clin Endocrinol Metab. 1988;67(2):373-8.","https://pubmed.ncbi.nlm.nih.gov/2839537/"],["Lee MJ, et al. BMC Public Health. 2019;19(1):337.","https://pubmed.ncbi.nlm.nih.gov/30902083/"],["Tuchinda C, et al. J Am Acad Dermatol. 2006;54(5):845-54.","https://pubmed.ncbi.nlm.nih.gov/16635665/"],["Duarte I, et al. Photodermatol Photoimmunol Photomed. 2009;25(4):181-4.","https://pubmed.ncbi.nlm.nih.gov/19614895/"],["Schmid A, Walther B. Adv Nutr. 2013;4(4):453-62.","https://pubmed.ncbi.nlm.nih.gov/23858093/"],["Cardwell G, et al. Nutrients. 2018;10(10):1498.","https://pubmed.ncbi.nlm.nih.gov/30322118/"],["Neale RE, et al. Br J Dermatol. 2019;181(5):907-15.","https://pubmed.ncbi.nlm.nih.gov/30945275/"],["Jolliffe DA, et al. Lancet Diabetes Endocrinol. 2025;13(4):307-20.","https://pubmed.ncbi.nlm.nih.gov/39993397/"],["Hahn J, et al. BMJ. 2022;376:e066452.","https://pubmed.ncbi.nlm.nih.gov/35082139/"],["Costenbader KH, et al. Arthritis Rheumatol. 2024;76(6):973-83.","https://pubmed.ncbi.nlm.nih.gov/38272846/"],["Ross AC, et al. J Clin Endocrinol Metab. 2011;96(1):53-8.","https://pubmed.ncbi.nlm.nih.gov/21118827/"],["Demay MB, et al. J Clin Endocrinol Metab. 2024;109(8):1907-47.","https://pubmed.ncbi.nlm.nih.gov/38828931/"],["Kamen DL, et al. Autoimmun Rev. 2006;5(2):114-7.","https://pubmed.ncbi.nlm.nih.gov/16431339/"]],"c":{"a":"#0f2444","b":"#1a3c6c","h":"#213462","v":"#24325f","g":"#0a1427","b1":"#3d8fe0","b2":"#7c6cf2","s":"#a196f6","sg":"rgba(161,150,246,.22)"}},{"n":"小寒","s":"xiaohan","g":"月初寒尚小，故云。月半則大矣。","t":"太陽到達黃經 285°。進入一年最冷的時段；白天已開始變長，氣溫卻還在降。","h":[["雁北鄉","今則鄉北飛之，至立春後皆歸矣，禽鳥得氣之先故也。","「鄉」同「向」。最冷的時候，雁卻開始朝北移動，因為牠們看的是日照：冬至後白天變長，體內荷爾蒙隨之改變，準備北返。古注說禽鳥最先感受到節氣的變化。"],["鵲始巢","至後二陽已得來年之節氣，鵲遂可為巢，知所向也。","喜鵲是很早開始繁殖的鳥，冬天還沒過完就銜枝築巢，一個巢要蓋上一個多月。日照變長啟動了牠們的繁殖荷爾蒙，築巢是第一步。"],["雉始雊","雊，雌雄之同鳴也，感于陽而後有聲。","這一候說的是雉雞開始鳴叫。冬至後白天變長，光線刺激鳥類的腦部，雄雉的性荷爾蒙上升，開始鳴叫、宣告地盤。古人說「感于陽」，說的正是感光。"]],"no":"05","tp":"著涼與感冒","q":["著涼，","真的會感冒嗎？"],"a":["多數感冒會自己好，","少數值得多看一眼。"],"r":[["Heikkinen T, Järvinen A. Lancet. 2003;361(9351):51-9.","https://pubmed.ncbi.nlm.nih.gov/12517470/"],["Huang D, et al. J Allergy Clin Immunol. 2023;151(2):509-25.","https://pubmed.ncbi.nlm.nih.gov/36494212/"],["Foxman EF, et al. Proc Natl Acad Sci U S A. 2015;112(3):827-32.","https://pubmed.ncbi.nlm.nih.gov/25561542/"],["Eccles R. Acta Otolaryngol. 2002;122(2):183-91.","https://pubmed.ncbi.nlm.nih.gov/11936911/"],["Johnson C, Eccles R. Fam Pract. 2005;22(6):608-13.","https://pubmed.ncbi.nlm.nih.gov/16286463/"],["Jefferson T, et al. Cochrane Database Syst Rev. 2023;1(1):CD006207.","https://pubmed.ncbi.nlm.nih.gov/36715243/"],["Demicheli V, et al. Cochrane Database Syst Rev. 2018;2(2):CD001269.","https://pubmed.ncbi.nlm.nih.gov/29388196/"],["Kenealy T, Arroll B. Cochrane Database Syst Rev. 2013;(6):CD000247.","https://pubmed.ncbi.nlm.nih.gov/23733381/"],["DeGeorge KC, et al. Am Fam Physician. 2019;100(5):281-9.","https://pubmed.ncbi.nlm.nih.gov/31478634/"],["Monto AS, et al. Arch Intern Med. 2000;160(21):3243-7.","https://pubmed.ncbi.nlm.nih.gov/11088084/"]],"c":{"a":"#0f2444","b":"#1a3c6c","h":"#213462","v":"#24325f","g":"#0a1427","b1":"#3d8fe0","b2":"#7c6cf2","s":"#a196f6","sg":"rgba(161,150,246,.22)"}},{"n":"大寒","s":"dahan","g":"月半則大矣。","t":"太陽到達黃經 300°。二十四節氣的最後一個，過完就是立春。","h":[["雞始乳","雞木畜，麗于陽而有形，故乳在立春節也。","「乳」是生育。母雞下蛋受日照長度控制：白天變長，光線刺激腦部，促使卵巢活動。現代蛋雞場在冬天延長照明時間，用的就是這個原理。"],["征鳥厲疾","殺伐之鳥，乃鷹隼之屬；至此而猛厲迅疾也。","征鳥是鷹、隼等猛禽。天越冷，維持體溫要燒掉越多能量，獵物又少，牠們必須更積極地獵捕。冬天樹葉落盡、視野開闊，也讓獵捕看起來特別凌厲。"],["水澤腹堅","冰之初凝，水面而已，至此則徹，上下皆凝。","「腹」是內部，冰從水面一路結到深處。最冷的時候不在冬至，而在大約一個月後：地面和海洋累積的熱要慢慢散掉，氣溫的最低點因此落在大寒前後。"]],"no":"06","tp":"大掃除與過敏","q":["年前大掃除，","怎麼越掃越咳？"],"a":["多數的咳，通風就好；","少數的喘，及早就醫。"],"r":[["Tovey ER, et al. Am Rev Respir Dis. 1981;124(5):630-5.","https://pubmed.ncbi.nlm.nih.gov/7305119/"],["Fisk WJ, et al. Indoor Air. 2007;17(4):284-96.","https://pubmed.ncbi.nlm.nih.gov/17661925/"],["Zock JP, et al. Am J Respir Crit Care Med. 2007;176(8):735-41.","https://pubmed.ncbi.nlm.nih.gov/17585104/"],["Matulonga B, et al. Respir Med. 2016;117:264-71.","https://pubmed.ncbi.nlm.nih.gov/27492540/"],["Ferro AR, et al. Environ Sci Technol. 2004;38(6):1759-64.","https://pubmed.ncbi.nlm.nih.gov/15074686/"],["Gore RB, et al. Allergy. 2006;61(1):119-23.","https://pubmed.ncbi.nlm.nih.gov/16364166/"],["Gorguner M, et al. Inhal Toxicol. 2004;16(2):87-91.","https://pubmed.ncbi.nlm.nih.gov/15204781/"],["Pascuzzi TA, Storrow AB. Mil Med. 1998;163(2):102-4.","https://pubmed.ncbi.nlm.nih.gov/9503902/"],["Sauni R, et al. Cochrane Database Syst Rev. 2015;2015(2):CD007897.","https://pubmed.ncbi.nlm.nih.gov/25715323/"],["Bernstein JA, et al. Ann Allergy Asthma Immunol. 2009;102(1):41-6.","https://pubmed.ncbi.nlm.nih.gov/19205284/"],["Mrvos R, et al. South Med J. 1993;86(6):654-7.","https://pubmed.ncbi.nlm.nih.gov/8506487/"]],"c":{"a":"#0f2444","b":"#1a3c6c","h":"#213462","v":"#24325f","g":"#0a1427","b1":"#3d8fe0","b2":"#7c6cf2","s":"#a196f6","sg":"rgba(161,150,246,.22)"}},{"n":"立春","s":"lichun","g":"春木之氣始至，故謂之立也。","t":"太陽到達黃經 315°。「立」是開始；按節氣的算法，春季從這天起算。","h":[["東風解凍","凍結于冬，遇春風而解散。","冬季的西北季風減弱，偏東、偏南的暖濕氣流開始北上。氣溫回到冰點以上，凍了一冬的土壤和河面跟著融化。"],["蟄蟲始振","密藏之蟲，因氣至，而皆蘇動之矣。","昆蟲、蛙、蛇是變溫動物，體溫跟著環境走。土壤一回暖，冬眠中的牠們代謝加快，開始在洞裡活動，只是還沒出來。"],["魚陟負冰","魚當盛寒伏水底而遂暖，至正月陽氣至，則上游而近冰，故曰負。","水在攝氏 4 度時密度最大，會沉到湖底，所以冰面下的深水反而比較暖，魚在那裡過冬。表層回暖後，魚游上來貼近還沒化完的薄冰，看起來像背著冰。"]],"no":"07","tp":"痛風","q":["年菜配酒，","痛風會找上門？"],"a":["多數年菜，適量就好；","少數發作，及早就醫。"],"r":[["Choi HK, et al. N Engl J Med. 2004;350(11):1093-103.","https://pubmed.ncbi.nlm.nih.gov/15014182/"],["Choi HK, et al. Lancet. 2004;363(9417):1277-81.","https://pubmed.ncbi.nlm.nih.gov/15094272/"],["Choi HK, Curhan G. BMJ. 2008;336(7639):309-12.","https://pubmed.ncbi.nlm.nih.gov/18244959/"],["Dalbeth N, et al. Lancet. 2021;397(10287):1843-1855.","https://pubmed.ncbi.nlm.nih.gov/33798500/"],["Major TJ, et al. BMJ. 2018;363:k3951.","https://pubmed.ncbi.nlm.nih.gov/30305269/"],["Zhang Y, et al. Ann Rheum Dis. 2012;71(9):1448-53.","https://pubmed.ncbi.nlm.nih.gov/22648933/"],["Kuo CF, et al. Ann Rheum Dis. 2015;74(2):369-74.","https://pubmed.ncbi.nlm.nih.gov/24265412/"],["FitzGerald JD, et al. Arthritis Care Res (Hoboken). 2020;72(6):744-760.","https://pubmed.ncbi.nlm.nih.gov/32391934/"],["Kuo CF, et al. Arthritis Res Ther. 2015;17:13.","https://pmc.ncbi.nlm.nih.gov/articles/PMC4342824/"]],"c":{"a":"#191f4c","b":"#34307a","h":"#4a2f6e","v":"#512f6a","g":"#0e122b","b1":"#e2567f","b2":"#7c6cf2","s":"#a196f6","sg":"rgba(161,150,246,.22)"}},{"n":"雨水","s":"yushui","g":"東風既解凍，則散而為雨水矣。","t":"太陽到達黃經 330°。北方的降水由雪轉為雨，雨量開始增加。","h":[["獺祭魚","祭魚，取魚以祭天也。","河冰化開，魚游到淺水。水獺習慣把抓到的魚帶上岸再吃，魚多的時候，岸邊會留下好幾條。古人看了，覺得牠像在擺供品祭拜。"],["候雁北","鴈，知時之鳥。熱歸塞北，寒來江南。","雁在北方繁殖、南方度冬。白天一變長，牠們體內的荷爾蒙跟著改變，開始大吃、囤積脂肪，然後成群北返。候鳥看的是日照長短，不只是冷暖。"],["草木萌動","天地之氣交而為泰，故草木萌生發動矣。","植物靠累積的溫度和日照長度判斷春天到了沒。芽要先在冬天的低溫裡完成休眠，再等暖的日子累積夠了才萌發，這樣比較不會被一次短暫回暖騙出來。"]],"no":"08","tp":"天氣與關節痛","q":["下雨前，","關節真的會先痛？"],"a":["多數痠痛，保暖多動；","少數腫痛，及早就醫。"],"r":[["Dixon WG, et al. NPJ Digit Med. 2019;2:105.","https://pmc.ncbi.nlm.nih.gov/articles/PMC6811599/"],["Jena AB, et al. BMJ. 2017;359:j5326.","https://pubmed.ncbi.nlm.nih.gov/29237605/"],["Ferreira ML, et al. Semin Arthritis Rheum. 2024;65:152392.","https://pubmed.ncbi.nlm.nih.gov/38340613/"],["Smedslund G, Hagen KB. Eur J Pain. 2011;15(1):5-10.","https://pubmed.ncbi.nlm.nih.gov/20570193/"],["Iikuni N, et al. Rheumatology (Oxford). 2007;46(5):846-8.","https://pubmed.ncbi.nlm.nih.gov/17264092/"],["Smolen JS, et al. Ann Rheum Dis. 2023;82(1):3-18.","https://pubmed.ncbi.nlm.nih.gov/36357155/"]],"c":{"a":"#0e2748","b":"#1a4a72","h":"#1b546e","v":"#1c576d","g":"#091629","b1":"#2b8fe0","b2":"#2bb5a6","s":"#2bb5a6","sg":"rgba(43,181,166,.22)"}},{"n":"驚蟄","s":"jingzhe","g":"萬物出乎震，震為雷，故曰驚蟄。","t":"太陽到達黃經 345°。春雷初響的時節；真正叫醒蟄蟲的，是回升的氣溫。","h":[["桃始華","桃，果名，花色紅，是月始開。","「華」就是花。桃樹的花芽前一年夏天就長好了，必須先經過一段夠長的低溫才會解除休眠，回暖後才開。暖冬的年份，花反而開得零零落落。"],["倉庚鳴","倉，清也；庚，新也；感春陽清新之氣而初出，故名。","倉庚是黃鸝。春天日照變長，雄鳥的性荷爾蒙上升，開始鳴唱，用歌聲占地盤、吸引雌鳥。鳥鳴是繁殖季開始的聲音。"],["鷹化為鳩","鷹，鷙鳥也，鷂鸇之屬。鳩，即今之布穀。","物種不會互相變來變去。春天鷹類北返或躲進樹林繁殖，布穀鳥（大杜鵑）正好飛來。大杜鵑的體型和腹部橫紋很像雀鷹，實驗發現小鳥真的會把牠當成鷹，古人也看走眼了。"]],"no":"09","tp":"塵蟎","q":["驚蟄到，","床上的塵蟎醒了？"],"a":["多數過敏，除濕勤洗；","少數喘鳴，及早就醫。"],"r":[["Miller JD. Clin Rev Allergy Immunol. 2019;57(3):312-329.","https://pubmed.ncbi.nlm.nih.gov/29936683/"],["Tovey ER, et al. Am Rev Respir Dis. 1981;124(5):630-5.","https://pubmed.ncbi.nlm.nih.gov/7305119/"],["Wu FF, et al. J Asthma. 2014;51(1):75-8.","https://pubmed.ncbi.nlm.nih.gov/24024879/"],["Arlian LG, et al. J Allergy Clin Immunol. 2001;107(1):99-104.","https://pubmed.ncbi.nlm.nih.gov/11149998/"],["McDonald LG, Tovey E. J Allergy Clin Immunol. 1992;90(4 Pt 1):599-608.","https://pubmed.ncbi.nlm.nih.gov/1401643/"],["Chang CF, et al. Pediatr Allergy Immunol. 2011;22(6):638-41.","https://pubmed.ncbi.nlm.nih.gov/21332802/"],["Wu FF, et al. J Asthma. 2012;49(2):139-43.","https://pubmed.ncbi.nlm.nih.gov/22316179/"],["Leas BF, et al. J Allergy Clin Immunol. 2018;141(5):1854-1869.","https://pubmed.ncbi.nlm.nih.gov/29452202/"],["Murray CS, et al. Am J Respir Crit Care Med. 2017;196(2):150-158.","https://pubmed.ncbi.nlm.nih.gov/28282501/"],["Sheikh A, et al. Cochrane Database Syst Rev. 2010;(7):CD001563.","https://pubmed.ncbi.nlm.nih.gov/20614426/"]],"c":{"a":"#181c4a","b":"#2c3878","h":"#2c5065","v":"#2c5760","g":"#0e102a","b1":"#6f7cf0","b2":"#3fb58a","s":"#3fb58a","sg":"rgba(63,181,138,.22)"}}],"cwa":["2026-11-07T17:52","2026-11-22T15:23","2026-12-07T10:52","2026-12-22T04:50","2027-01-05T22:10","2027-01-20T15:30","2027-02-04T09:46","2027-02-19T05:33","2027-03-06T03:40","2027-03-21T04:25","2027-04-05T08:17","2027-04-20T15:18","2027-05-06T01:25","2027-05-21T14:18","2027-06-06T05:26","2027-06-21T22:11","2027-07-07T15:37","2027-07-23T09:05","2027-08-08T01:27","2027-08-23T16:14","2027-09-08T04:28","2027-09-23T14:02","2027-10-08T20:17","2027-10-23T23:33","2027-11-07T23:39"]};
+const D={"terms":[{"n":"春分","s":"chunfen","g":"分者，半也。此當九十日之半，故謂之分。","t":"太陽到達黃經 0°，直射赤道，全球晝夜幾乎等長。","h":[["玄鳥至","高誘曰：春分而來，秋分而去也。","玄鳥是燕子。家燕在東南亞等地度冬，春天北返繁殖，常回到去年的屋簷下築巢。台灣騎樓下的燕巢，也在這個時節熱鬧起來。"],["雷乃發聲","陰陽相薄為雷，至此，四陽漸盛，猶有陰焉，則相薄乃發聲矣。","打雷需要旺盛的對流。春天地面受熱，暖濕空氣上升，遇上高空還很冷的空氣，積雨雲發展起來，雲裡的電荷放電，就有雷。冬天空氣穩定，所以少雷。"],["始電","《公羊傳》曰：電者，雷光是也。","閃電和雷聲來自同一次放電：閃電把空氣瞬間加熱到上萬度，空氣急速膨脹，發出雷聲。光比聲音快得多，所以先看到閃電，才聽到雷。"]],"no":"10","tp":"免疫平衡","q":["免疫力，","真的越強越好？"],"a":["免疫力不必更強，","平衡就好。"],"r":[["Kim VHD, et al. Allergy Asthma Clin Immunol. 2025;20(Suppl 3):76.","https://pubmed.ncbi.nlm.nih.gov/39780212/"],["Galli SJ, et al. Nature. 2008;454(7203):445-54.","https://pubmed.ncbi.nlm.nih.gov/18650915/"],["Sakaguchi S, et al. Annu Rev Immunol. 2020;38:541-566.","https://pubmed.ncbi.nlm.nih.gov/32017635/"],["Hemilä H, Chalker E. Cochrane Database Syst Rev. 2013;(1):CD000980.","https://pubmed.ncbi.nlm.nih.gov/23440782/"],["Prather AA, et al. Sleep. 2015;38(9):1353-9.","https://pubmed.ncbi.nlm.nih.gov/26118561/"],["Nieman DC, et al. Br J Sports Med. 2011;45(12):987-92.","https://pubmed.ncbi.nlm.nih.gov/21041243/"],["Arcavi L, Benowitz NL. Arch Intern Med. 2004;164(20):2206-16.","https://pubmed.ncbi.nlm.nih.gov/15534156/"],["Faden DF, et al. ACR Open Rheumatol. 2024;6(12):820-825.","https://pubmed.ncbi.nlm.nih.gov/39233452/"],["Bax CE, et al. J Am Acad Dermatol. 2021;84(4):1051-1058.","https://pubmed.ncbi.nlm.nih.gov/32553683/"],["Lee AN, Werth VP. Arch Dermatol. 2004;140(6):723-7.","https://pubmed.ncbi.nlm.nih.gov/15210464/"]],"c":{"a":"#181b49","b":"#34357f","h":"#6f467b","v":"#804b7a","g":"#0e102a","b1":"#f08aa8","b2":"#7c8cf2","s":"#909df4","sg":"rgba(144,157,244,.22)"}},{"n":"清明","s":"qingming","g":"物至此時皆以潔齊而清明矣。","t":"太陽到達黃經 15°。天氣轉暖，草木新綠，景物清朗。","h":[["桐始華","今始華者，乃白桐耳。","《集解》說這裡的桐是白桐，也就是泡桐，先開花、後長葉。台灣四、五月滿山的油桐花是另一種桐，花期晚一些。"],["田鼠化為鴽","鴽，鶉也，似鴿而小。","候名裡的這種鳥，是鵪鶉一類的小鳥。天氣變熱，田鼠躲回地下，田裡換成鵪鶉出沒，古人把一消一長看成互變。這是當時的「化生」觀念，在生物學上並不成立。"],["虹始見","雲薄漏日，日照雨滴則虹生焉。","這句古注幾乎就是現代的答案。陽光進入雨滴，經過折射、反射、再折射，不同顏色偏折的角度不同，就分成七彩。春天雨後常出太陽，所以開始看得到虹。"]],"no":"11","tp":"運動","q":["常運動的人，","真的比較少感冒？"],"a":["你出門走走，","免疫也出門巡邏。"],"r":[["Nieman DC, et al. Br J Sports Med. 2011;45(12):987-92.","https://pubmed.ncbi.nlm.nih.gov/21041243/"],["Chastin SFM, et al. Sports Med. 2021;51(8):1673-1686.","https://pubmed.ncbi.nlm.nih.gov/33877614/"],["Nieman DC, Wentz LM. J Sport Health Sci. 2019;8(3):201-217.","https://pubmed.ncbi.nlm.nih.gov/31193280/"],["Bull FC, et al. Br J Sports Med. 2020;54(24):1451-1462.","https://pubmed.ncbi.nlm.nih.gov/33239350/"],["Regnaux JP, et al. Cochrane Database Syst Rev. 2019;10(10):CD011321.","https://pubmed.ncbi.nlm.nih.gov/31578051/"],["Rausch Osthoff AK, et al. Ann Rheum Dis. 2018;77(9):1251-1260.","https://pubmed.ncbi.nlm.nih.gov/29997112/"],["Sieper J, et al. Ann Rheum Dis. 2009;68(6):784-8.","https://pubmed.ncbi.nlm.nih.gov/19147614/"],["Rudwaleit M, et al. Ann Rheum Dis. 2009;68(6):777-83.","https://pubmed.ncbi.nlm.nih.gov/19297344/"]],"c":{"a":"#14284f","b":"#1f5a78","h":"#286e6f","v":"#2c766b","g":"#0c162c","b1":"#3fb58a","b2":"#4f9ee8","s":"#6aadec","sg":"rgba(106,173,236,.22)"}},{"n":"穀雨","s":"guyu","g":"自雨水後，土膏脈動，今又雨其穀于水也。","t":"太陽到達黃經 30°。春季最後一個節氣，雨水增多，正好播種。","h":[["萍始生","萍，水草也，與水相平，故曰萍。","浮萍是長得最快的開花植物之一，靠葉狀體不斷分裂來繁殖。水溫夠、養分足的時候，幾天就能多一倍，最快不到兩天，池塘很快就鋪滿。"],["鳴鳩拂其羽","蓋當三月之時，趨農急矣，鳩乃追逐而鳴。","鳩是布穀鳥。雄鳥在繁殖季一邊叫、一邊振翅追逐。牠的叫聲聽起來像「布穀、布穀」，又剛好碰上播種的時節，農人就把牠當成催耕的鬧鐘。"],["戴勝降于桑","頭上有勝毛。","戴勝是頭上有扇形羽冠的鳥，春天在樹洞裡築巢，常在桑樹等大樹間活動。桑葉長成、戴勝出現，就是該養蠶的訊號。在台灣，金門最容易看到牠。"]],"no":"12","tp":"膳食纖維","q":["你的腸道菌，","今天吃飽了嗎？"],"a":["你吃全穀，","腸道菌也開飯。"],"r":[["Koh A, et al. Cell. 2016;165(6):1332-1345.","https://pubmed.ncbi.nlm.nih.gov/27259147/"],["So D, et al. Am J Clin Nutr. 2018;107(6):965-983.","https://pubmed.ncbi.nlm.nih.gov/29757343/"],["Smith PM, et al. Science. 2013;341(6145):569-73.","https://pubmed.ncbi.nlm.nih.gov/23828891/"],["Furusawa Y, et al. Nature. 2013;504(7480):446-50.","https://pubmed.ncbi.nlm.nih.gov/24226770/"],["Desai MS, et al. Cell. 2016;167(5):1339-1353.","https://pubmed.ncbi.nlm.nih.gov/27863247/"],["Reynolds A, et al. Lancet. 2019;393(10170):434-445.","https://pubmed.ncbi.nlm.nih.gov/30638909/"]],"c":{"a":"#152a4d","b":"#27566f","h":"#426c5c","v":"#497356","g":"#0c182c","b1":"#5aa9e6","b2":"#6fbf73","s":"#6fbf73","sg":"rgba(111,191,115,.22)"}},{"n":"立夏","s":"lixia","g":"夏，假也。物至此時皆假大也。","t":"太陽到達黃經 45°。夏季從這天起算；「假」是大，萬物到這時都長大了。","h":[["螻蟈鳴","螻蟈，小蟲，生穴土中，好夜出，今人謂之土狗是也。","螻蟈是什麼，古人就有兩種說法：鄭玄說是蛙，《集解》說是螻蛄，也就是土狗。兩者都在初夏的夜裡鳴叫，而且都是雄性在求偶；氣溫越高，叫得越勤。"],["蚯蚓出","陰而屈者，乘陽而伸見也。","蚯蚓用皮膚呼吸，皮膚必須保持濕潤。初夏土壤溫暖、雨水多，牠們活動到地表附近；大雨過後更會整條爬出來，可能是因為土裡積水、不好呼吸。"],["王瓜生","王瓜處處有之，生平野、田宅及牆垣。","王瓜是葫蘆科的野生藤蔓，不是餐桌上的黃瓜。藤本植物把養分用在抽長而不是長粗，靠捲鬚攀著別人往上爭陽光，初夏高溫多雨時長得飛快。"]],"no":"13","tp":"防曬","q":["曬太陽時，","皮膚在忙什麼？"],"a":["你做好防曬，","皮膚就少加班。"],"r":[["Estadt SN, et al. J Invest Dermatol. 2022;142(3 Pt B):849-856.","https://pubmed.ncbi.nlm.nih.gov/34167786/"],["Bernard JJ, et al. Nat Rev Immunol. 2019;19(11):688-701.","https://pubmed.ncbi.nlm.nih.gov/31213673/"],["Hughes MC, et al. Ann Intern Med. 2013;158(11):781-90.","https://pubmed.ncbi.nlm.nih.gov/23732711/"],["Green AC, et al. J Clin Oncol. 2011;29(3):257-63.","https://pubmed.ncbi.nlm.nih.gov/21135266/"],["Petersen B, Wulf HC. Photodermatol Photoimmunol Photomed. 2014;30(2-3):96-101.","https://pubmed.ncbi.nlm.nih.gov/24313722/"],["Kuhn A, et al. J Am Acad Dermatol. 2011;64(1):37-48.","https://pubmed.ncbi.nlm.nih.gov/21167404/"],["Parodis I, et al. Ann Rheum Dis. 2024;83(6):720-729.","https://pubmed.ncbi.nlm.nih.gov/37433575/"]],"c":{"a":"#10306a","b":"#1b5f93","h":"#3e6886","v":"#b98759","g":"#0a1a3a","b1":"#ffb347","b2":"#ff7a59","s":"#ff8566","sg":"rgba(255,133,102,.22)"}},{"n":"小滿","s":"xiaoman","g":"小滿者，物至于此小得盈滿。","t":"太陽到達黃經 60°。麥類的籽粒開始飽滿，但還沒全熟。","h":[["苦菜秀","鮑氏曰：感火之氣而苦味成。","苦菜一般認為是菊科的野菜，這時長得最茂盛。苦味來自植物自己合成的防禦物質，讓昆蟲和草食動物不想吃。青黃不接的季節，人們照樣採來當菜。"],["靡草死","凡物感陽而生者則強而立，感陰而生者則柔而靡。","靡草是薺菜、葶藶這類細軟的小草。它們趁早春陽光還照得到地面時發芽、開花、結籽，入夏天熱就枯死，把種子留在土裡，是一種躲開酷暑的活法。"],["麥秋至","此于時雖夏，于麥則秋，故云麥秋也。","「秋」在這裡是成熟、收成的意思。冬小麥前一年秋天播種，以幼苗過冬，到初夏成熟，所以夏天是麥子的「秋天」。"]],"no":"14","tp":"保健食品","q":["節氣有小滿，","卻沒有大滿？"],"a":["保健食品，","剛好就好。"],"r":[["Wessels I, et al. Nutrients. 2017;9(12):1286.","https://pubmed.ncbi.nlm.nih.gov/29186856/"],["Broun ER, et al. JAMA. 1990;264(11):1441-3.","https://pubmed.ncbi.nlm.nih.gov/2094240/"],["Loftfield E, et al. JAMA Netw Open. 2024;7(6):e2418729.","https://pubmed.ncbi.nlm.nih.gov/38922615/"],["US Preventive Services Task Force. JAMA. 2022;327(23):2326-2333.","https://pubmed.ncbi.nlm.nih.gov/35727271/"],["ATBC Cancer Prevention Study Group. N Engl J Med. 1994;330(15):1029-35.","https://pubmed.ncbi.nlm.nih.gov/8127329/"],["Huang YS, et al. Hepatol Int. 2021;15(6):1456-1465.","https://pubmed.ncbi.nlm.nih.gov/34382132/"]],"c":{"a":"#123a3c","b":"#1c6a5c","h":"#2f7059","v":"#b19c41","g":"#0b2023","b1":"#4fb58a","b2":"#e9b83e","s":"#e9b83e","sg":"rgba(233,184,62,.22)"}},{"n":"芒種","s":"mangzhong","g":"謂有芒之種穀可稼種矣。","t":"太陽到達黃經 75°。有芒的穀類，該收的收、該種的種，農事最忙。","h":[["螳螂生","一殼百子，至此時則破殼而出。","螳螂前一年秋天把卵產在泡沫狀的卵鞘裡，泡沫變硬後像一層保溫殼，卵就在裡面過冬。初夏氣溫夠高，上百隻小螳螂一起孵化，一出生就會捕食。"],["鵙始鳴","百勞以五月鳴，其聲鵙鵙然，故以之立名。","鵙是伯勞，名字來自牠粗啞的叫聲。伯勞是小型的掠食性鳥類，會把獵物插在樹枝尖刺上存放。台灣最熟悉的是紅尾伯勞，每年九月過境恆春半島。"],["反舌無聲","反舌感陽而發，遇微陰而無聲也。","反舌是百舌鳥，一般認為是烏鶇，會模仿其他鳥的叫聲。鳥類鳴唱主要是為了求偶和守地盤，繁殖期一過，雄性荷爾蒙下降，歌聲就停了。"]],"no":"15","tp":"壓力","q":["一忙起來，","就容易感冒？"],"a":["忙歸忙，","讓免疫喘口氣。"],"r":[["Cohen S, et al. N Engl J Med. 1991;325(9):606-12.","https://pubmed.ncbi.nlm.nih.gov/1713648/"],["Segerstrom SC, Miller GE. Psychol Bull. 2004;130(4):601-30.","https://pubmed.ncbi.nlm.nih.gov/15250815/"],["Cohen S, et al. Proc Natl Acad Sci U S A. 2012;109(16):5995-9.","https://pubmed.ncbi.nlm.nih.gov/22474371/"],["Kiecolt-Glaser JK, et al. Lancet. 1995;346(8984):1194-6.","https://pubmed.ncbi.nlm.nih.gov/7475659/"],["Pedersen AF, et al. Brain Behav Immun. 2009;23(4):427-33.","https://pubmed.ncbi.nlm.nih.gov/19486657/"]],"c":{"a":"#2a2152","b":"#573a80","h":"#7e5572","v":"#d08d56","g":"#17132e","b1":"#8e6bd8","b2":"#f0a24a","s":"#f0a24a","sg":"rgba(240,162,74,.22)"}},{"n":"夏至","s":"xiazhi","g":"萬物于此皆假大而至極也。","t":"太陽到達黃經 90°，直射北回歸線。北半球白天最長；嘉義、花蓮一帶正午幾乎沒有影子。","h":[["鹿角解","夏至一陰生，感陰氣而鹿角解。解，角退落也。","鹿角是骨質，每年脫落、再長新的。調控它的是日照長度：光週期改變雄性荷爾蒙，荷爾蒙降低時，角的基部被吸收而脫落。古人說「感陰氣」，換成現代的話就是感光。"],["蜩始鳴","雄者能鳴，雌者無聲，今俗稱知了是也。","蜩是蟬。蟬的若蟲在地下吸食樹根汁液，住上好幾年，等土溫夠高才鑽出來羽化。會叫的只有雄蟬，用腹部的發音器振動出聲，為的是吸引雌蟬。這一點古注說對了。"],["半夏生","半夏，藥名，居夏之半而生，故名。","半夏是天南星科的小草，喜歡陰濕，在夏季過半時冒出來。塊莖是常用中藥，但生的有毒，會刺激口腔和喉嚨，入藥前必須先炮製。"]],"no":"16","tp":"睡眠","q":["夏至夜最短，","你睡滿 7 小時嗎？"],"a":["夜再短，","也要好好睡。"],"r":[["Prather AA, et al. Sleep. 2015;38(9):1353-9.","https://pubmed.ncbi.nlm.nih.gov/26118561/"],["Dimitrov S, et al. J Exp Med. 2019;216(3):517-526.","https://pubmed.ncbi.nlm.nih.gov/30755455/"],["Besedovsky L, et al. Physiol Rev. 2019;99(3):1325-1380.","https://pubmed.ncbi.nlm.nih.gov/30920354/"],["Spiegel K, et al. Curr Biol. 2023;33(5):998-1005.e2.","https://pubmed.ncbi.nlm.nih.gov/36917932/"],["Hirshkowitz M, et al. Sleep Health. 2015;1(1):40-43.","https://pubmed.ncbi.nlm.nih.gov/29073412/"],["Qaseem A, et al. Ann Intern Med. 2016;165(2):125-33.","https://pubmed.ncbi.nlm.nih.gov/27136449/"],["Dubois JM, et al. Rev Prat. 2024;74(3):260-265.","https://pubmed.ncbi.nlm.nih.gov/38551862/"]],"c":{"a":"#26347f","b":"#19255f","h":"#101947","v":"#0e1540","g":"#151c44","b1":"#4f6bdc","b2":"#ffc24a","s":"#ffc24a","sg":"rgba(255,194,74,.22)"}},{"n":"小暑","s":"xiaoshu","g":"月初為小，月中為大，今則熱氣猶小也。","t":"太陽到達黃經 105°。已經很熱，但還沒到最熱。","h":[["溫風至","至，極也，溫熱之風至此而極矣。","夏季風從海上吹來，又熱又濕。空氣裡水氣多，汗不容易蒸發，身體散熱變難，體感溫度比氣溫高。這時連風都是熱的。"],["蟋蟀居壁","此時羽翼稍成，居穴之壁，至七月則遠飛而在野矣。","蟋蟀不經過蛹期，若蟲一次次蛻皮長大。這時翅膀還沒長全，不能飛也不能鳴，就躲在洞穴、牆縫等陰涼處，等最後一次蛻皮後才到野外鳴叫求偶。"],["鷹始擊","殺氣未肅，鷙猛之鳥始習于擊，迎殺氣也。","這一候也寫作「鷹始摯」或「鷹乃學習」。春天孵出的雛鷹這時羽毛長齊，離巢練習飛行和撲擊。獵捕的技巧要靠反覆練習，剛離巢的幼鳥常常失手。"]],"no":"17","tp":"蚊子包","q":["蚊子包，","為什麼會腫？"],"a":["腫，是免疫在工作；","防蚊，是你的工作。"],"r":[["Reunala T, et al. Ann Med. 1994;26(4):301-6.","https://pubmed.ncbi.nlm.nih.gov/7946248/"],["Karppinen A, et al. Allergy. 2002;57(6):534-7.","https://pubmed.ncbi.nlm.nih.gov/12028119/"],["Peng Z, Simons FE. Int Arch Allergy Immunol. 2004;133(2):198-209.","https://pubmed.ncbi.nlm.nih.gov/14963366/"],["Fradin MS, Day JF. N Engl J Med. 2002;347(1):13-8.","https://pubmed.ncbi.nlm.nih.gov/12097535/"],["De Obaldia ME, et al. Cell. 2022;185(22):4099-4116.e13.","https://pubmed.ncbi.nlm.nih.gov/36261039/"]],"c":{"a":"#3d1438","b":"#7a2349","h":"#a44645","v":"#dc753f","g":"#200c21","b1":"#e2407f","b2":"#ffb347","s":"#ffb347","sg":"rgba(255,179,71,.22)"}},{"n":"大暑","s":"dashu","g":"月初為小，月中為大。","t":"太陽到達黃經 120°。一年最熱的時段，也是午後雷陣雨和颱風的季節。","h":[["腐草為螢","離明之極，則幽陰至微之物亦化而為明也。","螢火蟲不是腐草變的。牠把卵產在潮濕的草叢和落葉間，幼蟲也住在那裡，羽化後從草堆飛出來，看起來就像草變成了螢。發光是體內螢光素的化學反應，用來求偶。"],["土潤溽暑","溽，濕也，土之氣潤，故蒸鬱而為濕。","溽暑就是濕熱。高溫讓土壤和地面的水大量蒸發，空氣濕度升高。濕度一高，汗排不掉，同樣的氣溫更容易中暑；黴菌和塵蟎也長得更好。"],["大雨時行","前候濕暑之氣蒸鬱，今候則大雨時行，以退暑也。","地面被曬熱，濕熱空氣快速上升，午後發展成積雨雲，下起又急又大的雷陣雨，雨後氣溫明顯下降。在台灣，這時還要加上颱風帶來的豪雨。"]],"no":"18","tp":"發燒與中暑","q":["發燒和中暑，","差在哪？"],"a":["發燒，是調高設定；","中暑，是散熱失靈。"],"r":[["Fischler MP, Reinhart WH. Schweiz Med Wochenschr. 1997;127(20):864-70.","https://pubmed.ncbi.nlm.nih.gov/9289813/"],["Evans SS, et al. Nat Rev Immunol. 2015;15(6):335-49.","https://pubmed.ncbi.nlm.nih.gov/25976513/"],["Walter EJ, et al. Crit Care. 2016;20(1):200.","https://pubmed.ncbi.nlm.nih.gov/27411542/"],["Bouchama A, et al. Nat Rev Dis Primers. 2022;8(1):8.","https://pubmed.ncbi.nlm.nih.gov/35115565/"],["Gaudio FG, Grissom CK. J Emerg Med. 2016;50(4):607-16.","https://pubmed.ncbi.nlm.nih.gov/26525947/"]],"c":{"a":"#0f3a78","b":"#1f6cb0","h":"#1f6cb0","v":"#c89653","g":"#0a2041","b1":"#ff7a3c","b2":"#ffc93c","s":"#ffc93c","sg":"rgba(255,201,60,.22)"}},{"n":"立秋","s":"liqiu","g":"秋，揫也。物于此而揫斂也。","t":"太陽到達黃經 135°。秋季從這天起算；台灣這時仍是盛夏。","h":[["涼風至","西方淒清之風曰涼風，溫變而涼氣始肅也。","立秋後白天繼續變短，地面每天收到的熱量減少，北方開始有冷空氣南下，華北早晚吹起涼風。台灣緯度低、四面環海，這時還感覺不到。"],["白露降","大雨之後，清涼風來，而天氣下降，茫茫而白者，尚未凝珠，故曰白露。","夜裡地面散熱降溫，貼近地面的空氣降到露點，水氣就凝結出來。古注說「茫茫而白、尚未凝珠」，寫的像是清晨貼著地面的霧氣，比露珠早一步出現。"],["寒蟬鳴","寒蟬，《爾雅》曰寒螿，蟬小而青紫者。","寒蟬是比較晚出現的蟬，夏末秋初才羽化、鳴叫。不同種的蟬出土時間錯開，從初夏到秋天輪流登場。聽到寒蟬，表示蟬的季節快結束了。"]],"no":"19","tp":"脂肪與發炎","q":["脂肪太多，","身體會發炎？"],"a":["秋膘不必貼；","少點脂肪，少點發炎。"],"r":[["Weisberg SP, et al. J Clin Invest. 2003;112(12):1796-808.","https://pubmed.ncbi.nlm.nih.gov/14679176/"],["Hotamisligil GS. Nature. 2006;444(7121):860-7.","https://pubmed.ncbi.nlm.nih.gov/17167474/"],["Visser M, et al. JAMA. 1999;282(22):2131-5.","https://pubmed.ncbi.nlm.nih.gov/10591334/"],["Qin B, et al. Arthritis Res Ther. 2015;17(1):86.","https://pubmed.ncbi.nlm.nih.gov/25890172/"],["Selvin E, et al. Arch Intern Med. 2007;167(1):31-9.","https://pubmed.ncbi.nlm.nih.gov/17210875/"]],"c":{"a":"#113538","b":"#1d5a56","h":"#476a54","v":"#b5944e","g":"#0a1d21","b1":"#2a9d8f","b2":"#e9b44c","s":"#e9b44c","sg":"rgba(233,180,76,.22)"}},{"n":"處暑","s":"chushu","g":"處，止也。暑氣至此而止矣。","t":"太陽到達黃經 150°。「處」是止，暑氣到這裡開始消退。","h":[["鷹乃祭鳥","鷹感其氣始捕擊諸鳥，然必先祭之。","入秋後小鳥數量多，剛學會獵捕的幼鷹也加入，猛禽捕獵頻繁。有些猛禽會把一時吃不完的獵物放著，古人看成先陳列、祭拜，再享用。"],["天地始肅","秋者，陰之始，故曰天地始肅。","「肅」是收斂、清冷。日照變短，植物把葉子裡的養分收回枝幹和根部，不再抽新芽；空氣裡的水氣減少，天空顯得又高又清。"],["禾乃登","稻秫苽粱之屬皆禾也。","禾是稻、黍、粱等穀類的總稱，「登」是成熟。穀粒在這時完成充實，含水量下降，就可以收割。台灣的稻作一年兩期，節奏和古書寫的華北不同。"]],"no":"20","tp":"拜拜的煙","q":["拜拜的煙，","呼吸道怎麼擋？"],"a":["心誠則靈；","少點煙，多口好空氣。"],"r":[["Bustamante-Marin XM, Ostrowski LE. Cold Spring Harb Perspect Biol. 2017;9(4):a028241.","https://pubmed.ncbi.nlm.nih.gov/27864314/"],["Tilley AE, et al. Annu Rev Physiol. 2015;77:379-406.","https://pubmed.ncbi.nlm.nih.gov/25386990/"],["Lin TC, et al. Clin Mol Allergy. 2008;6:3.","https://pubmed.ncbi.nlm.nih.gov/18439280/"],["Zhang Z, et al. Pediatr Pulmonol. 2019;54(4):399-404.","https://pubmed.ncbi.nlm.nih.gov/30652429/"],["Wang IJ, et al. Eur Respir J. 2011;37(6):1371-7.","https://pubmed.ncbi.nlm.nih.gov/21109554/"]],"c":{"a":"#1d1838","b":"#44305f","h":"#865556","v":"#c1764e","g":"#100e21","b1":"#7b5ea7","b2":"#f0a04b","s":"#f0a04b","sg":"rgba(240,160,75,.22)"}},{"n":"白露","s":"bailu","g":"陰氣漸重，露凝而白也。","t":"太陽到達黃經 165°。夜晚轉涼，清晨的草葉上開始有露水。","h":[["鴻雁來","鴻大鴈小，自北而來南也。","雁群從北方的繁殖地南下度冬。牠們排成人字形飛行，後面的鳥利用前一隻翅膀帶起的上升氣流，可以省力；領頭的位置最累，會輪流擔任。"],["玄鳥歸","燕乃北方之鳥，故曰歸。","燕子以飛蟲為食。天一轉涼，空中的昆蟲變少，牠們就往南飛到食物充足的地方。讓候鳥動身的訊號，主要是越來越短的白天。"],["群鳥養羞","養羞者，藏之以備冬月之養也。","「羞」同「饈」，是食物。留下來過冬的鳥開始儲糧，像松鴉會把堅果一顆顆藏起來，並記得大部分的位置；另一些鳥則大吃，把能量存成脂肪。"]],"no":"21","tp":"反覆感冒","q":["一直感冒，","是免疫力差嗎？"],"a":["感冒是免疫的功課；","又重又反覆，才要查。"],"r":[["Heikkinen T, Järvinen A. Lancet. 2003;361(9351):51-9.","https://pubmed.ncbi.nlm.nih.gov/12517470/"],["McLean GR. Hum Vaccin Immunother. 2020;16(3):684-6.","https://pubmed.ncbi.nlm.nih.gov/31464554/"],["Ball TM, et al. Arch Pediatr Adolesc Med. 2002;156(2):121-6.","https://pubmed.ncbi.nlm.nih.gov/11814371/"],["Subbarayan A, et al. Pediatrics. 2011;127(5):810-6.","https://pubmed.ncbi.nlm.nih.gov/21482601/"]],"c":{"a":"#14304d","b":"#27688f","h":"#296a90","v":"#87c5c2","g":"#0c1a2c","b1":"#3a86b8","b2":"#7cc9b6","s":"#7cc9b6","sg":"rgba(124,201,182,.22)"}},{"n":"秋分","s":"qiufen","g":"分者，半也。","t":"太陽到達黃經 180°，再次直射赤道，晝夜幾乎等長；此後北半球夜比晝長。","h":[["雷始收聲","雷二月陽中發聲，八月陰中收聲入地。","入秋後地面降溫、水氣減少，空氣不容易強烈上升，積雨雲發展不起來，雷雨就少了。雷沒有「入地」，是打雷的條件不見了。"],["蟄蟲坯戶","坏益其蟄穴之戶，使通明處稍小，至寒甚乃墐塞之也。","「坏」音同培，是細泥，今多寫作「坯」。準備過冬的小動物用泥土把洞口封小，洞裡的溫度、濕度比外面穩定。讓牠們動手的訊號，是變短的白天和下降的氣溫。"],["水始涸","春夏氣至故長，秋冬氣返故涸也。","華北的雨集中在夏天，入秋後雨量驟減，河湖水位下降。台灣也有乾濕季：東北季風一起，北部、東部多雨，中南部卻進入乾季。"]],"no":"22","tp":"眼乾口乾","q":["眼乾、口乾，","只是秋燥嗎？"],"a":["偶爾乾，多半是環境；","一直乾，要找原因。"],"r":[["McDermott AM. Exp Eye Res. 2013;117:53-61.","https://pubmed.ncbi.nlm.nih.gov/23880529/"],["Dawes C, et al. Arch Oral Biol. 2015;60(6):863-74.","https://pubmed.ncbi.nlm.nih.gov/25841068/"],["Tsubota K. Prog Retin Eye Res. 1998;17(4):565-96.","https://pubmed.ncbi.nlm.nih.gov/9777650/"],["Lin PY, et al. Ophthalmology. 2003;110(6):1096-101.","https://pubmed.ncbi.nlm.nih.gov/12799232/"],["Liew MS, et al. Br J Ophthalmol. 2012;96(12):1498-503.","https://pubmed.ncbi.nlm.nih.gov/23001257/"],["Weng MY, et al. J Rheumatol. 2011;38(4):706-8.","https://pubmed.ncbi.nlm.nih.gov/21239759/"],["Brito-Zerón P, et al. Nat Rev Dis Primers. 2016;2:16047.","https://pubmed.ncbi.nlm.nih.gov/27383445/"],["Shiboski CH, et al. Arthritis Rheumatol. 2017;69(1):35-45.","https://pubmed.ncbi.nlm.nih.gov/27785888/"]],"c":{"a":"#2a2236","b":"#74463a","h":"#865743","v":"#d9a86c","g":"#171420","b1":"#c9783e","b2":"#f0c060","s":"#f0c060","sg":"rgba(240,192,96,.22)"}},{"n":"寒露","s":"hanlu","g":"露氣寒冷，將凝結也。","t":"太陽到達黃經 195°。露水更涼，快要凝成霜。","h":[["鴻雁來賓","鴈以仲秋先至者為主，季秋後至者為賓。","候鳥不是同一天到齊。先到的像主人，晚到的像客人，這是最後一批南下的雁。台灣少見雁群，但每年秋天，黑面琵鷺會飛抵台南七股一帶度冬。"],["雀入大水為蛤","寒風嚴肅，多入于海。變之為蛤，此飛物化為潛物也。","深秋雀鳥南遷或躲藏，海邊正好看到很多蛤蜊，殼上的斑紋又和雀羽相像，古人就把兩件事連成一件。雀鳥沒有變成蛤，只是飛走了。"],["菊有黃華","草木皆華于陽，獨菊華于陰。","菊花是「短日照植物」，要等夜晚夠長才會形成花苞，所以別的花謝了它才開。彰化田尾的菊花田晚上點燈，就是用光照騙過它，把開花的時間往後延。"]],"no":"23","tp":"長輩的疫苗","q":["免疫系統，","也會變老嗎？"],"a":["免疫會變老；","陪長輩把疫苗補齊。"],"r":[["Pfister G, Savino W. Neuroimmunomodulation. 2008;15(4-6):351-64.","https://pubmed.ncbi.nlm.nih.gov/19047811/"],["Zlamy M, Prelog M. Rejuvenation Res. 2009;12(4):249-58.","https://pubmed.ncbi.nlm.nih.gov/19673593/"],["Lin YH, et al. Vaccine. 2010;28(5):1217-20.","https://pubmed.ncbi.nlm.nih.gov/19944790/"],["Cunningham AL, et al. N Engl J Med. 2016;375(11):1019-32.","https://pubmed.ncbi.nlm.nih.gov/27626517/"],["DiazGranados CA, et al. N Engl J Med. 2014;371(7):635-45.","https://pubmed.ncbi.nlm.nih.gov/25119609/"]],"c":{"a":"#12262b","b":"#2c6460","h":"#366b64","v":"#aec793","g":"#0b161a","b1":"#2f8f83","b2":"#d9a53a","s":"#d9a53a","sg":"rgba(217,165,58,.22)"}},{"n":"霜降","s":"shuangjiang","g":"氣肅而凝露結為霜矣。","t":"太陽到達黃經 210°。秋季最後一個節氣；北方清晨開始見霜。","h":[["豺乃祭獸","祭獸，以獸而祭天，報本也。","豺是成群獵食的野生犬科動物。入冬前獵物肥、獵捕多，古人看到獵物成堆，解讀成陳列祭天。這和「獺祭魚」「鷹乃祭鳥」是同一種看法。"],["草木黃落","色黃而搖落也。","白天變短、氣溫下降，樹葉裡的葉綠素分解，原本被蓋住的黃色、橙色色素顯現出來。樹同時在葉柄基部長出離層，把葉子切斷，減少冬天的水分散失。"],["蟄蟲咸俯","此時寒氣肅凜，蟲皆垂頭而不食矣。","「咸」是全部，「俯」是低頭不動。昆蟲進入滯育，蛙和蛇進入冬眠，代謝降到很低，幾乎不吃不動，靠體內儲存的脂肪撐過冬天。"]],"no":"24","tp":"雷諾氏現象","q":["手指一冷就發白，","只是怕冷嗎？"],"a":["手指發白，先保暖；","破皮變硬，要找原因。"],"r":[["Herrick A, Muir L. BMJ Clin Evid. 2014;2014:1125.","https://pubmed.ncbi.nlm.nih.gov/25322727/"],["Maverakis E, et al. J Autoimmun. 2014;48-49:60-5.","https://pubmed.ncbi.nlm.nih.gov/24491823/"],["Garner R, et al. BMJ Open. 2015;5(3):e006389.","https://pubmed.ncbi.nlm.nih.gov/25776043/"],["Spencer-Green G. Arch Intern Med. 1998;158(6):595-600.","https://pubmed.ncbi.nlm.nih.gov/9521223/"],["Haque A, Hughes M. Clin Med (Lond). 2020;20(6):580-7.","https://pubmed.ncbi.nlm.nih.gov/33199324/"],["Koenig M, et al. Arthritis Rheum. 2008;58(12):3902-12.","https://pubmed.ncbi.nlm.nih.gov/19035499/"]],"c":{"a":"#1f2438","b":"#54587f","h":"#5d5f83","v":"#d2b2b5","g":"#121421","b1":"#5a6bb0","b2":"#e08aa0","s":"#e08aa0","sg":"rgba(224,138,160,.22)"}},{"n":"立冬","s":"lidong","g":"冬，終也，萬物收藏也。","t":"太陽到達黃經 225°。冬季從這天起算；「冬」是終，作物收進倉，動物準備過冬。","h":[["水始冰","水面初凝，未至于堅也。","水結冰從表面開始：夜裡水面先散熱降到冰點，結成薄冰，白天又化掉。這是黃河流域的景象；台灣平地不結冰，只有高山在寒流時可能結霜、結冰。"],["地始凍","土氣凝寒，未至于拆。","土壤裡的水開始結冰，地表變硬，但還沒凍到裂開。土是不錯的保溫層，越深溫度越穩定，許多動物和植物的根就在凍土層下過冬。"],["雉入大水為蜃","車螯，是大蛤，一名蜃，能吐氣為樓臺。","蜃是大蛤。入冬後野雞少見，海邊卻有花紋相似的大蛤，古人以為是雉變的。古人還相信蜃吐氣會形成樓臺，「海市蜃樓」因此得名；那其實是光線穿過冷熱不同的空氣時發生折射。"]],"no":"01","tp":"凍瘡","q":["台灣很少下雪，","為什麼還會長凍瘡？"],"a":["多數凍瘡會好，","少數值得多看一眼。"],"r":[["Cappel JA, Wetter DA. Mayo Clin Proc. 2014;89(2):207-15.","https://pubmed.ncbi.nlm.nih.gov/24485134/"],["Prakash S, Weisman MH. Am J Med. 2009;122(12):1152-5.","https://pubmed.ncbi.nlm.nih.gov/19958897/"],["Nyssen A, et al. Vasa. 2020;49(2):133-40.","https://pubmed.ncbi.nlm.nih.gov/31808732/"],["Handford C, et al. Extrem Physiol Med. 2014;3:7.","https://pubmed.ncbi.nlm.nih.gov/24764516/"],["Maverakis E, et al. J Autoimmun. 2014;48-49:60-5.","https://pubmed.ncbi.nlm.nih.gov/24491823/"],["Rustin MH, et al. Br J Dermatol. 1989;120(2):267-75.","https://pubmed.ncbi.nlm.nih.gov/2647123/"],["Souwer IH, et al. Ann Fam Med. 2016;14(5):453-9.","https://pubmed.ncbi.nlm.nih.gov/27621162/"],["Viguier M, et al. Medicine (Baltimore). 2001;80(3):180-8.","https://pubmed.ncbi.nlm.nih.gov/11388094/"],["Hedrich CM, et al. Clin Rheumatol. 2008;27(8):949-54.","https://pubmed.ncbi.nlm.nih.gov/18543054/"]],"c":{"a":"#12234a","b":"#1d376a","h":"#252c5b","v":"#272957","g":"#0b142a","b1":"#e8505b","b2":"#f07a5a","s":"#f18567","sg":"rgba(241,133,103,.22)"}},{"n":"小雪","s":"xiaoxue","g":"雨下而為寒氣所薄，故凝而為雪。小者，未盛之辭。","t":"太陽到達黃經 240°。北方開始下雪，雪量還不大。","h":[["虹藏不見","陰陽氣交而為虹，此時陰陽極乎辨，故虹伏。","彩虹要有陽光和雨滴同時出現。冬天很少下陣雨，北方的降水又變成雪，雪花不像水滴能把光折成彩虹，所以看不到虹。"],["天氣上升|地氣下降","天地變而各正其位，不交則不通。","古人認為天氣、地氣不再交流，所以成冬。現代氣象裡有個相似的現象：冬天地面冷、上層暖，形成逆溫層，空氣上下不易對流，髒空氣散不掉，空氣品質常在這時變差。"],["閉塞而成冬","不通則閉塞，而時之所以為冬也。","冬天不是因為地球離太陽遠。北半球這時偏離太陽，陽光斜射、白天又短，每天收到的熱量比散掉的少，氣溫一路下降。"]],"no":"02","tp":"皮膚乾癢","q":["天一冷，皮膚就","乾、癢、掉屑？"],"a":["多數乾癢靠保濕，","少數值得多看一眼。"],"r":[["Engebretsen KA, et al. J Eur Acad Dermatol Venereol. 2016;30(2):223-49.","https://pubmed.ncbi.nlm.nih.gov/26449379/"],["Rogers J, et al. Arch Dermatol Res. 1996;288(12):765-70.","https://pubmed.ncbi.nlm.nih.gov/8950457/"],["Augustin M, et al. J Eur Acad Dermatol Venereol. 2019;33(1):147-50.","https://pubmed.ncbi.nlm.nih.gov/29953684/"],["Paul C, et al. Dermatology. 2011;223(3):260-5.","https://pubmed.ncbi.nlm.nih.gov/22104182/"],["Hahnel E, et al. Int J Nurs Stud. 2017;70:1-10.","https://pubmed.ncbi.nlm.nih.gov/28214613/"],["Herrero-Fernandez M, et al. J Clin Med. 2022;11(2):298.","https://pubmed.ncbi.nlm.nih.gov/35053992/"],["Chiang C, Eichenfield LF. Pediatr Dermatol. 2009;26(3):273-8.","https://pubmed.ncbi.nlm.nih.gov/19706087/"],["Augustin M, et al. J Dtsch Dermatol Ges. 2019;17 Suppl 7:3-33.","https://pubmed.ncbi.nlm.nih.gov/31738016/"],["Griffiths CEM, et al. Lancet. 2021;397(10281):1301-15.","https://pubmed.ncbi.nlm.nih.gov/33812489/"],["Sreya R, et al. Inflammopharmacology. 2023;31(4):1761-78.","https://pubmed.ncbi.nlm.nih.gov/37326755/"],["Alinaghi F, et al. J Am Acad Dermatol. 2019;80(1):251-65.","https://pubmed.ncbi.nlm.nih.gov/29928910/"],["Villani AP, et al. J Am Acad Dermatol. 2015;73(2):242-8.","https://pubmed.ncbi.nlm.nih.gov/26054432/"],["Wilson FC, et al. Arthritis Rheum. 2009;61(2):233-9.","https://pubmed.ncbi.nlm.nih.gov/19177544/"],["Taylor W, et al. Arthritis Rheum. 2006;54(8):2665-73.","https://pubmed.ncbi.nlm.nih.gov/16871531/"],["Haroon M, et al. Ann Rheum Dis. 2015;74(6):1045-50.","https://pubmed.ncbi.nlm.nih.gov/24525911/"]],"c":{"a":"#0f2444","b":"#1a3c6c","h":"#213462","v":"#24325f","g":"#0a1427","b1":"#3d8fe0","b2":"#7c6cf2","s":"#a196f6","sg":"rgba(161,150,246,.22)"}},{"n":"大雪","s":"daxue","g":"大者，盛也。","t":"太陽到達黃經 255°。北方的雪變大、變多；台灣只有高山可能降雪。","h":[["鶡鴠不鳴","鶡，毅鳥也。似雉而大，有毛角，鬥死方休。","這一候說的是哪種動物，古人有兩種說法。《集解》認為是一種好鬥的鳥，也就是今天的褐馬雞；另一說是「寒號蟲」，現在一般認為是複齒鼯鼠。不管哪一種，天寒日短時都安靜下來。"],["虎始交","今感微陽氣，益甚也，故相與而交。","北方的老虎多在冬季到初春交配，懷孕約三個半月，幼虎在春夏出生，那時獵物多、天氣暖，存活機會比較高。交配的季節，是配合生產的季節倒推回來的。"],["荔挺出","荔似蒲而小，根可為刷。","荔不是荔枝，是馬藺，一種葉子細長堅韌的鳶尾科植物，耐寒又耐旱。古人看到它在嚴冬仍有新芽挺出，把它當成陽氣將要回升的訊號。"]],"no":"03","tp":"白血球","q":["健檢報告上，","白血球有紅字？"],"a":["多數紅字先複檢，","少數值得多看一眼。"],"r":[["Wu X, et al. PLoS One. 2015;10(3):e0119669.","https://pubmed.ncbi.nlm.nih.gov/25769040/"],["Riley LK, Rupert J. Am Fam Physician. 2015;92(11):1004-11.","https://pubmed.ncbi.nlm.nih.gov/26760415/"],["Abramson N, Melton B. Am Fam Physician. 2000;62(9):2053-60.","https://pubmed.ncbi.nlm.nih.gov/11087187/"],["Mayadas TN, et al. Annu Rev Pathol. 2014;9:181-218.","https://pubmed.ncbi.nlm.nih.gov/24050624/"],["Bonilla FA, Oettgen HC. J Allergy Clin Immunol. 2010;125(2 Suppl 2):S33-40.","https://pubmed.ncbi.nlm.nih.gov/20061006/"],["Shi C, Pamer EG. Nat Rev Immunol. 2011;11(11):762-74.","https://pubmed.ncbi.nlm.nih.gov/21984070/"],["Voehringer D. Nat Rev Immunol. 2013;13(5):362-75.","https://pubmed.ncbi.nlm.nih.gov/23558889/"],["Higuchi T, et al. Prev Med Rep. 2016;4:417-22.","https://pubmed.ncbi.nlm.nih.gov/27583199/"],["Hsieh MM, et al. Ann Intern Med. 2007;146(7):486-92.","https://pubmed.ncbi.nlm.nih.gov/17404350/"],["Andersen CL, et al. J Intern Med. 2016;279(6):566-75.","https://pubmed.ncbi.nlm.nih.gov/26791682/"],["Carli L, et al. Semin Arthritis Rheum. 2015;45(2):190-4.","https://pubmed.ncbi.nlm.nih.gov/26170228/"],["Aringer M, et al. Ann Rheum Dis. 2019;78(9):1151-9.","https://pubmed.ncbi.nlm.nih.gov/31383717/"]],"c":{"a":"#0f2444","b":"#1a3c6c","h":"#213462","v":"#24325f","g":"#0a1427","b1":"#3d8fe0","b2":"#7c6cf2","s":"#a196f6","sg":"rgba(161,150,246,.22)"}},{"n":"冬至","s":"dongzhi","g":"終藏之氣至此而極也。","t":"太陽到達黃經 270°，直射南回歸線。北半球白天最短，此後一天天變長。","h":[["蚯蚓結","六陰寒極之時，蚯蚓交相結而如繩也。","天冷時蚯蚓鑽到不結凍的深層土壤，把身體蜷成一團、裹上黏液，減少水分散失，進入休眠。古人挖到這樣的蚯蚓，就說牠們打了結。"],["麋角解","冬至一陽生，麋感陽氣而角解矣。","麋是麋鹿，俗稱四不像。麋鹿在夏天發情，比多數的鹿早一季，鹿角的週期也跟著提前，冬天就脫角，和古書記的相符。鹿角的生長由日照長短和雄性荷爾蒙控制，每個物種各有時間表。"],["水泉動","水者，天一之陽所生，陽生而動，今一陽初生故云耳。","地下水的溫度全年變化很小，大致等於當地的年平均氣溫。冬天地面結冰時，井水和泉水相對溫暖，照常流動、還冒著水氣，古人看成陽氣在地下萌動。"]],"no":"04","tp":"維生素 D","q":["白天最短的一天，","維生素 D 夠嗎？"],"a":["多數人靠陽光和飲食，","少數人才需要補充。"],"r":[["Holick MF. Am J Clin Nutr. 2004;80(6 Suppl):1678S-88S.","https://pubmed.ncbi.nlm.nih.gov/15585788/"],["Holick MF. Ann Epidemiol. 2009;19(2):73-8.","https://pubmed.ncbi.nlm.nih.gov/18329892/"],["Aranow C. J Investig Med. 2011;59(6):881-6.","https://pubmed.ncbi.nlm.nih.gov/21527855/"],["Liu PT, et al. Science. 2006;311(5768):1770-3.","https://pubmed.ncbi.nlm.nih.gov/16497887/"],["Webb AR, et al. J Clin Endocrinol Metab. 1988;67(2):373-8.","https://pubmed.ncbi.nlm.nih.gov/2839537/"],["Lee MJ, et al. BMC Public Health. 2019;19(1):337.","https://pubmed.ncbi.nlm.nih.gov/30902083/"],["Tuchinda C, et al. J Am Acad Dermatol. 2006;54(5):845-54.","https://pubmed.ncbi.nlm.nih.gov/16635665/"],["Duarte I, et al. Photodermatol Photoimmunol Photomed. 2009;25(4):181-4.","https://pubmed.ncbi.nlm.nih.gov/19614895/"],["Schmid A, Walther B. Adv Nutr. 2013;4(4):453-62.","https://pubmed.ncbi.nlm.nih.gov/23858093/"],["Cardwell G, et al. Nutrients. 2018;10(10):1498.","https://pubmed.ncbi.nlm.nih.gov/30322118/"],["Neale RE, et al. Br J Dermatol. 2019;181(5):907-15.","https://pubmed.ncbi.nlm.nih.gov/30945275/"],["Jolliffe DA, et al. Lancet Diabetes Endocrinol. 2025;13(4):307-20.","https://pubmed.ncbi.nlm.nih.gov/39993397/"],["Hahn J, et al. BMJ. 2022;376:e066452.","https://pubmed.ncbi.nlm.nih.gov/35082139/"],["Costenbader KH, et al. Arthritis Rheumatol. 2024;76(6):973-83.","https://pubmed.ncbi.nlm.nih.gov/38272846/"],["Ross AC, et al. J Clin Endocrinol Metab. 2011;96(1):53-8.","https://pubmed.ncbi.nlm.nih.gov/21118827/"],["Demay MB, et al. J Clin Endocrinol Metab. 2024;109(8):1907-47.","https://pubmed.ncbi.nlm.nih.gov/38828931/"],["Kamen DL, et al. Autoimmun Rev. 2006;5(2):114-7.","https://pubmed.ncbi.nlm.nih.gov/16431339/"]],"c":{"a":"#0f2444","b":"#1a3c6c","h":"#213462","v":"#24325f","g":"#0a1427","b1":"#3d8fe0","b2":"#7c6cf2","s":"#a196f6","sg":"rgba(161,150,246,.22)"}},{"n":"小寒","s":"xiaohan","g":"月初寒尚小，故云。月半則大矣。","t":"太陽到達黃經 285°。進入一年最冷的時段；白天已開始變長，氣溫卻還在降。","h":[["雁北鄉","今則鄉北飛之，至立春後皆歸矣，禽鳥得氣之先故也。","「鄉」同「向」。最冷的時候，雁卻開始朝北移動，因為牠們看的是日照：冬至後白天變長，體內荷爾蒙隨之改變，準備北返。古注說禽鳥最先感受到節氣的變化。"],["鵲始巢","至後二陽已得來年之節氣，鵲遂可為巢，知所向也。","喜鵲是很早開始繁殖的鳥，冬天還沒過完就銜枝築巢，一個巢要蓋上一個多月。日照變長啟動了牠們的繁殖荷爾蒙，築巢是第一步。"],["雉始雊","雊，雌雄之同鳴也，感于陽而後有聲。","這一候說的是雉雞開始鳴叫。冬至後白天變長，光線刺激鳥類的腦部，雄雉的性荷爾蒙上升，開始鳴叫、宣告地盤。古人說「感于陽」，說的正是感光。"]],"no":"05","tp":"著涼與感冒","q":["著涼，","真的會感冒嗎？"],"a":["多數感冒會自己好，","少數值得多看一眼。"],"r":[["Heikkinen T, Järvinen A. Lancet. 2003;361(9351):51-9.","https://pubmed.ncbi.nlm.nih.gov/12517470/"],["Huang D, et al. J Allergy Clin Immunol. 2023;151(2):509-25.","https://pubmed.ncbi.nlm.nih.gov/36494212/"],["Foxman EF, et al. Proc Natl Acad Sci U S A. 2015;112(3):827-32.","https://pubmed.ncbi.nlm.nih.gov/25561542/"],["Eccles R. Acta Otolaryngol. 2002;122(2):183-91.","https://pubmed.ncbi.nlm.nih.gov/11936911/"],["Johnson C, Eccles R. Fam Pract. 2005;22(6):608-13.","https://pubmed.ncbi.nlm.nih.gov/16286463/"],["Jefferson T, et al. Cochrane Database Syst Rev. 2023;1(1):CD006207.","https://pubmed.ncbi.nlm.nih.gov/36715243/"],["Demicheli V, et al. Cochrane Database Syst Rev. 2018;2(2):CD001269.","https://pubmed.ncbi.nlm.nih.gov/29388196/"],["Kenealy T, Arroll B. Cochrane Database Syst Rev. 2013;(6):CD000247.","https://pubmed.ncbi.nlm.nih.gov/23733381/"],["DeGeorge KC, et al. Am Fam Physician. 2019;100(5):281-9.","https://pubmed.ncbi.nlm.nih.gov/31478634/"],["Monto AS, et al. Arch Intern Med. 2000;160(21):3243-7.","https://pubmed.ncbi.nlm.nih.gov/11088084/"]],"c":{"a":"#0f2444","b":"#1a3c6c","h":"#213462","v":"#24325f","g":"#0a1427","b1":"#3d8fe0","b2":"#7c6cf2","s":"#a196f6","sg":"rgba(161,150,246,.22)"}},{"n":"大寒","s":"dahan","g":"月半則大矣。","t":"太陽到達黃經 300°。二十四節氣的最後一個，過完就是立春。","h":[["雞始乳","雞木畜，麗于陽而有形，故乳在立春節也。","「乳」是生育。母雞下蛋受日照長度控制：白天變長，光線刺激腦部，促使卵巢活動。現代蛋雞場在冬天延長照明時間，用的就是這個原理。"],["征鳥厲疾","殺伐之鳥，乃鷹隼之屬；至此而猛厲迅疾也。","征鳥是鷹、隼等猛禽。天越冷，維持體溫要燒掉越多能量，獵物又少，牠們必須更積極地獵捕。冬天樹葉落盡、視野開闊，也讓獵捕看起來特別凌厲。"],["水澤腹堅","冰之初凝，水面而已，至此則徹，上下皆凝。","「腹」是內部，冰從水面一路結到深處。最冷的時候不在冬至，而在大約一個月後：地面和海洋累積的熱要慢慢散掉，氣溫的最低點因此落在大寒前後。"]],"no":"06","tp":"大掃除與過敏","q":["年前大掃除，","怎麼越掃越咳？"],"a":["多數的咳，通風就好；","少數的喘，及早就醫。"],"r":[["Tovey ER, et al. Am Rev Respir Dis. 1981;124(5):630-5.","https://pubmed.ncbi.nlm.nih.gov/7305119/"],["Fisk WJ, et al. Indoor Air. 2007;17(4):284-96.","https://pubmed.ncbi.nlm.nih.gov/17661925/"],["Zock JP, et al. Am J Respir Crit Care Med. 2007;176(8):735-41.","https://pubmed.ncbi.nlm.nih.gov/17585104/"],["Matulonga B, et al. Respir Med. 2016;117:264-71.","https://pubmed.ncbi.nlm.nih.gov/27492540/"],["Ferro AR, et al. Environ Sci Technol. 2004;38(6):1759-64.","https://pubmed.ncbi.nlm.nih.gov/15074686/"],["Gore RB, et al. Allergy. 2006;61(1):119-23.","https://pubmed.ncbi.nlm.nih.gov/16364166/"],["Gorguner M, et al. Inhal Toxicol. 2004;16(2):87-91.","https://pubmed.ncbi.nlm.nih.gov/15204781/"],["Pascuzzi TA, Storrow AB. Mil Med. 1998;163(2):102-4.","https://pubmed.ncbi.nlm.nih.gov/9503902/"],["Sauni R, et al. Cochrane Database Syst Rev. 2015;2015(2):CD007897.","https://pubmed.ncbi.nlm.nih.gov/25715323/"],["Bernstein JA, et al. Ann Allergy Asthma Immunol. 2009;102(1):41-6.","https://pubmed.ncbi.nlm.nih.gov/19205284/"],["Mrvos R, et al. South Med J. 1993;86(6):654-7.","https://pubmed.ncbi.nlm.nih.gov/8506487/"]],"c":{"a":"#0f2444","b":"#1a3c6c","h":"#213462","v":"#24325f","g":"#0a1427","b1":"#3d8fe0","b2":"#7c6cf2","s":"#a196f6","sg":"rgba(161,150,246,.22)"}},{"n":"立春","s":"lichun","g":"春木之氣始至，故謂之立也。","t":"太陽到達黃經 315°。「立」是開始；按節氣的算法，春季從這天起算。","h":[["東風解凍","凍結于冬，遇春風而解散。","冬季的西北季風減弱，偏東、偏南的暖濕氣流開始北上。氣溫回到冰點以上，凍了一冬的土壤和河面跟著融化。"],["蟄蟲始振","密藏之蟲，因氣至，而皆蘇動之矣。","昆蟲、蛙、蛇是變溫動物，體溫跟著環境走。土壤一回暖，冬眠中的牠們代謝加快，開始在洞裡活動，只是還沒出來。"],["魚陟負冰","魚當盛寒伏水底而遂暖，至正月陽氣至，則上游而近冰，故曰負。","水在攝氏 4 度時密度最大，會沉到湖底，所以冰面下的深水反而比較暖，魚在那裡過冬。表層回暖後，魚游上來貼近還沒化完的薄冰，看起來像背著冰。"]],"no":"07","tp":"痛風","q":["年菜配酒，","痛風會找上門？"],"a":["多數年菜，適量就好；","少數發作，及早就醫。"],"r":[["Choi HK, et al. N Engl J Med. 2004;350(11):1093-103.","https://pubmed.ncbi.nlm.nih.gov/15014182/"],["Choi HK, et al. Lancet. 2004;363(9417):1277-81.","https://pubmed.ncbi.nlm.nih.gov/15094272/"],["Choi HK, Curhan G. BMJ. 2008;336(7639):309-12.","https://pubmed.ncbi.nlm.nih.gov/18244959/"],["Dalbeth N, et al. Lancet. 2021;397(10287):1843-1855.","https://pubmed.ncbi.nlm.nih.gov/33798500/"],["Major TJ, et al. BMJ. 2018;363:k3951.","https://pubmed.ncbi.nlm.nih.gov/30305269/"],["Zhang Y, et al. Ann Rheum Dis. 2012;71(9):1448-53.","https://pubmed.ncbi.nlm.nih.gov/22648933/"],["Kuo CF, et al. Ann Rheum Dis. 2015;74(2):369-74.","https://pubmed.ncbi.nlm.nih.gov/24265412/"],["FitzGerald JD, et al. Arthritis Care Res (Hoboken). 2020;72(6):744-760.","https://pubmed.ncbi.nlm.nih.gov/32391934/"],["Kuo CF, et al. Arthritis Res Ther. 2015;17:13.","https://pmc.ncbi.nlm.nih.gov/articles/PMC4342824/"]],"c":{"a":"#191f4c","b":"#34307a","h":"#4a2f6e","v":"#512f6a","g":"#0e122b","b1":"#e2567f","b2":"#7c6cf2","s":"#a196f6","sg":"rgba(161,150,246,.22)"}},{"n":"雨水","s":"yushui","g":"東風既解凍，則散而為雨水矣。","t":"太陽到達黃經 330°。北方的降水由雪轉為雨，雨量開始增加。","h":[["獺祭魚","祭魚，取魚以祭天也。","河冰化開，魚游到淺水。水獺習慣把抓到的魚帶上岸再吃，魚多的時候，岸邊會留下好幾條。古人看了，覺得牠像在擺供品祭拜。"],["候雁北","鴈，知時之鳥。熱歸塞北，寒來江南。","雁在北方繁殖、南方度冬。白天一變長，牠們體內的荷爾蒙跟著改變，開始大吃、囤積脂肪，然後成群北返。候鳥看的是日照長短，不只是冷暖。"],["草木萌動","天地之氣交而為泰，故草木萌生發動矣。","植物靠累積的溫度和日照長度判斷春天到了沒。芽要先在冬天的低溫裡完成休眠，再等暖的日子累積夠了才萌發，這樣比較不會被一次短暫回暖騙出來。"]],"no":"08","tp":"天氣與關節痛","q":["下雨前，","關節真的會先痛？"],"a":["多數痠痛，保暖多動；","少數腫痛，及早就醫。"],"r":[["Dixon WG, et al. NPJ Digit Med. 2019;2:105.","https://pmc.ncbi.nlm.nih.gov/articles/PMC6811599/"],["Jena AB, et al. BMJ. 2017;359:j5326.","https://pubmed.ncbi.nlm.nih.gov/29237605/"],["Ferreira ML, et al. Semin Arthritis Rheum. 2024;65:152392.","https://pubmed.ncbi.nlm.nih.gov/38340613/"],["Smedslund G, Hagen KB. Eur J Pain. 2011;15(1):5-10.","https://pubmed.ncbi.nlm.nih.gov/20570193/"],["Iikuni N, et al. Rheumatology (Oxford). 2007;46(5):846-8.","https://pubmed.ncbi.nlm.nih.gov/17264092/"],["Smolen JS, et al. Ann Rheum Dis. 2023;82(1):3-18.","https://pubmed.ncbi.nlm.nih.gov/36357155/"]],"c":{"a":"#0e2748","b":"#1a4a72","h":"#1b546e","v":"#1c576d","g":"#091629","b1":"#2b8fe0","b2":"#2bb5a6","s":"#2bb5a6","sg":"rgba(43,181,166,.22)"}},{"n":"驚蟄","s":"jingzhe","g":"萬物出乎震，震為雷，故曰驚蟄。","t":"太陽到達黃經 345°。春雷初響的時節；真正叫醒蟄蟲的，是回升的氣溫。","h":[["桃始華","桃，果名，花色紅，是月始開。","「華」就是花。桃樹的花芽前一年夏天就長好了，必須先經過一段夠長的低溫才會解除休眠，回暖後才開。暖冬的年份，花反而開得零零落落。"],["倉庚鳴","倉，清也；庚，新也；感春陽清新之氣而初出，故名。","倉庚是黃鸝。春天日照變長，雄鳥的性荷爾蒙上升，開始鳴唱，用歌聲占地盤、吸引雌鳥。鳥鳴是繁殖季開始的聲音。"],["鷹化為鳩","鷹，鷙鳥也，鷂鸇之屬。鳩，即今之布穀。","物種不會互相變來變去。春天鷹類北返或躲進樹林繁殖，布穀鳥（大杜鵑）正好飛來。大杜鵑的體型和腹部橫紋很像雀鷹，實驗發現小鳥真的會把牠當成鷹，古人也看走眼了。"]],"no":"09","tp":"塵蟎","q":["驚蟄到，","床上的塵蟎醒了？"],"a":["多數過敏，除濕勤洗；","少數喘鳴，及早就醫。"],"r":[["Miller JD. Clin Rev Allergy Immunol. 2019;57(3):312-329.","https://pubmed.ncbi.nlm.nih.gov/29936683/"],["Tovey ER, et al. Am Rev Respir Dis. 1981;124(5):630-5.","https://pubmed.ncbi.nlm.nih.gov/7305119/"],["Wu FF, et al. J Asthma. 2014;51(1):75-8.","https://pubmed.ncbi.nlm.nih.gov/24024879/"],["Arlian LG, et al. J Allergy Clin Immunol. 2001;107(1):99-104.","https://pubmed.ncbi.nlm.nih.gov/11149998/"],["McDonald LG, Tovey E. J Allergy Clin Immunol. 1992;90(4 Pt 1):599-608.","https://pubmed.ncbi.nlm.nih.gov/1401643/"],["Chang CF, et al. Pediatr Allergy Immunol. 2011;22(6):638-41.","https://pubmed.ncbi.nlm.nih.gov/21332802/"],["Wu FF, et al. J Asthma. 2012;49(2):139-43.","https://pubmed.ncbi.nlm.nih.gov/22316179/"],["Leas BF, et al. J Allergy Clin Immunol. 2018;141(5):1854-1869.","https://pubmed.ncbi.nlm.nih.gov/29452202/"],["Murray CS, et al. Am J Respir Crit Care Med. 2017;196(2):150-158.","https://pubmed.ncbi.nlm.nih.gov/28282501/"],["Sheikh A, et al. Cochrane Database Syst Rev. 2010;(7):CD001563.","https://pubmed.ncbi.nlm.nih.gov/20614426/"]],"c":{"a":"#181c4a","b":"#2c3878","h":"#2c5065","v":"#2c5760","g":"#0e102a","b1":"#6f7cf0","b2":"#3fb58a","s":"#3fb58a","sg":"rgba(63,181,138,.22)"}}],"cwa":["2026-11-07T17:52","2026-11-22T15:23","2026-12-07T10:52","2026-12-22T04:50","2027-01-05T22:10","2027-01-20T15:30","2027-02-04T09:46","2027-02-19T05:33","2027-03-06T03:40","2027-03-21T04:25","2027-04-05T08:17","2027-04-20T15:18","2027-05-06T01:25","2027-05-21T14:18","2027-06-06T05:26","2027-06-21T22:11","2027-07-07T15:37","2027-07-23T09:05","2027-08-08T01:27","2027-08-23T16:14","2027-09-08T04:28","2027-09-23T14:02","2027-10-08T20:17","2027-10-23T23:33","2027-11-07T23:39"]}, Q={"01":{"q":["台灣很少下雪，","也會長凍瘡嗎？"],"o":["會","不會"],"a":0,"w":["會"],"v":"濕冷就夠了，不必結冰","y":"凍瘡是皮膚對濕冷的發炎反應，最常長在腳趾，手指也會。","d":"鞋襪濕了就換。過了冬天還沒好，請看風濕免疫科。","t":"冬天手腳容易長凍瘡的朋友"},"02":{"q":["皮膚乾癢，","熱水泡久一點會好嗎？"],"o":["會","不會"],"a":1,"w":["不會"],"v":"熱水會讓皮膚更留不住水","y":"皮膚像磚牆，脂質就是水泥。冬天水泥變少，熱水澡又讓它更弱。","d":"溫水快快洗，擦乾就擦保濕，一天兩次。紅色隆起的厚皮屑，請就醫確認是不是乾癬。","t":"冬天皮膚容易乾癢的家人"},"03":{"q":["白血球有紅字，","就是生病了嗎？"],"o":["是","不一定"],"a":1,"w":["不一定"],"v":"但一定要找出原因","y":"感染發炎最常見，手術、運動、情緒壓力、抽菸和類固醇，也會讓白血球偏高。","d":"先複檢，再和以前的報告比較。複檢還是異常，請看家醫科或血液科。","t":"剛拿到健檢報告的家人"},"04":{"q":["隔著窗玻璃曬太陽，","能補維生素 D 嗎？"],"o":["能","不能"],"a":1,"w":["不能"],"v":"窗玻璃會擋掉 UVB","y":"皮膚要照到 UVB，才做得出維生素 D。隔著玻璃，照進來的只剩可見光和 UVA。","d":"到戶外直接曬，別曬到發紅。魚、蛋黃和曬過的菇類也吃得到。","t":"冬天都窩在室內的家人"},"05":{"q":["著涼，","真的會感冒嗎？"],"o":["會","不會"],"a":-1,"w":["都對一半"],"v":"病毒是元兇，冷是幫兇","y":"沒有病毒，再冷也不會得感冒。但鼻子受了涼，擋病毒的小囊泡會變少，病毒更容易複製。","d":"出門保暖、勤洗手、打流感疫苗。症狀又急又重，可能是流感，請及早就醫。","t":"總叫你多穿一件的家人"},"06":{"q":["大掃除越掃越咳，","兇手是誰？"],"o":["灰塵","黴菌","清潔劑"],"a":-2,"w":["三個都是"],"v":"飄起來的，不只是灰塵","y":"塵蟎跟著灰塵揚起，潮濕處有黴菌，噴霧清潔劑會刺激呼吸道。","d":"開窗通風，用濕抹布和吸塵器取代掃把。漂白水千萬別和其他清潔劑混用。","t":"正在大掃除的家人"},"07":{"q":["圍爐不喝酒，改喝汽水，","就不怕痛風嗎？"],"o":["不怕","還是要小心"],"a":1,"w":["要小心"],"v":"含糖汽水的風險，不輸啤酒","y":"追蹤研究裡，痛風的風險倍數：含糖汽水 1.85，海鮮 1.51，啤酒 1.49。","d":"多喝水，別把含糖飲料當水喝。已經有痛風，請和醫師把尿酸控制在 6 mg/dL 以下。","t":"一起圍爐的家人"},"08":{"q":["下雨前，","關節真的會先痛嗎？"],"o":["會","不會"],"a":-1,"w":["一點點"],"v":"天氣的影響，比想像小","y":"病友相信天氣有影響的程度，10 分裡給到 8 分。實際上，天氣最差的日子，疼痛的機會只多約 2 成。","d":"痛是真的，先保暖。關節又腫又熱，別全怪天氣，請就醫。","t":"下雨天就痠痛的家人"},"09":{"q":["驚蟄到了，","床上的塵蟎才醒嗎？"],"o":["才剛醒","一直醒著"],"a":1,"w":["一直醒著"],"v":"塵蟎其實整年都在","y":"塵蟎吃皮屑，住在寢具裡。讓人過敏的，是排泄物裡的蛋白酶。","d":"濕度壓在 50% 以下，寢具用 55°C 熱水洗。鼻塞、噴嚏拖好幾週，請就醫。","t":"一起床就打噴嚏的人"},"10":{"q":["免疫力，","真的越強越好嗎？"],"o":["是","不是"],"a":1,"w":["不是"],"v":"不必更強，平衡就好","y":"攻擊太弱，容易反覆感染；攻擊過頭，會變成過敏或自體免疫疾病。","d":"睡滿 7 小時、規律運動、按時打疫苗。有自體免疫疾病，吃「補免疫」的產品前先問醫師。","t":"想「補免疫」的家人"},"11":{"q":["常運動的人，","真的比較少感冒嗎？"],"o":["真的","沒差"],"a":0,"w":["真的"],"v":"每週動 5 天以上，感冒天數少 43%","y":"運動時，免疫細胞會大量出動巡邏。效果是暫時的，所以要規律。","d":"每週 150 分鐘，動到能講話、不能唱歌。生病的時候，別做激烈運動。","t":"久坐的家人"},"12":{"q":["腸道菌的主食，","是哪一樣？"],"o":["糖","蛋白質","膳食纖維"],"a":2,"w":["膳食纖維"],"v":"台灣各年齡層，平均都沒吃夠","y":"人消化不了纖維，腸道菌卻能把它發酵成短鏈脂肪酸。","d":"主食三分之一換全穀，豆類蔬果天天吃。慢性腎臟病、腸道發炎急性期，先問醫師或營養師。","t":"愛吃白飯的家人"},"13":{"q":["一般人擦的防曬乳，","量夠嗎？"],"o":["夠","不夠"],"a":1,"w":["不夠"],"v":"多半只擦到兩到五成","y":"防曬係數是用每平方公分 2 毫克測的，一般人實際只擦 0.39 到 1 毫克。","d":"擦足量，2 到 3 小時補擦，再加帽子、陽傘、長袖。曬後起紅疹，請就醫。","t":"不愛擦防曬的家人"},"14":{"q":["每天吃綜合維他命，","會更長壽嗎？"],"o":["會","不會"],"a":1,"w":["不會"],"v":"死亡風險，沒有比較低","y":"美國追蹤 39 萬名健康成人，最長 27 年，得到這個結果。","d":"三餐先吃均衡。正在服藥或有 B 肝，吃保健食品前先問醫師或藥師。","t":"愛買保健食品的家人"},"15":{"q":["壓力大，","真的更容易感冒嗎？"],"o":["真的","沒差"],"a":0,"w":["真的"],"v":"壓力越大，越容易感冒","y":"394 位健康成人滴入感冒病毒後，壓力最低的一組約 27% 感冒，最高的一組約 47%。","d":"每天動一動、睡飽、找人聊一聊。撐不住的時候，打 1925 安心專線，24 小時免付費。","t":"最近很忙的朋友"},"16":{"q":["睡不到 6 小時，","更容易感冒嗎？"],"o":["會","不會"],"a":0,"w":["會"],"v":"感冒的勝算，約 4 倍","y":"164 人先戴手環記錄睡眠，再滴入感冒病毒。比較的對象，是睡超過 7 小時的人。","d":"固定時間睡與起，睡前別滑手機。每週 3 晚以上睡不好、超過 3 個月，請就醫。","t":"常熬夜的朋友"},"17":{"q":["蚊子包又腫又癢，","是誰造成的？"],"o":["蚊子","免疫系統"],"a":1,"w":["免疫系統"],"v":"腫，是免疫在工作","y":"蚊子把唾液注入皮膚，IgE 抗體和組織胺幾分鐘內就讓它又腫又癢。","d":"防蚊認明 DEET、派卡瑞丁、IR3535。發燒又全身痠痛，儘早就醫，別忘了登革熱。","t":"最招蚊子的朋友"},"18":{"q":["中暑的時候，","吃退燒藥有用嗎？"],"o":["有用","沒用"],"a":1,"w":["沒用"],"v":"要靠快速降溫","y":"發燒，是免疫把體溫的設定調高。中暑，是設定沒變、散熱失靈。","d":"到陰涼處、脫衣、潑水搧風。體溫飆高、意識不清，邊降溫邊打 119。","t":"家中長輩"},"19":{"q":["脂肪裡面，","住著免疫細胞嗎？"],"o":["有","沒有"],"a":0,"w":["有"],"v":"平常就有巨噬細胞駐守","y":"脂肪變多時，巨噬細胞會大量聚集，釋出發炎訊號，發炎指數更常偏高。","d":"每週動 150 分鐘、多吃蔬果全穀、定期量腰圍。男性超過 90、女性超過 80 公分，請留意代謝症候群。","t":"家人，一起量腰圍"},"20":{"q":["同樣燒掉 1 公克，","誰的懸浮微粒多？"],"o":["香菸","拜拜的香"],"a":1,"w":["拜拜的香"],"v":"是香菸的 4 倍以上","y":"比的是燒出來的量，不是吸進去的量。對健康的影響，研究結論不一，少吸較安心。","d":"點香要通風，紙錢集中燒。有氣喘或肺阻塞，離煙遠一點，藥物隨身帶。","t":"家人，普渡少點煙"},"21":{"q":["幼兒一年感冒 6 到 8 次，","算多嗎？"],"o":["太多了","算平均"],"a":1,"w":["算平均"],"v":"重點不在次數，在又重又反覆","y":"鼻病毒至少有 160 型，每感冒一次，免疫多半只多記住一型。","d":"需要住院、打針的感染，或體重一直不增加，請找兒科醫師評估免疫功能。","t":"擔心孩子常感冒的人"},"22":{"q":["眼睛乾、嘴巴乾，","只是秋燥嗎？"],"o":["是","不一定"],"a":1,"w":["不一定"],"v":"一直乾，要找原因","y":"偶爾乾，多半是環境。但明顯乾眼的患者裡，有 11.6% 其實是乾燥症。","d":"乾了 3 個月以上，請看風濕免疫科，抽血驗抗體。","t":"常喊眼乾口乾的人"},"23":{"q":["年紀大了，","打疫苗還有效嗎？"],"o":["有效","沒效了"],"a":0,"w":["有效"],"v":"免疫會老，疫苗仍然有效","y":"基因重組帶狀疱疹疫苗，對 70 歲以上長輩的保護力有 91.3%。","d":"65 歲以上有公費疫苗：流感、新冠每年打，肺炎鏈球菌一劑完成。項目依當年公告，陪長輩一起去。","t":"家有長輩的人"},"24":{"q":["手指一冷就發白，","只是怕冷嗎？"],"o":["是","不一定"],"a":1,"w":["不一定"],"v":"反覆變色，要留意","y":"約每 20 人有 1 人會這樣，當下查不出其他原因。但其中 12.6%，日後查出相關疾病。","d":"先保暖，不抽菸。指尖破皮、皮膚變硬、變色久久不恢復，請看風濕免疫科。","t":"手腳冰冷的朋友"}}, LN={"x":"M141.8 63.8L119.1 49.4M117 81.5L109.3 74.2L98.9 71.4M117 81.5L118.2 90.1M104.5 106.3L96.8 121.1L78.6 114.5L83.6 98.7M65.5 132L70.6 138.3L74.1 147.4L77.7 156.1M59.9 149.4L55.2 152.8L52 158.5M45.4 178.7L45.9 191.5L46 207.8L33.1 212.4L15 212.2L7.4 201.4L10.9 197.5L16.8 190.5L18.8 191.1M45.9 191.5L45.6 191.5M-4.8 169.5L-14.6 167.4L-17.2 181.4L-13.2 189.4M-9 143.7L-18.1 154.6L-29.4 157.9L-35.2 155.4L-43 158.2L-41.2 165M-78.3 114.2L-74.7 109.8L-71.8 111.2M-78.3 114.2L-84.9 120.8L-86.7 121.2L-85.3 119.6M-84.9 120.8L-85.3 119.6M-87.3 96.6L-89.2 94.3L-85.2 87.9L-82.8 87.8M-104.1 76.2L-84.3 62.4M-111.6 55L-103.5 43.5L-89.4 47M-105.6 11.4L-84.6 0.3M-118.5 -20L-91.2 -23.9M-104.4 -43.8L-102.5 -39.3L-95.7 -40.7L-92.4 -36L-89.5 -36.6L-84.3 -35.9L-71.5 -40.5L-75.9 -43L-80.6 -48L-87 -47.2L-90.9 -49.8L-93.2 -54L-96.2 -53.7L-101.7 -51.5L-109.3 -50.7L-108.5 -47.9L-104.4 -43.8M-99.2 -77.5L-106.8 -72.9L-110.2 -73.2M-83.4 -90.5L-79.4 -90.6L-82.7 -93.6M-70.2 -120.5L-69.5 -120L-69 -120.2L-69.3 -120.5M-70.2 -120.5L-69.9 -121.4L-69.2 -121.5L-68.5 -122.2M-56.5 -146.2L-60.2 -148.2L-62.2 -148.2L-66.9 -151.6M-56 -155.2L-61.2 -154.2L-63.1 -154.2L-66.9 -151.6L-83.6 -150.9M-56 -155.2L-54.8 -157.8M-19.5 -188.8L-20.1 -190.3M-19.5 -188.8L-18.4 -191.2M-3 -199.2L-20.4 -235.9L-25.1 -231.9L-28.9 -227.2L-58.8 -259.2M-28.9 -227.2L-30.5 -199.7M-20.4 -235.9L-15.6 -276.3M54.3 -156.3L41.2 -149.8L32.7 -149.6L25.9 -142.3M32.7 -149.6L19.8 -157L15 -151.3M19.8 -157L27.8 -166.5L41.2 -149.8M27.8 -166.5L36 -175.5M15 -151.3L10.2 -151.9M89.5 -122.8L85.3 -118.4L87.1 -111.9L94.5 -116.2M128.8 -145.2L130.8 -141.8L126 -133.8L123.8 -133.9M121.7 -141.4L123.8 -133.9M126 -133.8L128.6 -128.7L134.8 -122.4L145.9 -119.7M189.3 -119.9L167.1 -112.8L162.2 -108.9L163.7 -102.2M189.3 -119.9L191.2 -128.1L201.8 -131.4L198.2 -117.2M189.3 -119.9L198.2 -117.2M219.8 -97.5L208.7 -77L226.5 -59L235 -82.8M219.8 -97.5L235 -82.8M219.8 -97.5L216.5 -110.1M226.5 -59L224.1 -45.9M224.3 -23.2L212.8 -1.5M224.3 -23.2L217.5 -0.9M224.3 -23.2L218.7 -35.7M212.8 -1.5L207 16.1L217.5 -0.9M207 16.1L198.2 22.5M212.8 -1.5L204.6 -10.5L192.8 2.9L193.9 -7.4L189.9 -11.2L195.8 -26.4L192.6 -30M189.9 -11.2L182.9 -3.3L180.6 5.8M217.5 -0.9L238.3 -4.5L221.2 10.1L261.3 -1.3L232.5 24.8M196.8 63L180.5 44.4L190 37.4L208.2 44.4M190 37.4L201.3 50.9M180.5 44.4L178.7 45.1M208.2 44.4L216 48.3","d":"M39.3 -38.6L47.2 -39.9L51.5 -28.7L45.8 -24.9L45.1 -17.1L43.9 -10.9L48.1 -2.2"}, STARS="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", MW="data:image/jpeg;base64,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l371ZS7PrVhbrPelM+aBNig3B9aiabPeoTJTDJTfMo8z3pC9NL1Ez1C71VkeqzyVAZPeuWoooooooooooooooooooooooop6tirCSkd6sLcEd6nS6PrVqO7PrV2K696vxT571aSb3qUS+9O82kMnvSF6aXpu6k3UZpN1NLVEzVXd6qySVUeSoDJWDRRRRRRRRRRRRRRRRRRRRRRRRSg04GnBqeHNTJKR3q5DMc9a0oJunNX45vepxL707zfel8z3o30u+jdS5pM0hao2aoHeqsklU5JKqPJUJkrMoooooooooooooooooooooooooopc04Gnq1Txvg1fhlxjmr0c/vU6z+9SCb3p4l96cJaeJKeHpd1BemF6ieSq0knvVSSWqcklVXeoi9VaKKKKKKKKKKKKKKKKKKKKKKKKKKKXNKDUqtVhJMVZSb3qZZvepVm96kWb3qVZfepVl96kEvvTvM96DJ70xpageX3qrJLVWSSqrvUDNUZNR0UUUUUUUUUUUUUUUUUUUUUUUUUUUUopwNSK1SK9SCSpBL71IsvvUyy+9SrN71KJven+bSGao2m96heX3qs8lV3eoGaoyabmkooooooooooooooooooooooooooooopc0oNODU4NTg9PElSLJUqy1IJacJfegy+9MaWoWkqJnqFmphNNJpKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKXNGaUGnBqcGp4enh6XzPejzPeml6YXphamE0lJRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRS5pc0uaXdS7qN1JuppNJmkooooooooooooooooooooooooooooooooooooooooopc0ZozRmkooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooor/2Q==", PRE=false;
 /* 太陽視黃經（VSOP87 截斷級數，Meeus《Astronomical Algorithms》附錄 III）＋章動＋光行差 */
 const L0=[[175347046,0,0],[3341656,4.6692568,6283.07585],[34894,4.6261,12566.1517],[3497,2.7441,5753.3849],[3418,2.8289,3.5231],[3136,3.6277,77713.7715],[2676,4.4181,7860.4194],[2343,6.1352,3930.2097],[1324,0.7425,11506.7698],[1273,2.0371,529.691],[1199,1.1096,1577.3435],[990,5.233,5884.927],[902,2.045,26.298],[857,3.508,398.149],[780,1.179,5223.694],[753,2.533,5507.553],[505,4.583,18849.228],[492,4.205,775.523],[357,2.92,0.067],[317,5.849,11790.629],[284,1.899,796.298],[271,0.315,10977.079],[243,0.345,5486.778],[206,4.806,2544.314],[205,1.869,5573.143],[202,2.458,6069.777],[156,0.833,213.299],[132,3.411,2942.463],[126,1.083,20.775],[115,0.645,0.98],[103,0.636,4694.003],[102,0.976,15720.839],[102,4.267,7.114],[99,6.21,2146.17],[98,0.68,155.42],[86,5.98,161000.69],[85,1.3,6275.96],[85,3.67,71430.7],[80,1.81,17260.15],[79,3.04,12036.46],[75,1.76,5088.63],[74,3.5,3154.69],[74,4.68,801.82],[70,0.83,9437.76],[62,3.98,8827.39],[61,1.82,7084.9],[57,2.78,6286.6],[56,4.39,14143.5],[56,3.47,6279.55],[52,0.19,12139.55],[52,1.33,1748.02],[51,0.28,5856.48],[49,0.49,1194.45],[41,5.37,8429.24],[41,2.4,19651.05],[39,6.17,10447.39],[37,6.04,10213.29],[37,2.57,1059.38],[36,1.71,2352.87],[36,1.78,6812.77],[33,0.59,17789.85],[30,0.44,83996.85],[30,2.74,1349.87],[25,3.16,4690.48]];
 const L1=[[628331966747,0,0],[206059,2.678235,6283.07585],[4303,2.6351,12566.1517],[425,1.59,3.523],[119,5.796,26.298],[109,2.966,1577.344],[93,2.59,18849.23],[72,1.14,529.69],[68,1.87,398.15],[67,4.41,5507.55],[59,2.89,5223.69],[56,2.17,155.42],[45,0.4,796.3],[36,0.47,775.52],[29,2.65,7.11],[21,5.34,0.98],[19,1.85,5486.78],[19,4.97,213.3],[17,2.99,6275.96],[16,0.03,2544.31],[16,1.43,2146.17],[15,1.21,10977.08],[12,2.83,1748.02],[12,3.26,5088.63],[12,5.27,1194.45],[12,2.08,4694],[11,0.77,553.57],[10,1.3,6286.6],[10,4.24,1349.87],[9,2.7,242.73],[9,5.64,951.72],[8,5.3,2352.87],[6,2.65,9437.76],[6,4.67,4690.48]];
@@ -279,20 +418,27 @@ function sunLon(ms){                               // 傳入 UTC 毫秒，回傳
   let lam=L/D2R+180+(-0.09033+dpsi-20.4898/R)/3600;
   return ((lam%360)+360)%360;
 }
-function termTime(year,k){                          // 該年春分後第 k 個 15°（k=0 春分 … 23 驚蟄；k<0 往前）的 UTC 毫秒
-  const target=((k*15)%360+360)%360;
-  let ms=Date.UTC(year,2,20,12)+k*15.2184*86400000;
-  for(let i=0;i<8;i++){let d=target-sunLon(ms);d=((d+540)%360)-180;ms+=d/360*365.2422*86400000;if(Math.abs(d)<1e-8)break;}
-  return ms;
+
+/* ── 月亮（Meeus 第 47 章主要項；和 astronomy-engine 比對，2026–2031 誤差 < 0.06°） ── */
+const ML=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036]];
+const MB=[[0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],[2,0,0,-1,173237],[2,0,-1,1,55413],[2,0,-1,-1,46271],[2,0,0,1,32573],[0,0,2,1,17198]];
+function moonAt(ms){
+  const T=(ms/864e5+2440587.5+TT_UTC/86400-2451545)/36525;
+  const Lp=218.3164477+481267.88123421*T,E=(297.8501921+445267.1114034*T)*D2R,M=(357.5291092+35999.0502909*T)*D2R,N=(134.9633964+477198.8675055*T)*D2R,F=(93.272095+483202.0175233*T)*D2R;
+  const f=(S,g)=>S.reduce((s,[d,m,n,k,c])=>s+c*g(d*E+m*M+n*N+k*F),0)/1e6;
+  return[((Lp+f(ML,Math.sin))%360+360)%360,f(MB,Math.sin)];
 }
 
+/* ── 共用 ── */
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const TW=288e5, DAY=864e5, YEAR=365.2422*DAY, STEP=YEAR/24, WK="日一二三四五六", ORD=["初候","二候","三候"], R=150;
+const TW=288e5, DAY=864e5, YEAR=365.2422*DAY, STEP=YEAR/24, ORD=["初候","二候","三候"], R=150;
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let OFF=0; const NOW=()=>Date.now()+OFF;
 const CW=D.cwa.map(s=>Date.parse(s+":00Z")-TW);
 const dayNo=ms=>Math.floor((ms+TW)/DAY);
 const ymd=d=>{const x=new Date(d*DAY);return[x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate(),x.getUTCDay()]};
 const md=d=>{const a=ymd(d);return a[1]+"/"+a[2]}, mdZh=d=>{const a=ymd(d);return a[1]+" 月 "+a[2]+" 日"};
+const iso=d=>{const a=ymd(d);return a[0]+String(a[1]).padStart(2,"0")+String(a[2]).padStart(2,"0")};
 // 太陽到達黃經 15k 度的時刻（從 near 附近找起）
 function instant(k,near){const tg=(((k%24)+24)%24)*15;let ms=near;for(let i=0;i<12;i++){let d=tg-sunLon(ms);d=((d+540)%360)-180;ms+=d/360*YEAR;if(Math.abs(d)<1e-7)break}return ms}
 // 顯示用的時刻：氣象署年曆有的年份用年曆的分鐘，其餘四捨五入到分
@@ -305,135 +451,478 @@ function cycle(now){
   for(let i=0;i<=24;i++){const ti=instant(15+i,t0+i*STEP);list.push({k:(15+i)%24,t:ti,d:dayNo(ti)})}
   return{i:b,list}
 }
-const P=(lam,r)=>{const a=(lam-90)*Math.PI/180;return[r*Math.sin(a),-r*Math.cos(a)]}, f2=n=>n.toFixed(2);
+const P=(lam,r)=>{const a=(lam-90)*D2R;return[r*Math.sin(a),-r*Math.cos(a)]}, f2=n=>n.toFixed(2);
+const arc=(l0,l1,r)=>{const A=P(l0,r),B=P(l1,r);return`M${f2(A[0])} ${f2(A[1])}A${r} ${r} 0 ${l1-l0>180?1:0} 1 ${f2(B[0])} ${f2(B[1])}`};
 const FIRST=cycle(Date.UTC(2026,10,10)).list.map(x=>x.d);   // 各集首次上線日（2026 立冬起的一輪）
-let C=cycle(Date.now()), today=dayNo(Date.now()), view=C.i, anim=false, skyTop=0, job=0, blobUrl=null, dog=0;
-const el={ring:$("#ring"),core:$("#core"),when:$("#when"),lead:$("#lead"),pent:$("#pent"),dayn:$("#dayn"),back:$("#back"),f1:$("#f1"),lam:$("#lam"),f3l:$("#f3l"),f3:$("#f3"),
-  houH:$("#houH"),gloss:$("#gloss"),note:$("#note"),ruler:$("#ruler"),hous:$("#hous"),filmH:$("#filmH"),player:$("#player"),poster:$("#poster"),vid:$("#vid"),lockt:$("#lockt"),bar:$("#bar"),
-  ep:$("#ep"),hookq:$("#hookq"),take:$("#take"),refs:$("#refs"),seasons:$("#seasons"),sky:document.querySelectorAll(".sky i")};
-const term=i=>D.terms[C.list[i].k];
-const fromHash=()=>{const h=location.hash.slice(1);if(h==="now")return C.i;const i=C.list.findIndex((x,j)=>j<24&&D.terms[x.k].s===h);return i<0?null:i};
+let C=cycle(NOW()), today=dayNo(NOW()), view=C.i;
+const term=i=>D.terms[C.list[i].k], quiz=i=>Q[term(i).no], rel=i=>today>=FIRST[i], isNow=()=>view===C.i;
+const spans=a=>a.map(x=>`<span>${esc(x)}</span>`).join("");
 
+/* ── 看過哪幾集、猜了什麼：只存在這台裝置 ── */
+const KEY=PRE?"jieqi24-preview":"jieqi24";
+let ST={s:{},b:{},i:0};
+try{ST=Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const seen=i=>ST.s[term(i).no], bet=i=>ST.b[term(i).no];
+const count=()=>Object.keys(ST.s).length;
+
+const el={};["sky","ring","over","sun","dial","core","coreBox","nowL","ask","pring","pnum","f1l","f1","lam","moonT","f3l","f3","houH","gloss","note","ruler","hous","filmH","thumb","thumbT","poster","ep","hookq","take","refs","allS","seasons","th","frame","fpo","vid","tap","lb","chip","seek","mute","sh","shH","shI","shM","shL","shC","shO","shN"].forEach(i=>el[i]=document.getElementById(i));
+const hero=$("#top"), main=$("#main"), headBox=$("#top>.wrap");
+
+/* ── 動畫：一個時鐘管全部 ── */
+const tws=[];let raf=0,last=0,vis=true;
+const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, out=p=>1-Math.pow(1-p,3);
+function tween(ms,fn,e,done){const o={t0:performance.now(),ms,fn,e:e||out,done};tws.push(o);kick();return o}
+const drop=o=>{const i=tws.indexOf(o);if(i>=0)tws.splice(i,1)};
+function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+function loop(t){
+  raf=0;
+  for(const o of tws.slice()){const p=Math.min(1,Math.max(0,(t-o.t0)/o.ms));o.fn(o.e(p));if(p>=1){drop(o);if(o.done)o.done()}}
+  if(tws.length||dirty||t-last>46){sky.draw(t);last=t;dirty=false}
+  if(tws.length||(vis&&!still&&!filmOn))kick();
+}
+let dirty=true, filmOn=false;
+const redraw=()=>{dirty=true;kick()};
+
+/* ── 天空：WebGL 畫漸層、銀河和 2,600 多顆真的星星；不支援時改用 2D ── */
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const PAL=D.terms.map(T=>["a","b","h","v"].map(x=>hex(T.c[x])));
+const palAt=lam=>{const p=((lam/15-.5)%24+24)%24,k=Math.floor(p),f=p-k,e=f*f*(3-2*f),A=PAL[k],B=PAL[(k+1)%24];return A.map((c,i)=>c.map((v,j)=>v+(B[i][j]-v)*e))};
+let pal=PAL[C.list[view].k], lamS=sunLon(NOW()), warp=0, dialW=el.dial.offsetWidth;
+const sky=(()=>{
+  let cv=el.sky;const raw=Uint8Array.from(atob(STARS),c=>c.charCodeAt(0)),N=raw.length/6;
+  let gl=null,bg,pt,ln,tex,bufS,bufL,bufQ,nL=0,W=0,H=0,dpr=1,cx=0,cy=0,K=100,box=[0,0,1,1],ready=false;
+  const VBG="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+  const FBG=`precision highp float;uniform vec2 uR,uC,uS;uniform float uK,uW;uniform vec3 cA,cB,cH,cV;uniform vec4 uB;uniform sampler2D uM;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y);float y=p.y/uR.y;
+vec3 c=y<.42?mix(cA,cB,y/.42):y<.88?mix(cB,cH,(y-.42)/.46):mix(cH,cV,(y-.88)/.12);
+vec2 q=(p-uC)/uK/(1.+uW*uW*5.);
+float m=texture2D(uM,q*.1+.5).r;
+c=mix(c,vec3(.62,.68,.82)+c*.45,m*.40*(1.-smoothstep(.60,.90,y)));
+float d=length(q-uS);
+c=mix(c,vec3(1.,.80,.50),min(1.,.50*exp(-d*d*34.)+.15*exp(-d*d*5.)+.10*exp(-d*2.6)));
+c*=1.-.20*smoothstep(1.1,2.6,length(q));
+vec2 o=max(uB.xy-p,p-uB.zw);float b=1.-smoothstep(-40.*uR.x/390.,90.*uR.x/390.,max(o.x,o.y));
+c*=1.-.36*b;
+c+=(h(p)-.5)*.011;gl_FragColor=vec4(c,1.);}`;
+  const COMMON=`uniform vec2 uR,uC,uS;uniform float uK,uW,uT,uD;uniform vec4 uB;varying vec4 vC;
+float lit(vec2 q,vec2 p,float mag){float r=length(q),lim=4.5+.75*smoothstep(.3,1.2,r)+.95*smoothstep(1.2,3.,r);
+float a=clamp(.26+.46*pow(2.512,-(mag-2.)*.5),0.,1.)*smoothstep(0.,1.1,lim-mag+.4);
+a*=smoothstep(.10,.46,length(q-uS));
+vec2 o=max(uB.xy-p,p-uB.zw);a*=mix(.05,1.,smoothstep(-4.*uD,50.*uD,max(o.x,o.y)));
+a*=mix(.28,1.,smoothstep(40.*uD,96.*uD,p.y));return a*(1.-smoothstep(.72,.93,p.y/uR.y));}
+vec3 tint(float bv){return bv<.4?mix(vec3(.72,.83,1.),vec3(1.),clamp((bv+.3)/.7,0.,1.)):mix(vec3(1.),vec3(1.,.78,.55),clamp((bv-.4)/1.2,0.,1.));}
+`;
+  const VPT=`attribute vec2 aP;attribute vec2 aM;${COMMON}
+void main(){vec2 q=aP*6.;float mag=aM.x/32.-1.6,bv=aM.y/100.-.4;vec2 p=uC+q*uK*(1.+uW*uW*5.);
+gl_Position=vec4(p.x/uR.x*2.-1.,1.-p.y/uR.y*2.,0.,1.);
+float f=fract(sin(dot(aP,vec2(91.7,47.3)))*4375.5),sz=clamp(1.05+1.05*pow(2.512,-(mag-2.)*.42),1.15,5.2);
+float a=lit(q,p,mag)*(1.-.34*smoothstep(-.5,3.,mag)*(.5+.5*sin(uT*(.9+f*2.1)+f*40.)));
+gl_PointSize=sz*uD*2.6;vC=vec4(tint(bv),a);}`;
+  const FPT="precision mediump float;varying vec4 vC;void main(){float d=length(gl_PointCoord-.5)*2.;float a=(1.-smoothstep(.26,.46,d))+pow(max(0.,1.-d),2.6)*.42;gl_FragColor=vec4(vC.rgb*a*vC.a,1.);}";
+  const VLN=`attribute vec4 aL;${COMMON}
+void main(){float k0=1.+uW*uW*5.,k1=1.+uW*uW*uW*3.6;vec2 p=uC+aL.xy*uK*mix(k1,k0,aL.w);
+gl_Position=vec4(p.x/uR.x*2.-1.,1.-p.y/uR.y*2.,0.,1.);vC=vec4(vec3(1.),clamp(.9-.12*aL.z,.1,1.)*mix(.05,.8,aL.w)*smoothstep(0.,.25,uW));}`;
+  const FLN="precision mediump float;varying vec4 vC;void main(){gl_FragColor=vec4(vC.rgb*vC.a,1.);}";
+  const star=i=>{const o=i*6,s=x=>(x<<16)>>16;return[s(raw[o]|raw[o+1]<<8)/32767*6,s(raw[o+2]|raw[o+3]<<8)/32767*6,raw[o+4]/32-1.6]};
+  function prog(v,f){const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o)||"shader");return o};
+    const p=gl.createProgram();gl.attachShader(p,mk(gl.VERTEX_SHADER,v));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error("link");
+    const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}}
+  function init(){
+    try{
+      gl=cv.getContext("webgl",{alpha:false,antialias:false,depth:false,powerPreference:"low-power"});if(!gl)throw 0;
+      bg=prog(VBG,FBG);pt=prog("precision highp float;"+VPT,FPT);ln=prog("precision highp float;"+VLN,FLN);
+      const mk=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b};
+      bufQ=mk(new Float32Array([-1,-1,3,-1,-1,3]));bufS=mk(raw);
+      const L=[];for(let i=0;i<N;i++){const[x,y,m]=star(i);if(Math.hypot(x,y)<2.6&&m<4.7)L.push(x,y,m,0,x,y,m,1)}
+      nL=L.length/4;bufL=mk(new Float32Array(L));
+      tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,1,1,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,new Uint8Array([0]));
+      const im=new Image();im.onload=()=>{if(!gl)return;gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,im);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);redraw()};im.src=MW;
+    }catch(e){if(gl){const n=cv.cloneNode();cv.replaceWith(n);cv=n}gl=null;if(PRE&&e&&e.message)console.warn("sky:",e.message)}
+    ready=true;
+  }
+  cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ready=false});
+  cv.addEventListener("webglcontextrestored",()=>{init();redraw()});
+  function size(){
+    const r=hero.getBoundingClientRect(),d=el.dial.getBoundingClientRect(),a=el.ask.getBoundingClientRect();
+    if(!r.width)return;
+    dpr=Math.min(window.devicePixelRatio||1,2);dpr=Math.min(dpr,Math.sqrt(2.6e6/(r.width*r.height)));
+    const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+    if(w!==W||h!==H){W=cv.width=w;H=cv.height=h}
+    cx=(d.left+d.width/2-r.left)*dpr;cy=(d.top+d.height/2-r.top)*dpr;K=d.width*R/400*dpr;
+    box=[(a.left-r.left)*dpr,(a.top-r.top)*dpr,(a.right-r.left)*dpr,(a.bottom-r.top)*dpr];
+    redraw();
+  }
+  function flat(){                                   // 2D 備援
+    const g=cv.getContext("2d");if(!g||!W)return;
+    const q=g.createLinearGradient(0,0,0,H),c=x=>`rgb(${x.map(v=>Math.round(v*255)).join(",")})`;
+    [0,.42,.88,1].forEach((s,i)=>q.addColorStop(s,c(pal[i])));g.fillStyle=q;g.fillRect(0,0,W,H);g.fillStyle="#fff";
+    for(let i=0;i<N;i++){const[x,y,m]=star(i),X=cx+x*K,Y=cy+y*K;if(m>4.9||X<0||X>W||Y<0||Y>H*.86)continue;g.globalAlpha=Math.max(.12,.95-m*.17)*(Y>box[1]&&X>box[0]&&X<box[2]?.2:1);const s=Math.max(1,3.1-m*.5)*dpr;g.fillRect(X-s/2,Y-s/2,s,s)}
+    g.globalAlpha=1;
+  }
+  function draw(t){
+    if(!ready||!W)return;
+    if(!gl){flat();return}
+    const S=P(lamS,1),set=q=>{gl.useProgram(q.p);const u=q.u;if(u.uR)gl.uniform2f(u.uR,W,H);if(u.uC)gl.uniform2f(u.uC,cx,cy);if(u.uS)gl.uniform2f(u.uS,S[0],S[1]);if(u.uK)gl.uniform1f(u.uK,K);if(u.uW)gl.uniform1f(u.uW,warp);if(u.uT)gl.uniform1f(u.uT,still?0:t/1000%1000);if(u.uD)gl.uniform1f(u.uD,dpr);if(u.uB)gl.uniform4f(u.uB,...box)};
+    gl.viewport(0,0,W,H);gl.disable(gl.BLEND);
+    set(bg);["cA","cB","cH","cV"].forEach((n,i)=>gl.uniform3f(bg.u[n],...pal[i]));
+    gl.bindBuffer(gl.ARRAY_BUFFER,bufQ);let a=gl.getAttribLocation(bg.p,"p");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+    set(pt);gl.bindBuffer(gl.ARRAY_BUFFER,bufS);a=gl.getAttribLocation(pt.p,"aP");const b=gl.getAttribLocation(pt.p,"aM");
+    gl.enableVertexAttribArray(a);gl.enableVertexAttribArray(b);gl.vertexAttribPointer(a,2,gl.SHORT,true,6,0);gl.vertexAttribPointer(b,2,gl.UNSIGNED_BYTE,false,6,4);gl.drawArrays(gl.POINTS,0,N);
+    if(a!==0)gl.disableVertexAttribArray(a);if(b!==0)gl.disableVertexAttribArray(b);
+    if(warp>.001){set(ln);gl.bindBuffer(gl.ARRAY_BUFFER,bufL);a=gl.getAttribLocation(ln.p,"aL");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0);gl.drawArrays(gl.LINES,0,nL);if(a!==0)gl.disableVertexAttribArray(a)}
+  }
+  init();
+  return{size,draw,gl:()=>!!gl};
+})();
+
+/* ── 黃道環 ── */
+const seg={},lit={},lab={};
+const lite=c=>"#"+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*.80+255*.20).toString(16).padStart(2,"0")).join("");   // 環上的顏色比影片亮一點，夜空裡才看得清楚
 function buildRing(){
-  let s='<defs><linearGradient id="band" gradientUnits="userSpaceOnUse"><stop offset="0"/><stop offset="1"/></linearGradient></defs><circle r="150" class="rg"/>';
-  for(let i=0;i<72;i++){const lam=i*5,sea=lam%90===45,big=i%3===0,[x1,y1]=P(lam,R),[x2,y2]=P(lam,R-(sea?18:big?11:5));s+=`<line x1="${f2(x1)}" y1="${f2(y1)}" x2="${f2(x2)}" y2="${f2(y2)}" class="tk ${sea?"t3":big?"t2":"t1"}"/>`}
-  "春夏秋冬".split("").forEach((g,i)=>{const[x,y]=P(i*90,113);s+=`<text class="sg" x="${f2(x)}" y="${f2(y)}" aria-hidden="true">${g}</text>`});
-  D.terms.forEach((T,k)=>{const[x,y]=P(k*15+7.5,180);s+=`<g class="tl${k%6?"":" c"}" data-k="${k}"><rect x="${f2(x-21)}" y="${f2(y-15)}" width="42" height="30" rx="4"/><text x="${f2(x)}" y="${f2(y)}">${T.n}</text></g>`});
-  s+='<g id="arcs"></g><g id="sun" aria-hidden="true"><circle r="20" class="s3"/><circle r="12" class="s2"/><circle r="6.5" class="s1"/></g>';
-  el.ring.innerHTML=s;
-  const pick=e=>{const g=e.target.closest(".tl");if(g)select(C.list.findIndex(x=>x.k===+g.dataset.k),false)};
-  el.ring.addEventListener("click",pick);
+  let s="<defs>";
+  D.terms.forEach((T,k)=>{const A=P(k*15,R),B=P(k*15+15,R);s+=`<linearGradient id="g${k}" gradientUnits="userSpaceOnUse" x1="${f2(A[0])}" y1="${f2(A[1])}" x2="${f2(B[0])}" y2="${f2(B[1])}"><stop offset="0" stop-color="${lite(T.c.b1)}"/><stop offset="1" stop-color="${lite(T.c.b2)}"/></linearGradient>`});
+  s+=`<radialGradient id="fd" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="262"><stop offset=".62" stop-color="#f6f1e7"/><stop offset="1" stop-color="#f6f1e7" stop-opacity="0"/></radialGradient></defs><g aria-hidden="true"><path class="ax" d="${LN.x}"/><path class="ax d" d="${LN.d}"/><circle r="150" class="rg"/>`;
+  for(let i=0;i<72;i++){const l=i*5,sea=l%90===45,big=i%3===0,[x1,y1]=P(l,R),[x2,y2]=P(l,R-(sea?17:big?11:5));s+=`<line x1="${f2(x1)}" y1="${f2(y1)}" x2="${f2(x2)}" y2="${f2(y2)}" class="tk ${sea?"t3":big?"t2":"t1"}"/>`}
+  let o="";
+  for(let k=0;k<24;k++)o+=`<path class="sg" data-g="${k}" d="${arc(k*15+1.3,k*15+13.7,R)}"/><g class="lt" data-l="${k}" stroke="url(#g${k})">${[[34,.07],[25,.12],[16,.24],[9,1]].map(w=>`<path stroke-width="${w[0]}" stroke-opacity="${w[1]}" d="${arc(k*15+2.6,k*15+12.4,R)}"/>`).join("")}</g>`;
+  s+="</g>";
+  D.terms.forEach((T,k)=>{const[x,y]=P(k*15+7.5,180);s+=`<g class="tl" data-k="${k}"><rect x="${f2(x-22)}" y="${f2(y-16)}" width="44" height="32" rx="4"/><text x="${f2(x)}" y="${f2(y)}">${T.n}</text></g>`});
+  o+=`<path class="gp" id="gapA"/><path class="pl" id="pulse" d="${arc(255,285,R)}"/><g id="marks"></g><g class="moon" id="moon"></g><circle class="gh" id="ghost" r="7"/>`;
+  el.ring.innerHTML=s;el.over.innerHTML=o;
+  el.over.querySelectorAll("[data-g]").forEach(n=>seg[n.dataset.g]=n);el.over.querySelectorAll("[data-l]").forEach(n=>lit[n.dataset.l]=n);el.ring.querySelectorAll(".tl").forEach(n=>lab[n.dataset.k]=n);
+  el.ring.addEventListener("click",e=>{const g=e.target.closest(".tl");if(g)go(at(+g.dataset.k))});
 }
-const sunAt=lam=>{const[x,y]=P(lam,R);$("#sun").setAttribute("transform",`translate(${f2(x)} ${f2(y)})`)};
-function ring(){
-  const v=C.list[view],T=D.terms[v.k],lam0=v.k*15,isNow=view===C.i,h=isNow?Math.min(2,Math.floor((today-v.d)/5)):-1;
-  const g=$("#band"),[x1,y1]=P(lam0,R),[x2,y2]=P(lam0+15,R),st=g.querySelectorAll("stop");
-  g.setAttribute("x1",f2(x1));g.setAttribute("y1",f2(y1));g.setAttribute("x2",f2(x2));g.setAttribute("y2",f2(y2));
-  st[0].setAttribute("stop-color",T.c.b1);st[1].setAttribute("stop-color",T.c.b2);
-  let a="";for(let j=0;j<3;j++){const A=P(lam0+j*5+.8,R),B=P(lam0+j*5+4.2,R);a+=`<path d="M${f2(A[0])} ${f2(A[1])}A150 150 0 0 1 ${f2(B[0])} ${f2(B[1])}" class="ar${j===h?" on":isNow?"":" all"}"/>`}
-  $("#arcs").innerHTML=a;
-  el.ring.querySelectorAll(".tl").forEach(n=>{const k=+n.dataset.k;n.classList.toggle("v",k===v.k);n.classList.toggle("n",k===C.list[C.i].k)});
-  if(!anim)sunAt(sunLon(Date.now()));
+const at=k=>C.list.findIndex((x,i)=>i<24&&x.k===k);
+const wait=i=>!rel(i)&&!!bet(i);                         // 押了，還沒揭曉
+const rest=i=>i===C.i||wait(i)?sunLon(NOW()):C.list[i].k*15+7.5;
+function sunTo(l){lamS=((l%360)+360)%360;const[x,y]=P(lamS,R),k=dialW/400;el.sun.style.transform=`translate3d(${f2(x*k)}px,${f2(y*k)}px,0)`}
+function marks(){
+  const K=C.list[view].k;
+  for(let i=0;i<24;i++){const k=C.list[i].k;seg[k].classList.toggle("r",rel(i)&&!seen(i));lit[k].classList.toggle("on",!!seen(i));lab[k].classList.toggle("v",k===K);lab[k].classList.toggle("n",i===C.i)}
+  let m="";for(let i=0;i<24;i++)if(bet(i)&&!seen(i)){const[x,y]=P(C.list[i].k*15+7.5,R);m+=`<rect class="bm" x="-4.6" y="-4.6" width="9.2" height="9.2" transform="translate(${f2(x)} ${f2(y)}) rotate(45)"/>`}
+  $("#marks").innerHTML=m;
+  const g=$("#ghost"),[gx,gy]=P(sunLon(NOW()),R);g.setAttribute("cx",f2(gx));g.setAttribute("cy",f2(gy));g.style.display=isNow()||wait(view)?"none":"";
+  const s=el.sun;s.setAttribute("aria-valuenow",view+1);s.setAttribute("aria-valuetext",term(view).n);
+  gapArc();
 }
-function paint(c){
-  const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=c.a;const r=document.documentElement.style;r.setProperty("--ground",c.g);r.setProperty("--soft",c.s);r.setProperty("--glow",c.sg);r.setProperty("--accent",c.b2);r.setProperty("--accent-2",c.b1);
-  const n=el.sky[skyTop^=1],o=el.sky[skyTop^1];
-  n.style.transition="none";n.style.opacity=0;n.style.zIndex=2;o.style.zIndex=1;
-  n.style.background=`linear-gradient(180deg,${c.a} 0%,${c.b} 46%,${c.h} 84%,${c.v} 100%)`;
-  void n.offsetWidth;n.style.transition="";n.style.opacity=1;
+const nextUp=()=>{for(let i=0;i<24;i++)if(!rel(i))return i;return -1};
+function gapArc(){                                   // 押了的節氣：從太陽畫一段虛線過去
+  const g=$("#gapA"),n=wait(view)?view:isNow()&&nextUp()>=0&&bet(nextUp())?nextUp():-1;if(n<0){g.setAttribute("d","");return}
+  const a=sunLon(NOW()),b=C.list[n].k*15;g.setAttribute("d",arc(a+3,(b<a?b+360:b)+7.5,163));
 }
-function hero(){
-  const cur=C.list[C.i],v=C.list[view],T=D.terms[v.k],[y,m,d,w]=ymd(today),isNow=view===C.i,n=today-v.d,nx=C.list[view+1],end=nx.d-1;
-  el.when.textContent=`台灣時間　${y} 年 ${m} 月 ${d} 日　星期${WK[w]}`;
-  el.lead.innerHTML=(isNow?"現在是":`現在是${D.terms[cur.k].n}，你正在看`)+`<span class="vh">${T.n}</span>`;$("#got").textContent=`這個節氣的免疫學：${T.tp}`;
-  el.core.textContent=T.n;
-  if(isNow){const h=Math.min(2,Math.floor(n/5));el.pent.innerHTML=`<span class="pl">${ORD[h]}</span>${esc(T.h[h][0].replace("|","，"))}`;el.dayn.textContent=`${T.n}的第 ${n+1} 天`}
-  else if(view>C.i){el.pent.textContent=`${mdZh(v.d)}開始`;el.dayn.textContent=`還有 ${v.d-today} 天`}
-  else{el.pent.textContent=`${mdZh(v.d)}到 ${mdZh(end)}`;el.dayn.textContent="這個節氣已經過了"}
-  el.back.hidden=isNow;
-  const c=clock(v.t);el.f1.textContent=`${c.m} 月 ${c.d} 日 ${c.hm}`;
-  if(isNow){el.f3l.textContent="下一個節氣";el.f3.textContent=`${D.terms[nx.k].n}，${mdZh(nx.d)}（${nx.d-today} 天後）`}
-  else{el.f3l.textContent="節氣期間";el.f3.textContent=`${md(v.d)} – ${md(end)}，共 ${nx.d-v.d} 天`}
-  ring();
+function moonDraw(){
+  const now=NOW(),[l,b]=moonAt(now),e=((l-sunLon(now))%360+360)%360,[x,y]=P(l,Math.tan((90-b)/2*D2R)*R),a=(l-90)*D2R,s=e<180?-1:1;
+  const rot=Math.atan2(s*Math.sin(a),s*Math.cos(a))/D2R,c=Math.cos(e*D2R),r=6.6;
+  $("#moon").innerHTML=`<g transform="translate(${f2(x)} ${f2(y)}) rotate(${f2(rot)})"><circle r="${r}" class="m0"/><path class="m1" d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${f2(Math.abs(c)*r)} ${r} 0 0 ${c>0?0:1} 0 ${-r}"/></g>`;
+  const nm=["新月","眉月","上弦月","盈凸月","滿月","虧凸月","下弦月","殘月"][Math.round(e/45)%8];
+  el.moonT.textContent=`${nm}，亮面 ${Math.round((1-c)*50)}%`;
+}
+let ansView=-1;                                      // 剛揭曉的那一集，環心放答案
+function core(i,ans){
+  const w=ans?quiz(i).w:[term(i).n],m=Math.max(...w.map(x=>x.length));
+  el.core.textContent=w.join("\n");el.coreBox.classList.toggle("ans",!!ans);
+  el.dial.style.setProperty("--cs",[0,.4,.245,.19,.154][m]||.12);
+}
+
+/* 主角的顏色：文字、底色用 CSS 變數，天空用上面的 pal */
+function tone(i){const c=term(i).c,r=document.documentElement.style,m=$('meta[name="theme-color"]');if(m)m.content=c.a;r.setProperty("--ground",c.g);r.setProperty("--soft",c.s);r.setProperty("--glow",c.sg);["a","b","h","v"].forEach(x=>r.setProperty("--p"+x,c[x]));r.setProperty("--b1",c.b1);r.setProperty("--b2",c.b2)}
+
+/* 換節氣：太陽沿著環走過去，天色一路變 */
+let glide=null,drag=false,shown=-1;
+function pass(l,i0){                                  // 太陽走到 l：環心換字
+  const k=Math.floor((((l%360)+360)%360)/15);if(k!==shown){shown=k;el.core.textContent=D.terms[k].n;el.coreBox.classList.remove("ans");el.dial.style.setProperty("--cs",.245);
+    for(const j in lab)lab[j].classList.toggle("v",+j===k)}
+}
+function settle(i,ms){                                // 停下來：天色回到這一集的本色
+  const from=pal,to=PAL[C.list[i].k];if(still||!ms){pal=to;redraw();return}
+  tween(ms,p=>{pal=from.map((c,a)=>c.map((v,b)=>v+(to[a][b]-v)*p))});
+}
+function setHash(i){const h=i===C.i?"now":term(i).s;if(location.hash.slice(1)!==h&&(location.hash||h!=="now"))try{history.replaceState(history.state,"","#"+h)}catch(e){location.hash=h}}
+function go(i,o){
+  o=o||{};if(i==null||i<0||i>23)return;
+  if(i===view&&!o.force){if(o.top)scrollTo({top:0,behavior:still?"auto":"smooth"});return}
+  if(glide){drop(glide);glide=null}
+  ansView=-1;view=i;setHash(i);
+  if(o.top)scrollTo({top:0,behavior:still?"auto":"smooth"});
+  const a=lamS,b=rest(i);let d=((b-a+540)%360)-180;if(o.fwd&&d<0)d+=360;
+  marks();tone(i);
+  if(still){sunTo(b);core(i);settle(i,0);panel();below();return}
+  el.ask.style.opacity=0;el.ask.style.transition="opacity .18s";
+  shown=-1;
+  glide=tween(Math.min(1900,420+Math.abs(d)*8),p=>{const l=a+d*p;sunTo(l);pal=palAt(l);pass(l)},ease,()=>{glide=null;core(i);marks();settle(i,380);panel();el.ask.style.opacity="";below()});
+}
+function dragging(){
+  const s=el.sun;
+  const move=e=>{if(!drag)return;const r=el.dial.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;if(Math.hypot(x,y)<18)return;
+    const l=(Math.atan2(x,-y)/D2R+450)%360;sunTo(l);pal=palAt(l);redraw();const i=at(Math.floor(l/15));if(i!==view){view=i;ansView=-1;core(i);marks();panel(true)}};
+  s.addEventListener("pointerdown",e=>{e.preventDefault();if(glide){drop(glide);glide=null}stopIntro();drag=true;try{s.setPointerCapture(e.pointerId)}catch(x){}s.classList.add("drag");el.ask.style.opacity="";ST.i|=2;save()});
+  s.addEventListener("pointermove",move);
+  const up=()=>{if(!drag)return;drag=false;s.classList.remove("drag");setHash(view);tone(view);const a=lamS,b=rest(view);let d=((b-a+540)%360)-180;
+    glide=tween(still?1:320,p=>sunTo(a+d*p),out,()=>{glide=null});settle(view,360);panel();below()};
+  s.addEventListener("pointerup",up);s.addEventListener("pointercancel",up);
+  s.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();go((view+d+24)%24)}});
+}
+
+/* ── 題目、押注、揭曉 ── */
+let friend=null, half={};                             // friend：朋友連結帶來的選項；half：看到一半
+const PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1.5v17l14-8.5z"/></svg>', SEND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.2 21 3l-5.4 18-4-7.4z"/></svg>';
+const optHtml=(i,act,on)=>{const o=quiz(i).o,c=term(i).c;return`<div class="opts" style="--n:${o.length};--b1:${c.b1};--b2:${c.b2}">${o.map((x,j)=>`<button type="button" class="opt${on===j?" on":""}" data-act="${act}" data-i="${i}" data-o="${j}">${esc(x)}</button>`).join("")}</div>`};
+const link=(act,t,i)=>`<button type="button" class="lnk" data-act="${act}" data-i="${i}">${t}</button>`;
+function calHtml(i){
+  const T=term(i),d=FIRST[i],q=quiz(i),b=bet(i),x=encodeURIComponent;
+  const g=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${x(`${T.n}揭曉：${q.q.join("")}`)}&dates=${iso(d)}/${iso(d+1)}&details=${x((b?`我押「${q.o[b[0]]}」。\n`:"")+BASE+T.s+"/")}`;
+  return`<p class="cal">那天提醒我：<a href="${g}" target="_blank" rel="noopener">Google 日曆</a><a href="c/${T.s}.ics">iPhone 日曆</a></p>`;
+}
+const gapHtml=i=>`<p class="gap"><b data-gap="${C.list[i].k}" aria-hidden="true">${gapT(i)}</b>太陽離${term(i).n}還有這麼遠，${mdZh(FIRST[i])}揭曉<span class="vh">，還有 ${FIRST[i]-today} 天</span></p>`;
+const gapT=i=>{const g=((C.list[i].k*15-sunLon(NOW()))%360+360)%360;return g.toFixed(5)+"°"};
+function betDone(i){const q=quiz(i),b=bet(i);return gapHtml(i)+`<div class="acts"><button type="button" class="cta" data-act="share" data-i="${i}">${SEND}問朋友押哪個</button></div>`+calHtml(i)+`<p class="hint">${link("rebet","改押",i)}</p>`}
+function verdict(i){
+  const q=quiz(i),s=seen(i);if(!s||s[0]<0)return"這一集看完了。";
+  const g=q.o[s[0]],by=s[2]?`${mdZh(s[2])}押的`:"押的";
+  return q.a===-1?`你押「${g}」，對了一半。`:q.a===-2?`你押「${g}」，對，但不只它。`:s[0]===q.a?`你押「${g}」，猜對了。`:`你押「${g}」，這次沒猜中。`;
+}
+function nextHtml(i){                                  // 接下一題：先找已經上線還沒看的，沒有就押下一個節氣
+  let n=-1;for(let j=1;j<24&&n<0;j++){const x=(i+j)%24;if(rel(x)&&!seen(x)&&x>i)n=x}
+  if(n<0)for(let j=23;j>=0;j--)if(rel(j)&&!seen(j)){n=j;break}
+  const open=n>=0;if(!open)n=nextUp();
+  if(n<0)return`<div class="next"><p class="nl">二十四題都看完了</p><h3 class="nq">你點亮了一整年。</h3></div>`;
+  const T=term(n),b=bet(n);
+  if(open){const u=nextUp(),bu=u<0?0:bet(u);
+    return`<div class="next"><p class="nl">下一題　${T.n}</p><h3 class="nq">${spans(quiz(n).q)}</h3>${optHtml(n,"play")}<p class="hint">選一個，直接接著看。</p></div>`
+      +(u<0?"":`<button type="button" class="later" data-act="see" data-i="${u}"><span class="ld">${mdZh(FIRST[u])}揭曉　${term(u).n}</span><span class="lq">${spans(quiz(u).q)}</span><span class="lb2">${bu?`你押「${esc(quiz(u).o[bu[0]])}」`:"先押一個"}</span></button>`)}
+  return`<div class="next"><p class="nl">下一題　${T.n}${b?`，你押「${esc(quiz(n).o[b[0]])}」`:`，${mdZh(FIRST[n])}揭曉`}</p><h3 class="nq">${spans(quiz(n).q)}</h3>${b?betDone(n):optHtml(n,"bet")+`<p class="hint">先押一個，當天回來看答案。</p>`}</div>`;
+}
+function panel(quick){
+  const i=view,T=term(i),q=quiz(i),b=bet(i),s=seen(i),fr=friend&&friend.i===i?`<p class="from">朋友押「${esc(q.o[friend.o])}」，換你了。</p>`:"";
+  const Qh=`<h2 class="qq" id="qh" tabindex="-1">${spans(q.q)}</h2>`;let h;
+  if(s){
+    const a=ansView===i;
+    h=(a?`<p class="vd">${verdict(i)}</p>`:`<p class="oq">${esc(q.q.join(""))}</p><p class="rw">${esc(q.w.join(""))}</p>`)
+      +`<h2 class="rv" id="qh" tabindex="-1">${a?`<span class="vh">${esc(q.w.join(""))}。</span>`:""}${esc(q.v)}</h2>`
+      +(a?`<p class="why">${esc(q.y)}</p>`:"")+`<p class="do"><small>可以這樣做</small>${esc(q.d)}</p>`
+      +`<div class="acts"><button type="button" class="cta" data-act="share" data-i="${i}">${SEND}傳給${esc(q.t)}</button></div><p class="hint">${link("again","再看一次影片",i)}</p>`+nextHtml(i);
+  }else if(rel(i)){
+    if(!quick)(new Image).src=`p/${T.no}.jpg`;           // 封面先載好，圓一打開就有畫面
+    if(b){const old=b[1]<FIRST[i];
+      h=`<p class="from">${old?`你 ${mdZh(b[1])}押「${esc(q.o[b[0]])}」，${today===FIRST[i]?"今天揭曉":"已經揭曉了"}。`:`你押「${esc(q.o[b[0]])}」。`}</p>${Qh}<div class="acts"><button type="button" class="cta" data-act="play" data-i="${i}" data-o="${b[0]}">${PLAY}${half[T.no]?"繼續看影片":"看影片揭曉"}</button></div><p class="hint">${link("rebet","改押",i)}${half[T.no]?`　${link("tell","直接看答案",i)}`:""}</p>`}
+    else h=fr+Qh+optHtml(i,"play")+`<p class="hint">選一個，看一分鐘影片揭曉。<br>${link("play","不猜，直接看",i)}${half[T.no]?`　${link("tell","直接看答案",i)}`:""}</p>`;
+  }else if(b)h=`<p class="from">你押「${esc(q.o[b[0]])}」。</p>${Qh}${betDone(i)}`;
+  else h=(fr||`<p class="from">${T.n}，${mdZh(FIRST[i])}揭曉</p>`)+Qh+optHtml(i,"bet")+`<p class="hint">先押一個，當天回來看答案。</p>`;
+  el.ask.classList.toggle("q",!!quick);el.ask.innerHTML=h;
+  nowLine();size();
+}
+function nowLine(){
+  const c=C.list[C.i],T=D.terms[c.k],n=today-c.d,h=Math.min(2,Math.floor(n/5));
+  el.nowL.innerHTML=isNow()?`現在是${T.n}第 ${n+1} 天，${ORD[h]}「${esc(T.h[h][0].replace("|","，"))}」`:`現在是${T.n}。你正在看${term(view).n}。<button type="button" class="lnk" id="back">回到現在</button>`;
+  const k=count();el.pnum.textContent=`看過 ${k} / 24`;el.pring.setAttribute("stroke-dashoffset",24-k);
+}
+const size=()=>{const w=el.dial.offsetWidth;if(w&&w!==dialW){dialW=w;sunTo(lamS)}sky.size()};
+el.nowL.addEventListener("click",e=>{if(e.target.id==="back")go(C.i)});
+el.ask.addEventListener("click",e=>{
+  const n=e.target.closest("[data-act]");if(!n)return;const i=+n.dataset.i,o=n.dataset.o===undefined?-1:+n.dataset.o,no=term(i).no;
+  stopIntro();
+  ({play(){if(o>=0){ST.b[no]=[o,bet(i)&&bet(i)[0]===o?bet(i)[1]:today];save();if(n.classList.contains("opt"))n.classList.add("on")}openFilm(i)},
+    bet(){ST.b[no]=[o,today];save();n.classList.add("on");setTimeout(()=>{if(friend&&friend.i===i)friend.done=1;back(i);panel();list()},still?0:200)},
+    rebet(){delete ST.b[no];save();back(i);panel();list()},
+    see(){go(i,{top:1,fwd:1})},share(){openShare(i)},again(){openFilm(i)},tell(){reveal(i)}})[n.dataset.act]();
+});
+
+// 押好：記號釘在那個節氣上，太陽走回今天的位置（改押時再走過去）
+function back(i){
+  marks();if(i!==view)return;const a=lamS,b=rest(i),d=wait(i)?-(((a-b)%360+360)%360):((b-a)%360+360)%360;if(Math.abs(d)<.5||Math.abs(d)>359.5||still){sunTo(b);marks();return}
+  if(glide)drop(glide);$("#gapA").setAttribute("d","");glide=tween(Math.min(1700,380+Math.abs(d)*7),p=>sunTo(a+d*p),ease,()=>{glide=null;marks()});
+}
+
+/* ── 放映：從環心打開，播完收回環上 ── */
+const VBASE=/\.pages\.dev$/.test(location.hostname)?"https://cheng1276.github.io/jieqi-immunology/":"";   // Cloudflare Pages 不支援分段讀取，影片先從 GitHub Pages 讀
+let opened=false,playingNow=false;const live=()=>{if(opened&&playingNow)th.classList.add("live")};
+let fi=-1,job=0,blobUrl=null,dog=0,vurls=[],pushed=false,skipPop=false,opener=null;
+const vid=el.vid,th=el.th;
+const setS=s=>{th.dataset.s=s};
+const centre=(l)=>{const r=el.dial.getBoundingClientRect();let x=r.left+r.width/2,y=r.top+r.height/2;if(l!==undefined){const p=P(l,R);x+=p[0]*r.width/400;y+=p[1]*r.width/400}return[x,y]};
+const inert=on=>{[hero,main,$(".about")].forEach(n=>{if(on)n.setAttribute("inert","");else n.removeAttribute("inert")});document.body.classList.toggle("lock",on)};
+async function viaBlob(urls){                         // 串流不行，就整支下載後再播（依序試每個來源）
+  const my=++job;setS("load");
+  for(const url of urls){el.lb.style.width="0";
+    try{const r=await fetch(url);if(!r.ok)throw 0;const total=+r.headers.get("content-length")||0,rd=r.body.getReader(),parts=[];let got=0;
+      for(;;){const{done,value}=await rd.read();if(my!==job)return;if(done)break;parts.push(value);got+=value.length;if(total)el.lb.style.width=(got/total*100).toFixed(1)+"%"}
+      blobUrl=URL.createObjectURL(new Blob(parts,{type:"video/mp4"}));vid.src=blobUrl;setS("play");tryPlay();return;
+    }catch(e){if(my!==job)return}}
+  setS("err");
+}
+function tryPlay(){const p=vid.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==="NotAllowedError")th.classList.add("paused")})}
+function stopVideo(){job++;clearTimeout(dog);vid.pause();if(vid.getAttribute("src")){vid.removeAttribute("src");vid.load()}if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}}
+function startVideo(from){
+  const path=`v/${term(fi).no}.mp4`,my=++job;vurls=VBASE?[VBASE+path,path]:[path];
+  setS("play");vid.src=vurls[0];if(from)vid.addEventListener("loadedmetadata",()=>{try{vid.currentTime=from}catch(e){}},{once:true});tryPlay();
+  clearTimeout(dog);dog=setTimeout(()=>{if(my===job&&vid.readyState===0)viaBlob(vurls)},9000);
+}
+function openFilm(i){
+  if(filmOn)return;if(glide){drop(glide);glide=null}stopIntro();
+  opener=document.activeElement;fi=i;filmOn=true;const T=term(i),q=quiz(i),b=bet(i);
+  th.style.setProperty("--tha",T.c.a);th.classList.remove("live","paused");opened=playingNow=false;
+  el.fpo.src=`p/${T.no}.jpg`;el.chip.textContent=b?`你押「${q.o[b[0]]}」，看完揭曉`:"看完揭曉答案";
+  el.seek.value=0;el.seek.style.setProperty("--p","0%");
+  th.hidden=false;startVideo(half[T.no]||0);inert(true);
+  try{history.scrollRestoration="manual";history.pushState({film:1},"");pushed=true}catch(e){pushed=false}
+  if(still||!th.animate){opened=true;live();el.tap.focus({preventScroll:true});return}
+  const onRing=hero.getBoundingClientRect().bottom>120,[x,y]=onRing?centre():[innerWidth/2,innerHeight/2],rr=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20;
+  if(onRing){filmOn=false;tween(760,p=>{warp=p},p=>p*p,()=>{filmOn=true});
+    el.dial.animate([{transform:"scale(1)",opacity:1},{transform:"scale(2.7)",opacity:0}],{duration:720,easing:"cubic-bezier(.55,0,.9,.5)",fill:"forwards"});
+    el.ask.animate([{opacity:1},{opacity:0,transform:"translateY(26px)"}],{duration:300,fill:"forwards"});
+    headBox.animate([{opacity:1},{opacity:0}],{duration:260,fill:"forwards"})}
+  th.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${rr}px at ${x}px ${y}px)`}],{duration:620,delay:onRing?330:0,easing:"cubic-bezier(.6,0,.15,1)",fill:"backwards"}).finished.then(()=>{opened=true;live();el.tap.focus({preventScroll:true})},()=>{});
+}
+function closeFilm(o){                                 // o.to：收到環上的哪個黃經
+  o=o||{};if(th.hidden)return;
+  if(pushed&&!o.pop){skipPop=true;history.back()}pushed=false;
+  filmOn=false;warp=0;inert(false);[el.dial,el.ask,headBox].forEach(n=>n.getAnimations&&n.getAnimations().forEach(a=>a.cancel()));
+  const end=()=>{stopVideo();th.hidden=true;th.classList.remove("live","paused");setS("idle")};
+  vid.pause();kick();
+  if(still||!th.animate){end();return}
+  const[x,y]=centre(o.to),rr=Math.hypot(innerWidth,innerHeight);
+  if(o.to!==undefined)th.classList.remove("live");
+  const a=th.animate([{clipPath:`circle(${rr}px at ${x}px ${y}px)`,opacity:1},{clipPath:`circle(${o.to===undefined?0:9}px at ${x}px ${y}px)`,opacity:1}],{duration:o.to===undefined?420:760,easing:"cubic-bezier(.6,0,.15,1)",fill:"forwards"});
+  a.finished.then(()=>{end();a.cancel();if(o.done)o.done()},()=>{});
+}
+function leave(){                                      // 中途離開：記住看到哪裡
+  const t=vid.currentTime,d=vid.duration;if(t>1&&d)half[term(fi).no]=Math.min(t,d-3);
+  const i=fi;closeFilm();if(view!==i){ansView=-1;view=i;core(i);sunTo(rest(i));pal=PAL[C.list[i].k];tone(i);setHash(i);below();scrollTo({top:0,behavior:"instant"})}marks();panel(true);
+}
+function reveal(i){                                    // 揭曉：答案進環心，這一段點亮
+  const no=term(i).no,b=bet(i),first=!seen(i);
+  if(b)ST.s[no]=[b[0],today,b[1]<today?b[1]:0];else if(first)ST.s[no]=[-1,today,0];
+  delete ST.b[no];delete half[no];save();friend=null;
+  scrollTo({top:0,behavior:"instant"});if(glide){drop(glide);glide=null}
+  ansView=i;view=i;setHash(i);tone(i);sunTo(rest(i));pal=PAL[C.list[i].k];
+  const K=C.list[i].k,film=!th.hidden;
+  marks();core(i,true);panel();below();lit[K].classList.remove("on");
+  const show=()=>{lit[K].classList.add("on");
+    if(!still&&el.core.animate){
+      const pu=$("#pulse");pu.setAttribute("d",arc(K*15-22,K*15+7,R));pu.animate([{transform:"rotate(0deg)",opacity:0},{opacity:1,offset:.12},{transform:"rotate(360deg)",opacity:0}],{duration:1500,easing:"cubic-bezier(.35,0,.25,1)"});
+      el.core.animate([{transform:"scale(.72)",opacity:0,filter:"blur(8px)"},{transform:"none",opacity:1,filter:"none"}],{duration:620,easing:"cubic-bezier(.2,.8,.2,1)"});
+    }
+    const f=$("#qh");if(f)f.focus({preventScroll:true})};
+  if(film)closeFilm({to:K*15+7.5,done:show});else show();
+}
+vid.addEventListener("playing",()=>{playingNow=true;live();th.classList.remove("paused")});
+vid.addEventListener("pause",()=>{if(!vid.ended&&filmOn)th.classList.add("paused")});
+vid.addEventListener("play",()=>th.classList.remove("paused"));
+vid.addEventListener("ended",()=>{if(!th.hidden)reveal(fi)});
+vid.addEventListener("timeupdate",()=>{if(seeking||!vid.duration)return;const p=vid.currentTime/vid.duration;el.seek.value=Math.round(p*1000);el.seek.style.setProperty("--p",(p*100).toFixed(1)+"%")});
+vid.addEventListener("error",()=>{if(th.dataset.s==="play"&&vid.getAttribute("src")&&!blobUrl)viaBlob(vurls)});
+let seeking=false;
+el.seek.addEventListener("input",()=>{seeking=true;el.seek.style.setProperty("--p",el.seek.value/10+"%");if(vid.duration)vid.currentTime=Math.min(vid.duration-.05,el.seek.value/1000*vid.duration)});
+el.seek.addEventListener("change",()=>{seeking=false});
+el.tap.addEventListener("click",()=>{if(vid.paused)tryPlay();else vid.pause()});
+$("#retry").addEventListener("click",()=>startVideo(0));
+$("#thx").addEventListener("click",leave);
+el.mute.addEventListener("click",()=>{vid.muted=!vid.muted;el.mute.setAttribute("aria-pressed",vid.muted);el.mute.querySelector(".on").toggleAttribute("hidden",vid.muted);el.mute.querySelector(".off").toggleAttribute("hidden",!vid.muted)});
+const autoScroll=()=>setTimeout(()=>{try{history.scrollRestoration="auto"}catch(e){}},60);
+addEventListener("popstate",()=>{autoScroll();if(skipPop){skipPop=false;setHash(view);return}if(!th.hidden){pushed=false;const i=fi;const t=vid.currentTime,d=vid.duration;if(t>1&&d)half[term(i).no]=Math.min(t,d-3);closeFilm({pop:1});if(view!==i)go(i,{top:1});else panel(true)}});
+
+/* ── 分享 ── */
+const BASE=PRE?"https://cheng1276.github.io/jieqi-immunology/":location.origin+location.pathname.replace(/[^/]*$/,"");
+let shBack=null,shText="",shUrl="";
+const phone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent));
+const canShare=()=>{try{return!!navigator.share&&(!navigator.canShare||navigator.canShare({text:"節氣",url:BASE}))}catch(e){return false}};
+function openShare(i){
+  const T=term(i),q=quiz(i),s=seen(i),b=bet(i),g=s?s[0]:b?b[0]:-1;
+  shUrl=BASE+T.s+"/"+(g>=0?"?f="+g:"");
+  shText=q.q.join("")+"\n"+(g<0?"你猜猜看。":!rel(i)?`我押「${q.o[g]}」，${mdZh(FIRST[i])}揭曉。你押哪個？`:`我猜「${q.o[g]}」，你呢？`);
+  el.shH.textContent=rel(i)?`傳給${q.t}`:"問朋友押哪個";
+  el.shI.src=`s/${T.no}.jpg`;el.shI.alt=`分享卡片：${q.q.join("")}`;
+  el.shM.innerHTML=esc(shText)+`\n<i>${esc(shUrl)}</i>`;
+  const all=encodeURIComponent(shText+"\n"+shUrl);
+  el.shL.href=phone?`https://line.me/R/share?text=${all}`:`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shUrl)}&text=${encodeURIComponent(shText)}`;
+  const sys=canShare();el.shO.hidden=!sys;el.shC.classList.toggle("wide",!sys);el.shC.textContent="複製這段話";
+  el.shN.hidden=!PRE;if(PRE)el.shN.textContent="預覽版：這個連結要等公開網站更新後才打得開。";
+  shBack=document.activeElement;el.sh.hidden=false;inert(true);$("#shX").focus({preventScroll:true});
+}
+function closeShare(){el.sh.hidden=true;inert(false);if(shBack&&shBack.focus)shBack.focus({preventScroll:true})}
+$("#shX").addEventListener("click",closeShare);
+el.sh.addEventListener("click",e=>{if(e.target===el.sh)closeShare()});
+el.shC.addEventListener("click",async()=>{const t=shText+"\n"+shUrl;let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0;left:0;opacity:0";el.sh.append(a);a.select();try{ok=document.execCommand("copy")}catch(x){}a.remove()}
+  el.shC.textContent=ok?"已複製，可以貼上了":"複製不了，請長按上面的文字";setTimeout(()=>{el.shC.textContent="複製這段話"},2600)});
+el.shO.addEventListener("click",()=>{navigator.share({text:shText,url:shUrl}).catch(()=>{})});
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!el.sh.hidden)closeShare();else if(!th.hidden)leave()});
+
+/* ── 首屏以下 ── */
+function facts(){
+  const v=C.list[view],T=D.terms[v.k],nx=C.list[view+1],c=clock(v.t),n=today-v.d;
+  el.f1l.textContent=`${T.n}開始`;el.f1.textContent=`${c.m} 月 ${c.d} 日 ${c.hm}`;
+  if(isNow()){el.f3l.textContent="下一個節氣";el.f3.textContent=`${D.terms[nx.k].n}，${mdZh(nx.d)}，還有 ${nx.d-today} 天`}
+  else{el.f3l.textContent="節氣期間";el.f3.textContent=`${md(v.d)} – ${md(nx.d-1)}，共 ${nx.d-v.d} 天`}
 }
 function hou(){
-  const v=C.list[view],T=D.terms[v.k],isNow=view===C.i,n=today-v.d,len=C.list[view+1].d-v.d,cur=isNow?Math.min(2,Math.floor(n/5)):-1;
+  const v=C.list[view],T=D.terms[v.k],nw=isNow(),n=today-v.d,len=C.list[view+1].d-v.d,cur=nw?Math.min(2,Math.floor(n/5)):-1;
   el.houH.textContent=T.n+"三候";el.gloss.textContent="「"+T.g+"」";el.note.textContent=T.t;
-  let r="";for(let j=0;j<3;j++){r+="<li>";for(let x=j*5,b=j<2?j*5+5:len;x<b;x++)r+=`<i class="${isNow?(x<n?"p":x===n?"t":""):""}"></i>`;r+="</li>"}
-  el.ruler.innerHTML=`<ol aria-hidden="true">${r}</ol><span>${isNow?`今天是第 ${n+1} 天，全長 ${len} 天`:`${md(v.d)} – ${md(v.d+len-1)}，全長 ${len} 天`}</span>`;
+  let r="";for(let j=0;j<3;j++){r+="<li>";for(let x=j*5,b=j<2?j*5+5:len;x<b;x++)r+=`<i class="${nw?(x<n?"p":x===n?"t":""):""}"></i>`;r+="</li>"}
+  el.ruler.innerHTML=`<ol aria-hidden="true">${r}</ol><span>${nw?`今天是第 ${n+1} 天，全長 ${len} 天`:`${md(v.d)} – ${md(v.d+len-1)}，全長 ${len} 天`}</span>`;
   el.hous.innerHTML=T.h.map((x,j)=>{const s=v.d+j*5,e=j<2?s+4:v.d+len-1;return `<article class="hou${j===cur?" now":""}"><p class="meta"><b class="ord">${ORD[j]}</b><span>${md(s)} – ${md(e)}</span>${j===cur?'<em class="pill">現在</em>':""}</p><h3 class="nm">${esc(x[0]).replace("|","<br>")}</h3><div class="tx"><blockquote class="gu"><span class="tag" title="古籍原文">古</span><p>${esc(x[1])}</p></blockquote><div class="jin"><span class="tag" title="現代的解釋">今</span><p>${esc(x[2])}</p></div></div></article>`}).join("");
 }
-function stopVideo(){job++;clearTimeout(dog);const v=el.vid;v.pause();if(v.getAttribute("src")){v.removeAttribute("src");v.load()}if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}}
 function film(){
-  const T=term(view),rel=today>=FIRST[view],no=+T.no;
-  stopVideo();
-  el.filmH.textContent=T.n+"的免疫學";el.ep.textContent=`第 ${no} 集　${T.tp}`;
-  el.hookq.innerHTML=T.q.map(x=>`<span>${esc(x)}</span>`).join("");
-  el.take.hidden=el.refs.hidden=!rel;
-  el.take.innerHTML="<small>這一集的結論</small>"+T.a.map(x=>`<span>${esc(x)}</span>`).join("");
+  const T=term(view),ok=rel(view),no=+T.no;
+  el.filmH.textContent=T.n+"的免疫學";el.ep.textContent=`第 ${no} 集　${T.tp}`;el.hookq.innerHTML=spans(T.q);
+  el.take.hidden=!seen(view);el.take.innerHTML="<small>這一集的結論</small>"+spans(T.a);
   el.poster.src=`p/${T.no}.jpg`;el.poster.alt=`第 ${no} 集封面：${T.tp}`;
-  el.player.dataset.s=rel?"idle":"lock";
-  if(!rel)el.lockt.textContent=`這一集在 ${mdZh(FIRST[view])}上線`;
-  el.refs.innerHTML=`<summary>這一集的參考文獻（${T.r.length} 篇）</summary><ol>${T.r.map(r=>`<li>${esc(r[0])}${r[1]?` <a href="${r[1]}" target="_blank" rel="noopener">${r[1].includes("pmc.")?"PMC":"PubMed"}</a>`:""}</li>`).join("")}</ol>`;
+  el.thumb.disabled=!ok;el.thumbT.innerHTML=ok?PLAY+"看影片":`${mdZh(FIRST[view])}上線`;
+  el.refs.hidden=!ok;el.refs.innerHTML=`<summary>這一集的參考文獻（${T.r.length} 篇）</summary><ol>${T.r.map(r=>`<li>${esc(r[0])}${r[1]?` <a href="${r[1]}" target="_blank" rel="noopener">${r[1].includes("pmc.")?"PMC":"PubMed"}</a>`:""}</li>`).join("")}</ol>`;
 }
-// Cloudflare Pages 不支援分段讀取（iPhone 的 Safari 需要），那裡的影片先從 GitHub Pages 讀
-const VBASE=/\.pages\.dev$/.test(location.hostname)?"https://cheng1276.github.io/jieqi-immunology/":"";
-let vurls=[];
-// 先讓瀏覽器直接串流；不行就整支下載後再播（依序試每個來源）
-async function viaBlob(urls){
-  const my=++job;el.player.dataset.s="load";
-  for(const url of urls){
-    el.bar.style.width="0";
-    try{
-      const r=await fetch(url);if(!r.ok)throw 0;
-      const total=+r.headers.get("content-length")||0,rd=r.body.getReader(),parts=[];let got=0;
-      for(;;){const{done,value}=await rd.read();if(my!==job)return;if(done)break;parts.push(value);got+=value.length;if(total)el.bar.style.width=(got/total*100).toFixed(1)+"%"}
-      blobUrl=URL.createObjectURL(new Blob(parts,{type:"video/mp4"}));
-      el.vid.src=blobUrl;el.player.dataset.s="play";el.vid.play().catch(()=>{});return;
-    }catch(e){if(my!==job)return}
-  }
-  el.player.dataset.s="err";
+function list(){
+  const u=FIRST.slice(0,24).filter(d=>today>=d).length;
+  el.allS.textContent=u>=24?"二十四題都揭曉了。":`已經揭曉 ${u} 題，其他的可以先押。`;
+  el.seasons.innerHTML=["冬","春","夏","秋"].map((s,q)=>`<section class="season"><h3><b>${s}</b><span>${md(C.list[q*6].d)} – ${md(C.list[q*6+6].d-1)}</span></h3><ol>${[0,1,2,3,4,5].map(j=>{const i=q*6+j,T=term(i),z=quiz(i),r=rel(i),sn=seen(i),b=bet(i);
+    return`<li><button type="button" class="row ${sn?"seen":r?"open":"soon"}${i===C.i?" cur":""}" data-i="${i}" style="--b1:${T.c.b1};--b2:${T.c.b2}"><span class="rn">${T.n}</span><span class="rq">${spans(z.q)}</span><span class="rs">${sn?"看過":r?"可以看":b?`押「${esc(z.o[b[0]])}」`:md(FIRST[i])}</span></button></li>`}).join("")}</ol></section>`).join("");
 }
-function play(){
-  const path=`v/${term(view).no}.mp4`,v=el.vid,my=++job;
-  vurls=VBASE?[VBASE+path,path]:[path];
-  el.player.dataset.s="play";v.controls=true;v.src=vurls[0];
-  const p=v.play();if(p&&p.catch)p.catch(()=>{});
-  clearTimeout(dog);dog=setTimeout(()=>{if(my===job&&v.readyState===0)viaBlob(vurls)},9000);
-}
-el.vid.addEventListener("error",()=>{if(el.player.dataset.s==="play"&&el.vid.getAttribute("src")&&!blobUrl)viaBlob(vurls)});
-function year(){
-  el.seasons.innerHTML=["冬","春","夏","秋"].map((s,q)=>`<section class="season"><h3><b>${s}</b><span>${md(C.list[q*6].d)} – ${md(C.list[q*6+6].d-1)}</span></h3><ol>${[0,1,2,3,4,5].map(j=>{const i=q*6+j,x=C.list[i],T=D.terms[x.k],rel=today>=FIRST[i];return `<li><button type="button" class="tb${i===C.i?" now":""}${i===view?" view":""}${rel?"":" soon"}" data-i="${i}" aria-pressed="${i===view}" aria-label="${T.n}，${mdZh(x.d)}，${T.tp}${i===C.i?"，現在的節氣":""}${rel?"":"，影片還沒上線"}"><span class="tn">${T.n}</span><span class="td">${i===C.i?"現在　":""}${md(x.d)}</span><span class="tt">${T.tp}</span></button></li>`}).join("")}</ol></section>`).join("");
-}
-function renderAll(){paint(term(view).c);hero();hou();film();year()}
-function select(i,scroll){
-  if(i==null||i<0||i>23)return;
-  if(i!==view){view=i;renderAll();const h=i===C.i?"now":term(i).s;if(location.hash.slice(1)!==h)location.hash=h}
-  if(scroll)$("#hou").scrollIntoView({behavior:still?"auto":"smooth",block:"start"});
-}
-function tick(){
-  const now=Date.now(),lam=sunLon(now);el.lam.textContent=lam.toFixed(5)+"°";
-  if(!anim)sunAt(lam);
-  if(dayNo(now)!==today){const follow=view===C.i;C=cycle(now);today=dayNo(now);if(follow)view=C.i;renderAll()}
-}
-el.seasons.addEventListener("click",e=>{const b=e.target.closest(".tb");if(b)select(+b.dataset.i,true)});
-el.back.addEventListener("click",()=>select(C.i,false));
-$("#lockb").addEventListener("click",()=>select(C.i,true));
-$("#pbtn").addEventListener("click",play);
-$("#retry").addEventListener("click",play);
-$("#go").addEventListener("click",()=>$("#film").scrollIntoView({behavior:still?"auto":"smooth",block:"start"}));
-$("#jump").addEventListener("click",()=>$("#year").scrollIntoView({behavior:still?"auto":"smooth",block:"start"}));
-addEventListener("hashchange",()=>{const i=fromHash();if(i!=null)select(i,false)});
+function below(){facts();hou();film();list()}
+el.seasons.addEventListener("click",e=>{const b=e.target.closest(".row");if(b){stopIntro();go(+b.dataset.i,{top:1})}});
+el.thumb.addEventListener("click",()=>openFilm(view));
+$("#jump").addEventListener("click",()=>$("#all").scrollIntoView({behavior:still?"auto":"smooth",block:"start"}));
 
-buildRing();
-const h0=fromHash();if(h0!=null)view=h0;
-renderAll();tick();setInterval(tick,1000);
-// 開場：太陽從這個節氣的起點走到今天的位置
-if(!still&&view===C.i){
-  const a=C.list[C.i].k*15,t0=performance.now();anim=true;
-  const step=t=>{const p=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-p,3);let b=sunLon(Date.now());if(b<a)b+=360;sunAt(a+(b-a)*e);if(p<1)requestAnimationFrame(step);else anim=false};
-  requestAnimationFrame(step);
+/* ── 每秒走一格；過了午夜換日 ── */
+function tick(){
+  const now=NOW(),l=sunLon(now);el.lam.textContent=l.toFixed(5)+"°";
+  document.querySelectorAll("[data-gap]").forEach(n=>{n.textContent=(((+n.dataset.gap*15-l)%360+360)%360).toFixed(5)+"°"});
+  if((isNow()||wait(view))&&!glide&&!drag&&!intro)sunTo(l);
+  if(dayNo(now)!==today){const f=isNow();C=cycle(now);today=dayNo(now);if(f)view=C.i;shown=-1;full()}
 }
+function full(){ansView=-1;pal=PAL[C.list[view].k];sunTo(rest(view));core(view);tone(view);marks();moonDraw();panel();below();redraw()}
+
+/* ── 第一次來：太陽先走完一整年，再停在今天 ── */
+let intro=null,introT=0;
+function clearFlash(){for(const k in lit)lit[k].classList.remove("f")}
+function stopIntro(){clearTimeout(introT);if(!intro)return;drop(intro);intro=null;clearFlash();sunTo(rest(view));core(view,ansView===view);pal=PAL[C.list[view].k];marks()}
+function tip(){                                       // 還沒拖過太陽的人，提醒一次
+  if(ST.i&2)return;el.nowL.textContent="拖動太陽，可以看別的節氣。";el.sun.classList.add("nudge");
+  setTimeout(()=>{el.sun.classList.remove("nudge");nowLine()},5200);
+}
+function playIntro(){
+  if(still)return;const a=rest(view);shown=-1;
+  intro=tween(3000,p=>{const l=a+360*p;sunTo(l);pal=palAt(l);pass(l);const k=Math.floor((l%360)/15);lit[k].classList.add("f")},ease,()=>{
+    intro=null;core(view);marks();settle(view,500);tip();
+    let j=0;for(let i=0;i<24;i++){const k=(C.list[view].k+i)%24;setTimeout(()=>lit[k].classList.remove("f"),260+j++*34)}
+  });
+}
+
+buildRing();dragging();
+/* 網址：#節氣，朋友的連結再帶 ?f=選項 */
+const fromHash=()=>{const h=location.hash.slice(1);if(h==="now")return C.i;const i=C.list.findIndex((x,j)=>j<24&&D.terms[x.k].s===h);return i<0?null:i};
+const h0=fromHash();if(h0!=null)view=h0;
+try{const f=new URLSearchParams(location.search).get("f");if(f!==null&&/^\d$/.test(f)&&quiz(view).o[+f]){friend={i:view,o:+f};history.replaceState(null,"",location.pathname+location.hash)}}catch(e){}
+void el.over.getBoundingClientRect();full();            // 先算一次版面，看過的幾段才會漸漸亮起來
+setInterval(()=>{if(!document.hidden)tick()},1000);tick();setInterval(()=>{moonDraw();marks()},6e5);
+addEventListener("hashchange",()=>{const i=fromHash();if(i!=null)go(i)});
+if(window.ResizeObserver){const ro=new ResizeObserver(size);ro.observe(hero);ro.observe(el.dial)}else addEventListener("resize",size);
+if(window.IntersectionObserver)new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis)kick()}).observe(hero);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();kick()}});
+const ready=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('800 40px "Jieqi Serif"',"冬至"),document.fonts.load('16px "Jieqi Round"',"看過")]),new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
+ready.then(()=>{size();if(!(ST.i&1)&&h0==null){introT=setTimeout(()=>{ST.i|=1;save();playIntro()},650)}},()=>{});
+
 })();
 </script>
 </body>

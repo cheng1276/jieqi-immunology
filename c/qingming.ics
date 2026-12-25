@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//jieqi-immunology//zh-TW
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:節氣的免疫學
+X-WR-TIMEZONE:Asia/Taipei
+BEGIN:VEVENT
+UID:qingming-2027@jieqi-immunology
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+SUMMARY:清明揭曉：常運動的人，真的比較少感冒嗎？
+DESCRIPTION:先猜再看，一分鐘影片
+ 揭曉。\nhttps://cheng1276
+ .github.io/jieqi-immun
+ ology/qingming/
+URL:https://cheng1276.github.io/jieqi-immunology/qingming/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:清明揭曉
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
